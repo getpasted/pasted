@@ -3,7 +3,7 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "Pasted-1.2.3-distributed-components",
-  "documentNamespace": "https://getpasted.app/sbom/1.2.3/536ac928481e108085e5c6c37c91c2c1c16519461755f907f00cf66114ad49f2",
+  "documentNamespace": "https://getpasted.app/sbom/1.2.3/20ab502c12aa848af0dedd3ede432b1834734b6d143e6679caeba54d9952d1f8",
   "creationInfo": {
     "creators": [
       "Tool: Pasted deterministic dependency inventory"
@@ -4024,9 +4024,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-cargo-99eb4d06faef0632",
+      "SPDXID": "SPDXRef-cargo-c399dcba4be200da",
       "name": "plist",
-      "versionInfo": "1.10.4",
+      "versionInfo": "1.10.5",
       "downloadLocation": "https://github.com/ebarnard/rust-plist/",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT",
@@ -4036,7 +4036,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:cargo/plist@1.10.4"
+          "referenceLocator": "pkg:cargo/plist@1.10.5"
         }
       ]
     },
@@ -7237,9 +7237,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-cargo-25d0069c8528e131",
+      "SPDXID": "SPDXRef-cargo-e04d6df368763f06",
       "name": "zbus",
-      "versionInfo": "6.4.0",
+      "versionInfo": "6.5.0",
       "downloadLocation": "https://github.com/z-galaxy/zbus/",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT",
@@ -7249,7 +7249,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:cargo/zbus@6.4.0"
+          "referenceLocator": "pkg:cargo/zbus@6.5.0"
         }
       ]
     },
@@ -10597,7 +10597,7 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-cargo-99eb4d06faef0632"
+      "relatedSpdxElement": "SPDXRef-cargo-c399dcba4be200da"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
@@ -11542,7 +11542,7 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-cargo-25d0069c8528e131"
+      "relatedSpdxElement": "SPDXRef-cargo-e04d6df368763f06"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
