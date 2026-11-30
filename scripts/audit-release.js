@@ -595,6 +595,7 @@ assert.match(
 const reviewedSbomActionRevisions = new Set([
   '3ad7283483fc7af8ff2b4ea19663c2d5ca935e26', // v0.24.2
   '66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c', // v0.24.3
+  'dfcb83b97731532d72be422cbc51ee64adb6fd56', // v0.24.4
 ]);
 const sbomActionRevisions = [releaseWorkflow, desktopBuildWorkflow].flatMap((workflow) =>
   [...workflow.matchAll(/anchore\/sbom-action@([^\s#]+)/g)].map((match) => match[1]),
@@ -613,7 +614,7 @@ assert.match(
 for (const workflow of [desktopBuildWorkflow, releaseWorkflow]) {
   assert.match(
     workflow,
-    /EmbarkStudios\/cargo-deny-action@17aeb3c839e42274e2b8adf721c8c65edfdc74dd/,
+    /EmbarkStudios\/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa/,
     'Build and release workflows must enforce the reviewed Rust dependency policy',
   );
   assert.match(workflow, /audit-artifact-sbom\.js/, 'Packaged payloads must pass artifact SBOM policy');
@@ -622,7 +623,7 @@ assert.match(dependencyPolicyWorkflow, /schedule:/, 'Dependency policy must run 
 assert.match(dependencyPolicyWorkflow, /npm run dependencies:check/, 'Scheduled policy must enforce mission and expiry rules');
 assert.match(
   dependencyPolicyWorkflow,
-  /EmbarkStudios\/cargo-deny-action@17aeb3c839e42274e2b8adf721c8c65edfdc74dd/,
+  /EmbarkStudios\/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa/,
   'Scheduled policy must refresh RustSec and Rust dependency findings',
 );
 assert.match(
