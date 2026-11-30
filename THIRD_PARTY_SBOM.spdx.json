@@ -3,7 +3,7 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "Pasted-1.2.3-distributed-components",
-  "documentNamespace": "https://getpasted.app/sbom/1.2.3/536ac928481e108085e5c6c37c91c2c1c16519461755f907f00cf66114ad49f2",
+  "documentNamespace": "https://getpasted.app/sbom/1.2.3/f7e0b1a765acabe116db7a3b40c59ba5f368344df8e1e764672e9b6d4195cb72",
   "creationInfo": {
     "creators": [
       "Tool: Pasted deterministic dependency inventory"
@@ -7645,9 +7645,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-04c98f24fe40e51d",
+      "SPDXID": "SPDXRef-npm-50d352cfb873ccb0",
       "name": "@types/react",
-      "versionInfo": "19.3.0",
+      "versionInfo": "19.3.3",
       "downloadLocation": "https://github.com/DefinitelyTyped/DefinitelyTyped",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT",
@@ -7657,7 +7657,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40types/react@19.3.0"
+          "referenceLocator": "pkg:npm/%40types/react@19.3.3"
         }
       ]
     },
@@ -8155,9 +8155,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-a5e30e0268116dc2",
+      "SPDXID": "SPDXRef-npm-07698393b9abd495",
       "name": "lucide-react",
-      "versionInfo": "1.77.0",
+      "versionInfo": "1.82.0",
       "downloadLocation": "https://github.com/lucide-icons/lucide",
       "filesAnalyzed": false,
       "licenseConcluded": "ISC",
@@ -8167,7 +8167,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/lucide-react@1.77.0"
+          "referenceLocator": "pkg:npm/lucide-react@1.82.0"
         }
       ]
     },
@@ -11662,7 +11662,7 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-npm-04c98f24fe40e51d"
+      "relatedSpdxElement": "SPDXRef-npm-50d352cfb873ccb0"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
@@ -11812,7 +11812,7 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-npm-a5e30e0268116dc2"
+      "relatedSpdxElement": "SPDXRef-npm-07698393b9abd495"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
