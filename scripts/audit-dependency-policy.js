@@ -5,6 +5,7 @@ const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
 const policy = readJson('dependency-policy.json');
 const inventory = readJson('THIRD_PARTY_LICENSES.json');
 const packageJson = readJson('package.json');
+const packageLock = readJson('package-lock.json');
 const cargoToml = fs.readFileSync('src-tauri/Cargo.toml', 'utf8');
 const cargoLock = fs.readFileSync('src-tauri/Cargo.lock', 'utf8');
 const denyToml = fs.readFileSync('deny.toml', 'utf8');
@@ -13,6 +14,15 @@ const ashpdZbus6Revision = '3ea494564e48bf0f351a13da1e18abb5a9dd45e6';
 
 assert.equal(policy.schemaVersion, 1, 'Unsupported dependency policy schema');
 assert.ok(policy.approvedLicenses.length > 0, 'Dependency policy must approve licenses explicitly');
+const lockedTauriApiVersion = packageLock.packages?.['node_modules/@tauri-apps/api']?.version;
+const lockedRustTauriVersion = cargoLock.match(/\[\[package\]\]\s+name = "tauri"\s+version = "([^"]+)"/)?.[1];
+assert.ok(lockedTauriApiVersion, 'The npm lockfile must resolve @tauri-apps/api');
+assert.ok(lockedRustTauriVersion, 'The Cargo lockfile must resolve tauri');
+assert.equal(
+  lockedTauriApiVersion.split('.').slice(0, 2).join('.'),
+  lockedRustTauriVersion.split('.').slice(0, 2).join('.'),
+  '@tauri-apps/api and the Rust tauri runtime must resolve to the same major and minor release',
+);
 assert.match(
   cargoToml,
   new RegExp(`ashpd = \\{ version = "=0\\.13\\.0", git = "https://github\\.com/bilelmoussaoui/ashpd\\.git", rev = "${ashpdZbus6Revision}"`),
