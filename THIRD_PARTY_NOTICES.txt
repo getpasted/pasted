@@ -300,7 +300,7 @@ Component inventory (553)
 - serde_core 1.0.229 [cargo; MIT OR Apache-2.0] — https://github.com/serde-rs/serde
 - serde_derive 1.0.229 [cargo; MIT OR Apache-2.0] — https://github.com/serde-rs/serde
 - serde_derive_internals 0.29.1 [cargo; MIT OR Apache-2.0] — https://github.com/serde-rs/serde
-- serde_json 1.0.154 [cargo; MIT OR Apache-2.0] — https://github.com/serde-rs/json
+- serde_json 1.0.157 [cargo; MIT OR Apache-2.0] — https://github.com/serde-rs/json
 - serde_repr 0.1.21 [cargo; MIT OR Apache-2.0] — https://github.com/dtolnay/serde-repr
 - serde_spanned 1.1.1 [cargo; MIT OR Apache-2.0] — https://github.com/toml-rs/toml
 - serde_with 3.22.0 [cargo; MIT OR Apache-2.0] — https://github.com/jonasbb/serde_with/
@@ -310,7 +310,7 @@ Component inventory (553)
 - serialize-to-javascript-impl 0.1.2 [cargo; MIT OR Apache-2.0] — https://github.com/chippers/serialize-to-javascript
 - servo_arc 0.4.3 [cargo; MIT OR Apache-2.0] — https://github.com/servo/stylo
 - sha2 0.10.9 [cargo; MIT OR Apache-2.0] — https://github.com/RustCrypto/hashes
-- sha2 0.11.1 [cargo; MIT OR Apache-2.0] — https://github.com/RustCrypto/hashes
+- sha2 0.11.3 [cargo; MIT OR Apache-2.0] — https://github.com/RustCrypto/hashes
 - signal-hook-registry 1.4.8 [cargo; MIT OR Apache-2.0] — https://github.com/vorner/signal-hook
 - simd-adler32 0.3.10 [cargo; MIT] — https://github.com/mcountryman/simd-adler32
 - siphasher 1.0.3 [cargo; MIT OR Apache-2.0] — https://github.com/jedisct1/rust-siphash
@@ -442,9 +442,9 @@ Component inventory (553)
 - xkeysym 0.2.1 [cargo; MIT OR Apache-2.0 OR Zlib] — https://github.com/notgull/xkeysym
 - yoke 0.8.3 [cargo; Unicode-3.0] — https://github.com/unicode-org/icu4x
 - yoke-derive 0.8.2 [cargo; Unicode-3.0] — https://github.com/unicode-org/icu4x
-- zbus 6.5.0 [cargo; MIT] — https://github.com/z-galaxy/zbus/
-- zbus_macros 6.5.0 [cargo; MIT] — https://github.com/z-galaxy/zbus/
-- zbus_utils 6.1.0 [cargo; MIT] — https://github.com/z-galaxy/zbus/
+- zbus 6.6.0 [cargo; MIT] — https://github.com/z-galaxy/zbus/
+- zbus_macros 6.6.0 [cargo; MIT] — https://github.com/z-galaxy/zbus/
+- zbus_utils 6.2.0 [cargo; MIT] — https://github.com/z-galaxy/zbus/
 - zcheapstr 1.4.0 [cargo; MIT] — https://github.com/z-galaxy/zcheapstr/
 - zerocopy 0.8.56 [cargo; BSD-2-Clause OR Apache-2.0 OR MIT] — https://github.com/google/zerocopy
 - zerocopy-derive 0.8.56 [cargo; BSD-2-Clause OR Apache-2.0 OR MIT] — https://github.com/google/zerocopy
@@ -602,7 +602,7 @@ THE SOFTWARE.
 ================================================================================
 Apache License 2.0
 License identifier: Apache-2.0
-Used by: anyhow 1.0.104 (cargo), arboard 3.7.0 (cargo), async-trait 0.1.92 (cargo), dirs 6.0.0 (cargo), dirs 7.0.0 (cargo), dirs-sys 0.5.0 (cargo), dispatch2 0.3.1 (cargo), dtoa 1.0.11 (cargo), dunce 1.0.5 (cargo), dyn-clone 1.0.20 (cargo), erased-serde 0.4.10 (cargo), fdeflate 0.3.7 (cargo), field-offset 0.3.6 (cargo), half 2.7.1 (cargo), ident_case 1.0.1 (cargo), image 0.25.10 (cargo), image-webp 0.2.4 (cargo), itoa 1.0.18 (cargo), libappindicator-sys 0.9.0 (cargo), libc 0.2.191 (cargo), miniz_oxide 0.8.9 (cargo), num-conv 0.2.2 (cargo), objc2-app-kit 0.3.2 (cargo), objc2-core-foundation 0.3.2 (cargo), objc2-core-graphics 0.3.2 (cargo), objc2-exception-helper 0.1.1 (cargo), objc2-osa-kit 0.3.2 (cargo), objc2-quartz-core 0.3.2 (cargo), objc2-security 0.3.2 (cargo), objc2-service-management 0.3.2 (cargo), objc2-web-kit 0.3.2 (cargo), osakit 0.3.1 (cargo), pin-project-lite 0.2.17 (cargo), proc-macro2 1.0.107 (cargo), quote 1.0.47 (cargo), raw-window-handle 0.6.2 (cargo), rpassword 7.5.5 (cargo), rtoolbox 0.0.5 (cargo), rustc-hash 2.1.3 (cargo), semver 1.0.28 (cargo), serde 1.0.229 (cargo), serde_core 1.0.229 (cargo), serde_derive 1.0.229 (cargo), serde_derive_internals 0.29.1 (cargo), serde_json 1.0.154 (cargo), serde_repr 0.1.21 (cargo), serde-untagged 0.1.9 (cargo), siphasher 1.0.3 (cargo), syn 2.0.119 (cargo), syn 3.0.4 (cargo), sync_wrapper 1.0.2 (cargo), tauri 2.12.2 (cargo), tauri-codegen 2.7.1 (cargo), tauri-macros 2.7.1 (cargo), tauri-plugin-autostart 2.7.0 (cargo), tauri-plugin-dialog 2.8.4 (cargo), tauri-plugin-fs 2.7.1 (cargo), tauri-plugin-global-shortcut 2.4.1 (cargo), tauri-plugin-updater 2.14.1 (cargo), tauri-plugin-window-state 2.5.0 (cargo), tauri-runtime 2.12.1 (cargo), tauri-runtime-wry 2.12.1 (cargo), tauri-utils 2.10.1 (cargo), thiserror 1.0.69 (cargo), thiserror 2.0.20 (cargo), thiserror-impl 1.0.69 (cargo), thiserror-impl 2.0.20 (cargo), time 0.3.55 (cargo), time-core 0.1.9 (cargo), time-macros 0.2.32 (cargo), typeid 1.0.3 (cargo), unicode-ident 1.0.24 (cargo), nsis_tauri_utils 0.5.3 (packaging)
+Used by: anyhow 1.0.104 (cargo), arboard 3.7.0 (cargo), async-trait 0.1.92 (cargo), dirs 6.0.0 (cargo), dirs 7.0.0 (cargo), dirs-sys 0.5.0 (cargo), dispatch2 0.3.1 (cargo), dtoa 1.0.11 (cargo), dunce 1.0.5 (cargo), dyn-clone 1.0.20 (cargo), erased-serde 0.4.10 (cargo), fdeflate 0.3.7 (cargo), field-offset 0.3.6 (cargo), half 2.7.1 (cargo), ident_case 1.0.1 (cargo), image 0.25.10 (cargo), image-webp 0.2.4 (cargo), itoa 1.0.18 (cargo), libappindicator-sys 0.9.0 (cargo), libc 0.2.191 (cargo), miniz_oxide 0.8.9 (cargo), num-conv 0.2.2 (cargo), objc2-app-kit 0.3.2 (cargo), objc2-core-foundation 0.3.2 (cargo), objc2-core-graphics 0.3.2 (cargo), objc2-exception-helper 0.1.1 (cargo), objc2-osa-kit 0.3.2 (cargo), objc2-quartz-core 0.3.2 (cargo), objc2-security 0.3.2 (cargo), objc2-service-management 0.3.2 (cargo), objc2-web-kit 0.3.2 (cargo), osakit 0.3.1 (cargo), pin-project-lite 0.2.17 (cargo), proc-macro2 1.0.107 (cargo), quote 1.0.47 (cargo), raw-window-handle 0.6.2 (cargo), rpassword 7.5.5 (cargo), rtoolbox 0.0.5 (cargo), rustc-hash 2.1.3 (cargo), semver 1.0.28 (cargo), serde 1.0.229 (cargo), serde_core 1.0.229 (cargo), serde_derive 1.0.229 (cargo), serde_derive_internals 0.29.1 (cargo), serde_json 1.0.157 (cargo), serde_repr 0.1.21 (cargo), serde-untagged 0.1.9 (cargo), siphasher 1.0.3 (cargo), syn 2.0.119 (cargo), syn 3.0.4 (cargo), sync_wrapper 1.0.2 (cargo), tauri 2.12.2 (cargo), tauri-codegen 2.7.1 (cargo), tauri-macros 2.7.1 (cargo), tauri-plugin-autostart 2.7.0 (cargo), tauri-plugin-dialog 2.8.4 (cargo), tauri-plugin-fs 2.7.1 (cargo), tauri-plugin-global-shortcut 2.4.1 (cargo), tauri-plugin-updater 2.14.1 (cargo), tauri-plugin-window-state 2.5.0 (cargo), tauri-runtime 2.12.1 (cargo), tauri-runtime-wry 2.12.1 (cargo), tauri-utils 2.10.1 (cargo), thiserror 1.0.69 (cargo), thiserror 2.0.20 (cargo), thiserror-impl 1.0.69 (cargo), thiserror-impl 2.0.20 (cargo), time 0.3.55 (cargo), time-core 0.1.9 (cargo), time-macros 0.2.32 (cargo), typeid 1.0.3 (cargo), unicode-ident 1.0.24 (cargo), nsis_tauri_utils 0.5.3 (packaging)
 --------------------------------------------------------------------------------
 Apache License
 Version 2.0, January 2004
@@ -2330,7 +2330,7 @@ SOFTWARE.
 ================================================================================
 MIT License
 License identifier: MIT
-Used by: zbus 6.5.0 (cargo), zbus_macros 6.5.0 (cargo), zbus_utils 6.1.0 (cargo)
+Used by: zbus 6.6.0 (cargo), zbus_macros 6.6.0 (cargo), zbus_utils 6.2.0 (cargo)
 --------------------------------------------------------------------------------
 Copyright (c) 2024 Zeeshan Ali Khan & zbus contributors
 
@@ -4670,7 +4670,8 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
 TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ================================================================================
-rfd — LICENSE
+MIT License / rfd — LICENSE
+License identifier: MIT
 Used by: rfd 0.17.2 (cargo)
 --------------------------------------------------------------------------------
 MIT License
@@ -5101,7 +5102,7 @@ THE SOFTWARE.
 ================================================================================
 Apache License 2.0
 License identifier: Apache-2.0
-Used by: argon2 0.6.0 (cargo), base64ct 1.8.3 (cargo), blake2 0.11.0 (cargo), block-buffer 0.10.4 (cargo), block-buffer 0.12.1 (cargo), const-oid 0.10.2 (cargo), cpufeatures 0.2.17 (cargo), cpufeatures 0.3.0 (cargo), crypto-common 0.1.7 (cargo), crypto-common 0.2.2 (cargo), digest 0.10.7 (cargo), digest 0.11.3 (cargo), hybrid-array 0.4.14 (cargo), password-hash 0.6.1 (cargo), phc 0.6.1 (cargo), sha2 0.10.9 (cargo), sha2 0.11.1 (cargo)
+Used by: argon2 0.6.0 (cargo), base64ct 1.8.3 (cargo), blake2 0.11.0 (cargo), block-buffer 0.10.4 (cargo), block-buffer 0.12.1 (cargo), const-oid 0.10.2 (cargo), cpufeatures 0.2.17 (cargo), cpufeatures 0.3.0 (cargo), crypto-common 0.1.7 (cargo), crypto-common 0.2.2 (cargo), digest 0.10.7 (cargo), digest 0.11.3 (cargo), hybrid-array 0.4.14 (cargo), password-hash 0.6.1 (cargo), phc 0.6.1 (cargo), sha2 0.10.9 (cargo), sha2 0.11.3 (cargo)
 --------------------------------------------------------------------------------
 Apache License
                         Version 2.0, January 2004
@@ -8014,7 +8015,7 @@ limitations under the License.
 ================================================================================
 MIT License
 License identifier: MIT
-Used by: ashpd 0.13.0 (cargo), rfd 0.17.2 (cargo)
+Used by: ashpd 0.13.0 (cargo)
 --------------------------------------------------------------------------------
 MIT License
 

@@ -3,7 +3,7 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "Pasted-1.2.3-distributed-components",
-  "documentNamespace": "https://getpasted.app/sbom/1.2.3/68bf0ddaef093ddbe21f9f7505d8d69e801f827a8bdcb2952ab1ad7557218e7a",
+  "documentNamespace": "https://getpasted.app/sbom/1.2.3/36bc05b843bfcb5e99462633301574d6ccdc888c445564dfb7658056630ceb2d",
   "creationInfo": {
     "creators": [
       "Tool: Pasted deterministic dependency inventory"
@@ -4823,9 +4823,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-cargo-0a8bc9687473eff2",
+      "SPDXID": "SPDXRef-cargo-d4692722f28a1151",
       "name": "serde_json",
-      "versionInfo": "1.0.154",
+      "versionInfo": "1.0.157",
       "downloadLocation": "https://github.com/serde-rs/json",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT OR Apache-2.0",
@@ -4835,7 +4835,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:cargo/serde_json@1.0.154"
+          "referenceLocator": "pkg:cargo/serde_json@1.0.157"
         }
       ]
     },
@@ -4993,9 +4993,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-cargo-5156ba76457a6c53",
+      "SPDXID": "SPDXRef-cargo-c816fc59bdef4ea2",
       "name": "sha2",
-      "versionInfo": "0.11.1",
+      "versionInfo": "0.11.3",
       "downloadLocation": "https://github.com/RustCrypto/hashes",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT OR Apache-2.0",
@@ -5005,7 +5005,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:cargo/sha2@0.11.1"
+          "referenceLocator": "pkg:cargo/sha2@0.11.3"
         }
       ]
     },
@@ -7237,9 +7237,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-cargo-e04d6df368763f06",
+      "SPDXID": "SPDXRef-cargo-d027bb332ff30934",
       "name": "zbus",
-      "versionInfo": "6.5.0",
+      "versionInfo": "6.6.0",
       "downloadLocation": "https://github.com/z-galaxy/zbus/",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT",
@@ -7249,14 +7249,14 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:cargo/zbus@6.5.0"
+          "referenceLocator": "pkg:cargo/zbus@6.6.0"
         }
       ]
     },
     {
-      "SPDXID": "SPDXRef-cargo-c351d19a047fb00f",
+      "SPDXID": "SPDXRef-cargo-6fa2c6b45046f59d",
       "name": "zbus_macros",
-      "versionInfo": "6.5.0",
+      "versionInfo": "6.6.0",
       "downloadLocation": "https://github.com/z-galaxy/zbus/",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT",
@@ -7266,14 +7266,14 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:cargo/zbus_macros@6.5.0"
+          "referenceLocator": "pkg:cargo/zbus_macros@6.6.0"
         }
       ]
     },
     {
-      "SPDXID": "SPDXRef-cargo-2a3a53de190837be",
+      "SPDXID": "SPDXRef-cargo-b2036ed8223268ae",
       "name": "zbus_utils",
-      "versionInfo": "6.1.0",
+      "versionInfo": "6.2.0",
       "downloadLocation": "https://github.com/z-galaxy/zbus/",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT",
@@ -7283,7 +7283,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:cargo/zbus_utils@6.1.0"
+          "referenceLocator": "pkg:cargo/zbus_utils@6.2.0"
         }
       ]
     },
@@ -10832,7 +10832,7 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-cargo-0a8bc9687473eff2"
+      "relatedSpdxElement": "SPDXRef-cargo-d4692722f28a1151"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
@@ -10882,7 +10882,7 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-cargo-5156ba76457a6c53"
+      "relatedSpdxElement": "SPDXRef-cargo-c816fc59bdef4ea2"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
@@ -11542,17 +11542,17 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-cargo-e04d6df368763f06"
+      "relatedSpdxElement": "SPDXRef-cargo-d027bb332ff30934"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-cargo-c351d19a047fb00f"
+      "relatedSpdxElement": "SPDXRef-cargo-6fa2c6b45046f59d"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-cargo-2a3a53de190837be"
+      "relatedSpdxElement": "SPDXRef-cargo-b2036ed8223268ae"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
