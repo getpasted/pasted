@@ -13,6 +13,12 @@ updates:
         update-types:
           - minor
           - patch
+    ignore:
+      # The JavaScript API and Rust runtime must move release lines together.
+      - dependency-name: "@tauri-apps/api"
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
 
   - package-ecosystem: cargo
     directory: /src-tauri
@@ -27,6 +33,12 @@ updates:
         update-types:
           - minor
           - patch
+    ignore:
+      # The Rust runtime and JavaScript API must move release lines together.
+      - dependency-name: tauri
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
 
   - package-ecosystem: github-actions
     directory: /
