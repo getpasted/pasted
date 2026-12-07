@@ -21,8 +21,13 @@ const clipActions = fs.readFileSync('src/hooks/useClipActions.ts', 'utf8');
 const plainText = fs.readFileSync('src/utils/plainText.ts', 'utf8');
 const safeRasterImage = fs.readFileSync('src/components/SafeRasterImage.tsx', 'utf8');
 const codeqlWorkflow = fs.readFileSync('.github/workflows/codeql.yml', 'utf8');
+const desktopBuildWorkflow = fs.readFileSync('.github/workflows/desktop-builds.yml', 'utf8');
 const dependabotComplianceWorkflow = fs.readFileSync(
   '.github/workflows/dependabot-compliance-refresh.yml',
+  'utf8',
+);
+const dependabotComplianceApplyWorkflow = fs.readFileSync(
+  '.github/workflows/dependabot-compliance-apply.yml',
   'utf8',
 );
 const safeRasterConsumers = [
@@ -57,29 +62,114 @@ assert.match(
 
 assert.match(
   dependabotComplianceWorkflow,
-  /pull_request_target:[\s\S]*?paths:[\s\S]*?package-lock\.json[\s\S]*?src-tauri\/Cargo\.lock/,
-  'Writable Dependabot automation must only trigger for dependency manifests and lockfiles',
+  /pull_request:[\s\S]*?paths:[\s\S]*?package-lock\.json[\s\S]*?src-tauri\/Cargo\.lock/,
+  'Unprivileged Dependabot automation must only trigger for dependency manifests and lockfiles',
+);
+assert.doesNotMatch(
+  dependabotComplianceWorkflow,
+  /pull_request_target/,
+  'Dependabot compliance preparation must not bypass the public-repository pull_request_target protection',
 );
 assert.match(
   dependabotComplianceWorkflow,
-  /pull_request\.user\.login == 'dependabot\[bot\]'[\s\S]*?head\.repo\.full_name == github\.repository/,
-  'Writable dependency automation must be limited to same-repository Dependabot branches',
+  /contents: read[\s\S]*?github\.actor == 'dependabot\[bot\]'[\s\S]*?pull_request\.user\.login == 'dependabot\[bot\]'[\s\S]*?head\.repo\.full_name == github\.repository/,
+  'Dependency preparation must be read-only and limited to same-repository Dependabot branches',
 );
 assert.match(
   dependabotComplianceWorkflow,
-  /Restrict the writable workflow to dependency files[\s\S]*?git diff --name-only "\$BASE_SHA" "\$HEAD_SHA"/,
-  'Writable dependency automation must validate the complete pull-request diff before executing',
+  /persist-credentials: false[\s\S]*?Restrict the unprivileged workflow to dependency files[\s\S]*?git diff --name-only "\$BASE_SHA\.\.\.\$HEAD_SHA"/,
+  'Dependency preparation must withhold write credentials and validate the complete pull-request diff',
 );
 assert.match(
   dependabotComplianceWorkflow,
   /npm ci --ignore-scripts/,
-  'Writable dependency automation must disable dependency lifecycle scripts',
+  'Dependency preparation must disable lifecycle scripts',
 );
 assert.match(
   dependabotComplianceWorkflow,
   /Reject unexpected generated changes[\s\S]*?THIRD_PARTY_LICENSES\.json\|THIRD_PARTY_NOTICES\.txt\|THIRD_PARTY_SBOM\.spdx\.json/,
-  'Writable dependency automation must limit generated changes to canonical compliance artifacts',
+  'Dependency preparation must limit generated changes to canonical compliance artifacts',
 );
+assert.match(
+  dependabotComplianceWorkflow,
+  /git diff --binary --full-index --no-ext-diff[\s\S]*?Upload the compliance patch/,
+  'Dependency preparation must transfer only a scoped patch across the privilege boundary',
+);
+
+assert.match(
+  dependabotComplianceApplyWorkflow,
+  /workflow_run:[\s\S]*?workflows: \[Prepare Dependabot compliance artifacts\]/,
+  'The privileged compliance workflow must run only after the unprivileged producer',
+);
+assert.match(
+  dependabotComplianceApplyWorkflow,
+  /head_repository\.full_name == github\.repository[\s\S]*?actor\.login == 'dependabot\[bot\]'[\s\S]*?startsWith\(github\.event\.workflow_run\.head_branch, 'dependabot\/'\)/,
+  'The privileged compliance workflow must reject fork and non-Dependabot producers',
+);
+assert.match(
+  dependabotComplianceApplyWorkflow,
+  /concurrency:[\s\S]*?head_repository\.id[\s\S]*?actor\.id[\s\S]*?head_branch/,
+  'Untrusted producers must not share a compliance concurrency group with Dependabot',
+);
+assert.match(
+  dependabotComplianceApplyWorkflow,
+  /actions: write[\s\S]*?contents: write[\s\S]*?pull-requests: read/,
+  'The privileged compliance workflow must declare only its required repository permissions',
+);
+assert.match(
+  dependabotComplianceApplyWorkflow,
+  /runner\.temp[\s\S]*?Validate the artifact boundary[\s\S]*?exactly one regular patch file/,
+  'The privileged compliance workflow must isolate and validate the untrusted artifact',
+);
+assert.match(
+  dependabotComplianceApplyWorkflow,
+  /EXPECTED_WORKFLOW_PATH[\s\S]*?commits\/\$EXPECTED_HEAD_SHA\/pulls[\s\S]*?user\.login == "dependabot\[bot\]"[\s\S]*?pulls\/\$pr_number\/files/,
+  'The privileged compliance workflow must revalidate the producer, pull request, and changed files',
+);
+assert.match(
+  dependabotComplianceApplyWorkflow,
+  /ref: \$\{\{ github\.event\.workflow_run\.head_sha \}\}[\s\S]*?git apply --check --index[\s\S]*?git diff --cached --name-only -z/,
+  'The privileged compliance workflow must apply data to the exact head and revalidate the staged paths',
+);
+assert.doesNotMatch(
+  dependabotComplianceApplyWorkflow,
+  /(?:npm|node|cargo) (?:ci|install|run|test|build)/,
+  'The privileged compliance workflow must never execute repository or dependency code',
+);
+assert.match(
+  dependabotComplianceApplyWorkflow,
+  /git ls-remote origin[\s\S]*?git push origin "HEAD:refs\/heads\/\$HEAD_BRANCH"[\s\S]*?gh workflow run desktop-builds\.yml[\s\S]*?gh workflow run codeql\.yml/,
+  'The privileged compliance workflow must reject moved heads and dispatch exact-head validation after pushing',
+);
+assert.match(
+  desktopBuildWorkflow,
+  /workflow_dispatch:[\s\S]*?dependency_review_base_ref:[\s\S]*?dependency_review_head_ref:/,
+  'Desktop validation must accept explicit refs for compliance-generated commits',
+);
+assert.match(
+  desktopBuildWorkflow,
+  /dependency-review:[\s\S]*?inputs\.dependency_review_base_ref != ''[\s\S]*?inputs\.dependency_review_head_ref != ''[\s\S]*?Verify dispatched dependency-review head[\s\S]*?"\$EXPECTED_HEAD_SHA" != "\$GITHUB_SHA"[\s\S]*?base-ref: \$\{\{ inputs\.dependency_review_base_ref[\s\S]*?head-ref: \$\{\{ github\.event_name == 'workflow_dispatch' && github\.sha/,
+  'Dispatched dependency reviews must reject a moved branch and evaluate the workflow head',
+);
+assert.match(
+  desktopBuildWorkflow,
+  /COMPLIANCE_DISPATCH: \$\{\{ github\.event_name == 'workflow_dispatch' && inputs\.dependency_review_head_ref != '' \}\}[\s\S]*?test "\$COMPLIANCE_DISPATCH" = "true"[\s\S]*?test "\$MACOS_RESULT" = "success"[\s\S]*?test "\$LINUX_RESULT" = "success"[\s\S]*?test "\$WINDOWS_RESULT" = "success"/,
+  'Compliance dispatches must require the complete native smoke matrix',
+);
+for (const job of ['smoke-macos', 'smoke-linux', 'smoke-windows']) {
+  assert.match(
+    desktopBuildWorkflow,
+    new RegExp(`${job}:[\\s\\S]*?github\\.event_name == 'workflow_dispatch'[\\s\\S]*?inputs\\.dependency_review_head_ref != ''`),
+    `Compliance dispatches must run ${job}`,
+  );
+}
+for (const job of ['package', 'package-macos', 'package-macos-artifact']) {
+  assert.match(
+    desktopBuildWorkflow,
+    new RegExp(`\\n  ${job}:[\\s\\S]*?inputs\\.dependency_review_head_ref == ''`),
+    `Compliance dispatches must skip ${job}`,
+  );
+}
 
 assert.ok(security?.csp, 'Production Tauri CSP must remain enabled');
 assert.equal(security.freezePrototype, true, 'Tauri must freeze Object.prototype in packaged webviews');

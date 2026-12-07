@@ -1,0 +1,206 @@
+name: Apply Dependabot compliance artifacts
+
+on:
+  workflow_run:
+    workflows: [Prepare Dependabot compliance artifacts]
+    types: [completed]
+
+concurrency:
+  group: >-
+    dependabot-compliance-apply-${{ github.event.workflow_run.head_repository.id }}-
+    ${{ github.event.workflow_run.actor.id }}-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: true
+
+jobs:
+  apply:
+    name: Apply dependency notices and SBOM
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.actor.login == 'dependabot[bot]' &&
+      startsWith(github.event.workflow_run.head_branch, 'dependabot/')
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: read
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Download the untrusted compliance patch
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: dependabot-compliance
+          path: ${{ runner.temp }}/dependabot-compliance
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Validate the artifact boundary
+        id: artifact
+        env:
+          ARTIFACT_DIR: ${{ runner.temp }}/dependabot-compliance
+        run: |
+          patch_path="$ARTIFACT_DIR/compliance.patch"
+          entry_count="$(find "$ARTIFACT_DIR" -mindepth 1 -maxdepth 1 -print | wc -l | tr -d ' ')"
+          if [ "$entry_count" -ne 1 ] || [ ! -f "$patch_path" ] || [ -L "$patch_path" ]; then
+            echo "The compliance artifact must contain exactly one regular patch file." >&2
+            exit 1
+          fi
+
+          patch_size="$(wc -c < "$patch_path" | tr -d ' ')"
+          if [ "$patch_size" -gt 33554432 ]; then
+            echo "The compliance patch exceeds the 32 MiB safety limit." >&2
+            exit 1
+          fi
+
+          if [ "$patch_size" -eq 0 ]; then
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_changes=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Validate every destination using GitHub-owned workflow_run fields and
+      # current API state. Nothing in the downloaded artifact selects a branch.
+      - name: Validate the Dependabot pull request
+        if: steps.artifact.outputs.has_changes == 'true'
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          EXPECTED_HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          EXPECTED_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          EXPECTED_REPOSITORY: ${{ github.repository }}
+          EXPECTED_WORKFLOW_PATH: ${{ github.event.workflow_run.path }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "$EXPECTED_WORKFLOW_PATH" != ".github/workflows/dependabot-compliance-refresh.yml" ]; then
+            echo "Unexpected producer workflow: $EXPECTED_WORKFLOW_PATH" >&2
+            exit 1
+          fi
+          if [[ "$EXPECTED_HEAD_BRANCH" != dependabot/* ]] || ! git check-ref-format --branch "$EXPECTED_HEAD_BRANCH" >/dev/null; then
+            echo "Invalid Dependabot head branch." >&2
+            exit 1
+          fi
+
+          associated_prs="$(gh api "repos/$EXPECTED_REPOSITORY/commits/$EXPECTED_HEAD_SHA/pulls")"
+          matching_prs="$(jq -c \
+            --arg branch "$EXPECTED_HEAD_BRANCH" \
+            --arg repository "$EXPECTED_REPOSITORY" \
+            --arg sha "$EXPECTED_HEAD_SHA" \
+            --arg base "$DEFAULT_BRANCH" \
+            '[.[] | select(
+              .state == "open"
+              and .user.login == "dependabot[bot]"
+              and .head.repo.full_name == $repository
+              and .head.ref == $branch
+              and .head.sha == $sha
+              and .base.repo.full_name == $repository
+              and .base.ref == $base
+            )]' <<< "$associated_prs")"
+          if ! jq -e 'length == 1' >/dev/null <<< "$matching_prs"; then
+            echo "Expected exactly one matching open Dependabot pull request." >&2
+            exit 1
+          fi
+
+          pr_number="$(jq -r '.[0].number' <<< "$matching_prs")"
+          if ! [[ "$pr_number" =~ ^[1-9][0-9]*$ ]]; then
+            echo "Invalid pull request number." >&2
+            exit 1
+          fi
+
+          pr_files="$(gh api --paginate --slurp \
+            "repos/$EXPECTED_REPOSITORY/pulls/$pr_number/files?per_page=100")"
+          if ! jq -e '
+            [ .[][] | .filename ] as $files
+            | ($files | length > 0)
+              and ($files | any(
+                . == "package.json"
+                or . == "package-lock.json"
+                or . == "src-tauri/Cargo.toml"
+                or . == "src-tauri/Cargo.lock"
+              ))
+              and ($files | all(
+                . == "package.json"
+                or . == "package-lock.json"
+                or . == "src-tauri/Cargo.toml"
+                or . == "src-tauri/Cargo.lock"
+                or . == "THIRD_PARTY_LICENSES.json"
+                or . == "THIRD_PARTY_NOTICES.txt"
+                or . == "THIRD_PARTY_SBOM.spdx.json"
+              ))
+          ' >/dev/null <<< "$pr_files"; then
+            echo "The pull request contains files outside the dependency and compliance allowlist." >&2
+            exit 1
+          fi
+
+      - name: Check out the exact Dependabot head
+        if: steps.artifact.outputs.has_changes == 'true'
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      # The privileged job never executes repository or dependency code. It
+      # applies the artifact as data, then revalidates the resulting index.
+      - name: Apply the validated compliance patch
+        if: steps.artifact.outputs.has_changes == 'true'
+        env:
+          PATCH_PATH: ${{ runner.temp }}/dependabot-compliance/compliance.patch
+        run: |
+          git apply --check --index "$PATCH_PATH"
+          git apply --index "$PATCH_PATH"
+
+          changed_count=0
+          while IFS= read -r -d '' changed_file; do
+            case "$changed_file" in
+              THIRD_PARTY_LICENSES.json|THIRD_PARTY_NOTICES.txt|THIRD_PARTY_SBOM.spdx.json)
+                changed_count=$((changed_count + 1))
+                ;;
+              *)
+                echo "Patch changed an unexpected file: $changed_file" >&2
+                exit 1
+                ;;
+            esac
+          done < <(git diff --cached --name-only -z)
+
+          if [ "$changed_count" -eq 0 ]; then
+            echo "The non-empty patch produced no staged changes." >&2
+            exit 1
+          fi
+          if [ -n "$(git diff --cached --summary)" ]; then
+            echo "The compliance patch changed a path or file mode." >&2
+            exit 1
+          fi
+
+      - name: Commit and push the refreshed artifacts
+        if: steps.artifact.outputs.has_changes == 'true'
+        id: commit
+        env:
+          EXPECTED_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+        run: |
+          remote_sha="$(git ls-remote origin "refs/heads/$HEAD_BRANCH" | awk 'NR == 1 { print $1 }')"
+          if [ "$remote_sha" != "$EXPECTED_HEAD_SHA" ]; then
+            echo "The Dependabot branch moved before the compliance commit." >&2
+            exit 1
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: refresh dependency compliance artifacts"
+          git push origin "HEAD:refs/heads/$HEAD_BRANCH"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      # GITHUB_TOKEN pushes do not emit pull_request or push workflows. Dispatch
+      # the protected validation workflows explicitly against the new exact head.
+      - name: Validate the refreshed exact head
+        if: steps.commit.outputs.sha != ''
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          NEW_HEAD_SHA: ${{ steps.commit.outputs.sha }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run desktop-builds.yml \
+            --ref "$HEAD_BRANCH" \
+            -f dependency_review_base_ref="$DEFAULT_BRANCH" \
+            -f dependency_review_head_ref="$NEW_HEAD_SHA"
+          gh workflow run codeql.yml --ref "$HEAD_BRANCH"
