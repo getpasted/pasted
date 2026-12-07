@@ -15,6 +15,15 @@ on:
       - ".github/dependabot.yml"
       - "LICENSE"
   workflow_dispatch:
+    inputs:
+      dependency_review_base_ref:
+        description: Base ref for an explicitly dispatched dependency review
+        required: false
+        type: string
+      dependency_review_head_ref:
+        description: Head ref for an explicitly dispatched dependency review
+        required: false
+        type: string
 
 concurrency:
   group: desktop-builds-${{ github.ref }}
@@ -32,7 +41,10 @@ env:
 jobs:
   dependency-review:
     name: Review dependency changes
-    if: github.event_name == 'pull_request'
+    if: >-
+      github.event_name == 'pull_request' ||
+      (inputs.dependency_review_base_ref != '' &&
+      inputs.dependency_review_head_ref != '')
     permissions:
       contents: read
       pull-requests: write
@@ -42,13 +54,15 @@ jobs:
       - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
         with:
           fail-on-severity: moderate
+          base-ref: ${{ inputs.dependency_review_base_ref || github.event.pull_request.base.sha }}
+          head-ref: ${{ inputs.dependency_review_head_ref || github.event.pull_request.head.sha }}
           allow-licenses: 0BSD, Apache-2.0, BSD-2-Clause, BSD-3-Clause, BSL-1.0, CC0-1.0, ISC, MIT, MIT-0, MPL-2.0, Unicode-3.0, Unlicense, Zlib
           # rust-cache runs only as CI tooling and is never linked into or distributed with Pasted.
           # webpki-root-certs is an unshipped target-specific root dataset under CDLA-Permissive-2.0.
           # brotli-decompressor 6.0.1 declares BSD-3-Clause/MIT; its shipped LICENSE is BSD-3-Clause.
           # This action ignores purl versions. audit-dependency-policy.js limits the lockfile version.
           allow-dependencies-licenses: pkg:githubactions/Swatinem/rust-cache, pkg:cargo/webpki-root-certs, pkg:cargo/brotli-decompressor
-          comment-summary-in-pr: on-failure
+          comment-summary-in-pr: ${{ github.event_name == 'pull_request' && 'on-failure' || 'never' }}
 
   dependency-policy:
     name: Verify Rust dependency policy
