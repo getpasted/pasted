@@ -14,7 +14,7 @@ updates:
           - minor
           - patch
     ignore:
-      # The JavaScript API and Rust runtime must move release lines together.
+      # Patch updates stay automatic; the JavaScript API and Rust runtime move release lines together.
       - dependency-name: "@tauri-apps/api"
         update-types:
           - version-update:semver-major
@@ -34,7 +34,7 @@ updates:
           - minor
           - patch
     ignore:
-      # The Rust runtime and JavaScript API must move release lines together.
+      # Patch updates stay automatic; the Rust runtime and JavaScript API move release lines together.
       - dependency-name: tauri
         update-types:
           - version-update:semver-major
