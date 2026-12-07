@@ -3,7 +3,7 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "Pasted-1.2.3-distributed-components",
-  "documentNamespace": "https://getpasted.app/sbom/1.2.3/a127c0c570715f4772bed50d6c20d306adc8dcfd5b9ab43eaf1696852ac32053",
+  "documentNamespace": "https://getpasted.app/sbom/1.2.3/78c7da9fc1fe1c7470bb41cf64d2180c48486fb684a2cc18074cfb0f5d2cc43a",
   "creationInfo": {
     "creators": [
       "Tool: Pasted deterministic dependency inventory"
@@ -7747,9 +7747,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-67453c528a3eea3e",
+      "SPDXID": "SPDXRef-npm-288ff1028b4ad3bc",
       "name": "@tauri-apps/api",
-      "versionInfo": "2.12.5",
+      "versionInfo": "2.13.0",
       "downloadLocation": "https://github.com/tauri-apps/tauri",
       "filesAnalyzed": false,
       "licenseConcluded": "Apache-2.0 OR MIT",
@@ -7759,7 +7759,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40tauri-apps/api@2.12.5"
+          "referenceLocator": "pkg:npm/%40tauri-apps/api@2.13.0"
         }
       ]
     },
@@ -8393,9 +8393,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-07698393b9abd495",
+      "SPDXID": "SPDXRef-npm-7a20109ac3643163",
       "name": "lucide-react",
-      "versionInfo": "1.82.0",
+      "versionInfo": "1.87.0",
       "downloadLocation": "https://github.com/lucide-icons/lucide",
       "filesAnalyzed": false,
       "licenseConcluded": "ISC",
@@ -8405,7 +8405,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/lucide-react@1.82.0"
+          "referenceLocator": "pkg:npm/lucide-react@1.87.0"
         }
       ]
     },
@@ -9413,9 +9413,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-84cd95d7ee8efe2d",
+      "SPDXID": "SPDXRef-npm-d0806449399e02ab",
       "name": "tailwind-merge",
-      "versionInfo": "3.7.1",
+      "versionInfo": "3.7.3",
       "downloadLocation": "https://github.com/dcastil/tailwind-merge",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT",
@@ -9425,7 +9425,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/tailwind-merge@3.7.1"
+          "referenceLocator": "pkg:npm/tailwind-merge@3.7.3"
         }
       ]
     },
@@ -11930,7 +11930,7 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-npm-67453c528a3eea3e"
+      "relatedSpdxElement": "SPDXRef-npm-288ff1028b4ad3bc"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
@@ -12120,7 +12120,7 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-npm-07698393b9abd495"
+      "relatedSpdxElement": "SPDXRef-npm-7a20109ac3643163"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
@@ -12420,7 +12420,7 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-npm-84cd95d7ee8efe2d"
+      "relatedSpdxElement": "SPDXRef-npm-d0806449399e02ab"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
