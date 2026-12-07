@@ -108,6 +108,11 @@ assert.match(
 );
 assert.match(
   dependabotComplianceApplyWorkflow,
+  /concurrency:[\s\S]*?head_repository\.id[\s\S]*?actor\.id[\s\S]*?head_branch/,
+  'Untrusted producers must not share a compliance concurrency group with Dependabot',
+);
+assert.match(
+  dependabotComplianceApplyWorkflow,
   /actions: write[\s\S]*?contents: write[\s\S]*?pull-requests: read/,
   'The privileged compliance workflow must declare only its required repository permissions',
 );
@@ -143,9 +148,28 @@ assert.match(
 );
 assert.match(
   desktopBuildWorkflow,
-  /dependency-review:[\s\S]*?inputs\.dependency_review_base_ref != ''[\s\S]*?inputs\.dependency_review_head_ref != ''[\s\S]*?base-ref: \$\{\{ inputs\.dependency_review_base_ref[\s\S]*?head-ref: \$\{\{ inputs\.dependency_review_head_ref/,
-  'Dispatched dependency reviews must validate the supplied exact head against its base',
+  /dependency-review:[\s\S]*?inputs\.dependency_review_base_ref != ''[\s\S]*?inputs\.dependency_review_head_ref != ''[\s\S]*?Verify dispatched dependency-review head[\s\S]*?"\$EXPECTED_HEAD_SHA" != "\$GITHUB_SHA"[\s\S]*?base-ref: \$\{\{ inputs\.dependency_review_base_ref[\s\S]*?head-ref: \$\{\{ github\.event_name == 'workflow_dispatch' && github\.sha/,
+  'Dispatched dependency reviews must reject a moved branch and evaluate the workflow head',
 );
+assert.match(
+  desktopBuildWorkflow,
+  /COMPLIANCE_DISPATCH: \$\{\{ github\.event_name == 'workflow_dispatch' && inputs\.dependency_review_head_ref != '' \}\}[\s\S]*?test "\$COMPLIANCE_DISPATCH" = "true"[\s\S]*?test "\$MACOS_RESULT" = "success"[\s\S]*?test "\$LINUX_RESULT" = "success"[\s\S]*?test "\$WINDOWS_RESULT" = "success"/,
+  'Compliance dispatches must require the complete native smoke matrix',
+);
+for (const job of ['smoke-macos', 'smoke-linux', 'smoke-windows']) {
+  assert.match(
+    desktopBuildWorkflow,
+    new RegExp(`${job}:[\\s\\S]*?github\\.event_name == 'workflow_dispatch'[\\s\\S]*?inputs\\.dependency_review_head_ref != ''`),
+    `Compliance dispatches must run ${job}`,
+  );
+}
+for (const job of ['package', 'package-macos', 'package-macos-artifact']) {
+  assert.match(
+    desktopBuildWorkflow,
+    new RegExp(`\\n  ${job}:[\\s\\S]*?inputs\\.dependency_review_head_ref == ''`),
+    `Compliance dispatches must skip ${job}`,
+  );
+}
 
 assert.ok(security?.csp, 'Production Tauri CSP must remain enabled');
 assert.equal(security.freezePrototype, true, 'Tauri must freeze Object.prototype in packaged webviews');

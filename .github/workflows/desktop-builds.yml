@@ -51,11 +51,20 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v7.0.1
+      - name: Verify dispatched dependency-review head
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          EXPECTED_HEAD_SHA: ${{ inputs.dependency_review_head_ref }}
+        run: |
+          if [ "$EXPECTED_HEAD_SHA" != "$GITHUB_SHA" ]; then
+            echo "Dispatched dependency-review head does not match the workflow head." >&2
+            exit 1
+          fi
       - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
         with:
           fail-on-severity: moderate
           base-ref: ${{ inputs.dependency_review_base_ref || github.event.pull_request.base.sha }}
-          head-ref: ${{ inputs.dependency_review_head_ref || github.event.pull_request.head.sha }}
+          head-ref: ${{ github.event_name == 'workflow_dispatch' && github.sha || github.event.pull_request.head.sha }}
           allow-licenses: 0BSD, Apache-2.0, BSD-2-Clause, BSD-3-Clause, BSL-1.0, CC0-1.0, ISC, MIT, MIT-0, MPL-2.0, Unicode-3.0, Unlicense, Zlib
           # rust-cache runs only as CI tooling and is never linked into or distributed with Pasted.
           # webpki-root-certs is an unshipped target-specific root dataset under CDLA-Permissive-2.0.
@@ -125,6 +134,7 @@ jobs:
     name: Validate native
     if: >-
       github.event_name != 'pull_request' &&
+      inputs.dependency_review_head_ref == '' &&
       needs.validation-scope.outputs.native == 'true'
     needs: [validation-scope]
     runs-on: ubuntu-22.04
@@ -171,19 +181,21 @@ jobs:
           LINUX_RESULT: ${{ needs.smoke-linux.result }}
           WINDOWS_RESULT: ${{ needs.smoke-windows.result }}
           EVENT_NAME: ${{ github.event_name }}
+          COMPLIANCE_DISPATCH: ${{ github.event_name == 'workflow_dispatch' && inputs.dependency_review_head_ref != '' }}
         run: |
           test "$SCOPE_RESULT" = "success"
           test "$FRONTEND_RESULT" = "success"
-          if test "$EVENT_NAME" = "pull_request" && test "$NATIVE_REQUIRED" = "true"; then
+          if test "$EVENT_NAME" = "pull_request" || test "$COMPLIANCE_DISPATCH" = "true"; then
             test "$NATIVE_RESULT" = "skipped"
-            test "$MACOS_RESULT" = "success"
-            test "$LINUX_RESULT" = "success"
-            test "$WINDOWS_RESULT" = "success"
-          elif test "$EVENT_NAME" = "pull_request"; then
-            test "$NATIVE_RESULT" = "skipped"
-            test "$MACOS_RESULT" = "skipped"
-            test "$LINUX_RESULT" = "skipped"
-            test "$WINDOWS_RESULT" = "skipped"
+            if test "$NATIVE_REQUIRED" = "true"; then
+              test "$MACOS_RESULT" = "success"
+              test "$LINUX_RESULT" = "success"
+              test "$WINDOWS_RESULT" = "success"
+            else
+              test "$MACOS_RESULT" = "skipped"
+              test "$LINUX_RESULT" = "skipped"
+              test "$WINDOWS_RESULT" = "skipped"
+            fi
           elif test "$NATIVE_REQUIRED" = "true"; then
             test "$NATIVE_RESULT" = "success"
             test "$MACOS_RESULT" = "skipped"
@@ -199,8 +211,10 @@ jobs:
   smoke-macos:
     name: Smoke macOS native
     if: >-
-      github.event_name == 'pull_request' &&
-      github.event.pull_request.draft == false &&
+      ((github.event_name == 'pull_request' &&
+      github.event.pull_request.draft == false) ||
+      (github.event_name == 'workflow_dispatch' &&
+      inputs.dependency_review_head_ref != '')) &&
       needs.validation-scope.outputs.native == 'true'
     needs: [validation-scope, dependency-review, dependency-policy]
     runs-on: macos-latest
@@ -219,8 +233,10 @@ jobs:
   smoke-linux:
     name: Smoke Linux x86_64
     if: >-
-      github.event_name == 'pull_request' &&
-      github.event.pull_request.draft == false &&
+      ((github.event_name == 'pull_request' &&
+      github.event.pull_request.draft == false) ||
+      (github.event_name == 'workflow_dispatch' &&
+      inputs.dependency_review_head_ref != '')) &&
       needs.validation-scope.outputs.native == 'true'
     needs: [validation-scope, dependency-review, dependency-policy]
     runs-on: ubuntu-22.04
@@ -253,8 +269,10 @@ jobs:
   smoke-windows:
     name: Smoke Windows x86_64
     if: >-
-      github.event_name == 'pull_request' &&
-      github.event.pull_request.draft == false &&
+      ((github.event_name == 'pull_request' &&
+      github.event.pull_request.draft == false) ||
+      (github.event_name == 'workflow_dispatch' &&
+      inputs.dependency_review_head_ref != '')) &&
       needs.validation-scope.outputs.native == 'true'
     needs: [validation-scope, dependency-review, dependency-policy]
     runs-on: windows-latest
@@ -275,6 +293,7 @@ jobs:
     if: >-
       always() &&
       github.event_name != 'pull_request' &&
+      inputs.dependency_review_head_ref == '' &&
       needs.validation-scope.result == 'success' &&
       needs.validate-frontend.result == 'success' &&
       needs.dependency-policy.result == 'success'
@@ -401,6 +420,7 @@ jobs:
     if: >-
       always() &&
       github.event_name != 'pull_request' &&
+      inputs.dependency_review_head_ref == '' &&
       needs.validation-scope.result == 'success' &&
       needs.validate-frontend.result == 'success' &&
       needs.dependency-policy.result == 'success'
@@ -478,6 +498,7 @@ jobs:
     if: >-
       always() &&
       github.event_name != 'pull_request' &&
+      inputs.dependency_review_head_ref == '' &&
       needs.package-macos.result == 'success'
     needs: [package-macos]
     runs-on: macos-latest

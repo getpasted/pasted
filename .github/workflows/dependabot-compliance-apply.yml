@@ -6,7 +6,9 @@ on:
     types: [completed]
 
 concurrency:
-  group: dependabot-compliance-apply-${{ github.event.workflow_run.head_branch }}
+  group: >-
+    dependabot-compliance-apply-${{ github.event.workflow_run.head_repository.id }}-
+    ${{ github.event.workflow_run.actor.id }}-${{ github.event.workflow_run.head_branch }}
   cancel-in-progress: true
 
 jobs:
