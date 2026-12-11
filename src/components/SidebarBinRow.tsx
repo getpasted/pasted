@@ -109,7 +109,7 @@ export function SidebarBinRow({
         : isDisabledDropTarget || isIneligibleSmartBin ? 'sidebar-bin-ineligible'
         : isClipDragging && isManualBin ? 'sidebar-bin-drop-eligible font-normal'
         : isSelected ? 'sidebar-item-active font-medium'
-        : isBinHovered ? 'sidebar-item-hovered font-normal' : 'sidebar-item-idle font-normal'} ${isBranchDragging ? 'sidebar-bin-tree-preview' : ''}`}
+        : isBinHovered ? 'sidebar-item-hovered font-normal' : 'sidebar-item-idle font-normal'}`}
     >
       <div className="flex items-center gap-1.5 truncate pe-1 min-w-0" style={{ paddingInlineStart: `${depth * 12}px` }}>
         {hasChildren ? (

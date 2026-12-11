@@ -34,6 +34,33 @@ export function SidebarBinsSection({
   onOpenNewBin, onSelectBin, onClipDropOnBin, onEditBin, onDeleteBin, onBinContextMenu,
 }: SidebarBinsSectionProps) {
   const showTreeGutter = hasBinHierarchy(tree.renderedBins);
+  const renderRow = (bin: Bin) => (
+    <SidebarBinRow
+      key={bin.id}
+      bin={bin}
+      allBins={tree.renderedBins}
+      isCollapsed={tree.collapsedIds.has(bin.id)}
+      hasChildren={tree.renderedBins.some((candidate) => candidate.parent_id === bin.id)}
+      showTreeGutter={showTreeGutter}
+      isBranchDragging={tree.draggedIds.has(bin.id)}
+      isHoverMuted={isHoverMuted}
+      isClipDragging={isClipDragging}
+      isSelected={currentTab === 'bin' && selectedBinId === bin.id}
+      isHovered={hoveredControl === `bin:${bin.id}`}
+      draggedClipId={draggedClipId}
+      disabledDropBinId={disabledDropBinId}
+      pointerDropTargetBinId={pointerDropTargetBinId}
+      onToggleCollapsed={tree.toggleBinCollapsed}
+      onStartBinDrag={tree.startBinDrag}
+      consumeBinDragClick={tree.consumeBinDragClick}
+      onSelectBin={onSelectBin}
+      onClipDropOnBin={onClipDropOnBin}
+      onEditBin={onEditBin}
+      onDeleteBin={onDeleteBin}
+      onBinContextMenu={onBinContextMenu}
+    />
+  );
+  const draggedBranch = tree.renderedVisibleBins.filter((bin) => tree.draggedIds.has(bin.id));
   return (
     <div>
       <div
@@ -57,32 +84,15 @@ export function SidebarBinsSection({
       </div>
       <div className={`grid transition-[grid-template-rows,opacity] duration-150 ease-in-out ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
         <nav ref={tree.binListRef} className={`relative min-h-0 space-y-0.5 ${isOpen ? 'overflow-visible' : 'overflow-hidden'}`}>
-          {tree.renderedVisibleBins.map((bin) => (
-            <SidebarBinRow
-              key={bin.id}
-              bin={bin}
-              allBins={tree.renderedBins}
-              isCollapsed={tree.collapsedIds.has(bin.id)}
-              hasChildren={tree.renderedBins.some((candidate) => candidate.parent_id === bin.id)}
-              showTreeGutter={showTreeGutter}
-              isBranchDragging={tree.draggedIds.has(bin.id)}
-              isHoverMuted={isHoverMuted}
-              isClipDragging={isClipDragging}
-              isSelected={currentTab === 'bin' && selectedBinId === bin.id}
-              isHovered={hoveredControl === `bin:${bin.id}`}
-              draggedClipId={draggedClipId}
-              disabledDropBinId={disabledDropBinId}
-              pointerDropTargetBinId={pointerDropTargetBinId}
-              onToggleCollapsed={tree.toggleBinCollapsed}
-              onStartBinDrag={tree.startBinDrag}
-              consumeBinDragClick={tree.consumeBinDragClick}
-              onSelectBin={onSelectBin}
-              onClipDropOnBin={onClipDropOnBin}
-              onEditBin={onEditBin}
-              onDeleteBin={onDeleteBin}
-              onBinContextMenu={onBinContextMenu}
-            />
-          ))}
+          {tree.renderedVisibleBins.map((bin) => {
+            if (tree.draggedIds.has(bin.id) && bin.id !== tree.draggedBinId) return null;
+            if (bin.id !== tree.draggedBinId) return renderRow(bin);
+            return (
+              <div key={bin.id} className="sidebar-bin-tree-preview-group space-y-0.5 rounded-md">
+                {draggedBranch.map(renderRow)}
+              </div>
+            );
+          })}
         </nav>
       </div>
     </div>
