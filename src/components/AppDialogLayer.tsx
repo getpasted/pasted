@@ -111,6 +111,7 @@ export function AppDialogLayer({
         key={editingBin ? `edit-${editingBin.id}` : 'new-bin'}
         isOpen={isBinModalOpen}
         editingBin={editingBin}
+        bins={bins}
         features={{
           clipTypes: features.clipTypes,
           fileFormats: features.fileFormats,

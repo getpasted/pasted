@@ -113,6 +113,10 @@ pub struct OcrCandidate {
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub struct Bin {
     pub id: i64,
+    #[serde(default)]
+    pub parent_id: Option<i64>,
+    #[serde(default)]
+    pub sort_order: i64,
     pub name: String,
     pub icon: String,
     pub color: String,

@@ -54,7 +54,7 @@ const settingsService = read('src-tauri/src/settings_service.rs');
 const activityDatabase = read('src-tauri/src/db/activity.rs');
 const analysisActivityDatabase = read('src-tauri/src/db/analysis_activity.rs');
 const analyticsDatabase = read('src-tauri/src/db/analytics.rs');
-const binDatabase = read('src-tauri/src/db/bins.rs');
+const binDatabase = read('src-tauri/src/db/bins.rs') + read('src-tauri/src/db/bin_mutations.rs');
 const captureDatabase = read('src-tauri/src/db/capture.rs');
 const captureStructureDatabase = read('src-tauri/src/db/capture_structure.rs');
 const clipMutationDatabase = read('src-tauri/src/db/clip_mutations.rs');
@@ -1170,6 +1170,7 @@ const sizeRatchets = new Map([
   ['src/components/sidebarNavigationModel.tsx', 82],
   ['src/components/CollapsedSidebar.tsx', 165],
   ['src/components/SidebarBinsSection.tsx', 206],
+  ['src/components/SidebarBinRow.tsx', 175],
   ['src/components/SidebarSearchFooter.tsx', 224],
   ['src/components/BinModal.tsx', 130],
   ['src/components/BinModalBehaviorFields.tsx', 120],

@@ -1,3 +1,5 @@
+mod bin_validation;
+
 use std::collections::HashSet;
 
 use rusqlite::Result;
@@ -209,34 +211,7 @@ impl DbState {
         }
 
         let bin_ids = unique_ids(payload.bins.iter().map(|bin| bin.id).collect(), "Bin ID")?;
-        for bin in &payload.bins {
-            if !matches!(bin.bin_type.as_str(), "category" | "tag") {
-                return Err(rusqlite::Error::InvalidParameterName(format!(
-                    "Transfer Bin {} has an invalid type",
-                    bin.id
-                )));
-            }
-            if let Some(rule) = bin.smart_rule.as_deref() {
-                crate::smart_bins::parse_rule_json(rule).map_err(|error| {
-                    rusqlite::Error::InvalidParameterName(format!(
-                        "Transfer Bin {} has an invalid smart rule: {error}",
-                        bin.id
-                    ))
-                })?;
-                if bin.protect_clips {
-                    return Err(rusqlite::Error::InvalidParameterName(format!(
-                        "Transfer Smart Bin {} cannot apply inherited protection",
-                        bin.id
-                    )));
-                }
-                if bin.conceal_clips {
-                    return Err(rusqlite::Error::InvalidParameterName(format!(
-                        "Transfer Smart Bin {} cannot apply inherited concealment",
-                        bin.id
-                    )));
-                }
-            }
-        }
+        bin_validation::validate_bins(&payload.bins)?;
 
         let clip_ids = unique_ids(
             payload.clips.iter().map(|clip| clip.id).collect(),

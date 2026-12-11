@@ -3,6 +3,7 @@ import { useAltKeyPressed } from '../hooks/useAltKeyPressed';
 import type { ClipItem, Bin, SavedTransform } from '../types';
 import { formatEmojiIcon } from '../utils/emoji';
 import { binTextColor } from '../utils/binColor';
+import { binDepth, binPath } from '../utils/binHierarchy';
 import type { ClipViewPolicy } from '../utils/clipViewPolicy';
 import { safeInvoke as invoke } from '../utils/tauri';
 import { selectedClipDeleteLabel, UI_COPY } from '../utils/uiCopy';
@@ -13,6 +14,7 @@ import { translate } from '../localization/runtime';
 import {
   Copy,
   FolderPlus,
+  Funnel,
   Workflow,
   StickyNote,
   ListPlus,
@@ -159,49 +161,33 @@ export const ContextMenu: React.FC<ContextMenuProps> = ({
               {translate('common.noBin')}
             </MenuItem>
 
-            {bins.filter((b) => !b.smart_rule).map((b) => {
+            {bins.map((b) => {
               const active = Boolean(clip.bin_ids?.includes(b.id));
+              const smart = Boolean(b.smart_rule);
               return (
                 <MenuItem
                   key={b.id}
                   onClick={() => {
+                    if (smart) return;
                     if (active) onRemoveBin(b.id);
                     else onAssignBin(b.id);
                   }}
                   className="gap-2 px-3 py-1.5"
+                  style={{ paddingInlineStart: `${12 + binDepth(b, bins) * 12}px` }}
+                  aria-label={binPath(b, bins)}
                   role="menuitemcheckbox"
                   aria-checked={active}
                   active={active}
+                  disabled={smart}
+                  title={smart ? translate('component.contextMenu.smartBinMembershipIsManagedAutomatically') : undefined}
                 >
                   <span>{formatEmojiIcon(b.icon)}</span>
                   <OverflowText text={b.name} className="bidi-interface-align truncate" style={{ color: binTextColor(b.color) }} />
+                  {smart && <Funnel className="theme-smart-bin-text h-3 w-3" aria-hidden="true" />}
                   {active && <Check className="ms-auto h-3.5 w-3.5" aria-hidden="true" />}
                 </MenuItem>
               );
             })}
-            {bins.some((b) => b.smart_rule) && (
-              <>
-                <MenuDivider />
-                <div className="theme-text-subtle px-3 pb-1 pt-1 text-[10px] font-bold uppercase tracking-wider">
-                  {translate('component.contextMenu.smartBinsAutomatic')}
-                </div>
-              </>
-            )}
-            {bins.filter((b) => b.smart_rule).map((b) => (
-              <MenuItem
-                key={b.id}
-                disabled
-                role="menuitemcheckbox"
-                aria-checked={Boolean(clip.bin_ids?.includes(b.id))}
-                active={Boolean(clip.bin_ids?.includes(b.id))}
-                title={translate('component.contextMenu.smartBinMembershipIsManagedAutomatically')}
-                className="gap-2 px-3 py-1.5"
-              >
-                <span>{formatEmojiIcon(b.icon)}</span>
-                <OverflowText text={b.name} className="bidi-interface-align truncate" style={{ color: binTextColor(b.color) }} />
-                {clip.bin_ids?.includes(b.id) && <Check className="ms-auto h-3.5 w-3.5" aria-hidden="true" />}
-              </MenuItem>
-            ))}
         </MenuSubmenu>
       )}
 

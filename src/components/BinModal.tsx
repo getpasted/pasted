@@ -16,6 +16,8 @@ import {
 } from './AppDialogLayout';
 import { BinModalBehaviorFields } from './BinModalBehaviorFields';
 import { BinModalIdentityFields } from './BinModalIdentityFields';
+import { BinModalKindTabs } from './BinModalKindTabs';
+import { BinModalParentField } from './BinModalParentField';
 import { BinModalSmartRules } from './BinModalSmartRules';
 import { buildBinModalTargets } from './binModalTargets';
 import type { SmartBinFeatures } from './binModalModel';
@@ -24,6 +26,7 @@ import { useContentTypes } from './ContentTypeProvider';
 interface BinModalProps {
   isOpen: boolean;
   editingBin?: Bin | null;
+  bins: Bin[];
   features: SmartBinFeatures;
   fileFormats: string[];
   sources: string[];
@@ -34,6 +37,7 @@ interface BinModalProps {
 export const BinModal: React.FC<BinModalProps> = ({
   isOpen,
   editingBin,
+  bins,
   features,
   fileFormats,
   sources,
@@ -47,6 +51,7 @@ export const BinModal: React.FC<BinModalProps> = ({
   const form = useBinModalForm({
     isOpen,
     editingBin,
+    bins,
     features,
     fileFormats,
     contentTypes,
@@ -86,26 +91,9 @@ export const BinModal: React.FC<BinModalProps> = ({
         </AppDialogHeader>
         <form onSubmit={form.submit} className="flex min-h-0 flex-1 flex-col">
           <AppDialogBody className="space-y-4 text-xs">
-            <div className="flex justify-center">
-              <div className="flex theme-surface p-1 rounded-xl border space-x-1">
-                <button
-                  type="button"
-                  onClick={() => form.setModalTab('bin')}
-                  className={`settings-tab ui-control-radius border border-transparent px-4 py-1.5 text-xs font-semibold transition-none ${form.modalTab === 'bin' ? 'is-active' : ''}`}
-                >
-                  {translate('component.binModal.manual')}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => form.setModalTab('smart')}
-                  className={`settings-tab ui-control-radius border border-transparent px-4 py-1.5 text-xs font-semibold transition-none ${form.modalTab === 'smart' ? 'is-active' : ''}`}
-                >
-                  {translate('component.binModal.smart')}
-                </button>
-              </div>
-            </div>
-
+            <BinModalKindTabs form={form} />
             <BinModalIdentityFields form={form} desktopPlatform={desktopPlatform} />
+            <BinModalParentField form={form} editingBin={editingBin} />
             <BinModalBehaviorFields form={form} features={features} />
             {form.modalTab === 'smart' && (
               <BinModalSmartRules

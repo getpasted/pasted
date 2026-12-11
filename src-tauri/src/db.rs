@@ -11,7 +11,13 @@ use crate::external_import::ExternalTextClip;
 mod activity;
 mod analysis_activity;
 mod analytics;
+mod bin_hierarchy;
+mod bin_tree_moves;
 mod bins;
+#[cfg(any(feature = "gui", test))]
+pub(crate) use bin_hierarchy::bin_path;
+mod bin_clip_order;
+mod bin_mutations;
 mod capture;
 mod capture_structure;
 mod capture_text_analysis;

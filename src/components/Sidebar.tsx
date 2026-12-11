@@ -27,7 +27,7 @@ interface SidebarProps {
   setSelectedBinId: (id: number | null) => void;
   bins: Bin[];
   clipCollectionSummary: ClipCollectionSummary;
-  onRefreshBins?: () => void;
+  onRefreshBins?: () => void | Promise<void>;
   onOpenNewBinModal: () => void;
   onEditBin?: (bin: Bin) => void;
   onDeleteBin?: (bin: Bin) => void;
@@ -59,6 +59,7 @@ const SidebarComponent: React.FC<SidebarProps> = ({
   setSelectedBinId,
   bins,
   clipCollectionSummary,
+  onRefreshBins,
   onOpenNewBinModal,
   onEditBin,
   onDeleteBin,
@@ -84,23 +85,14 @@ const SidebarComponent: React.FC<SidebarProps> = ({
   const { locale } = useLocalization();
   const { definitions: contentTypes } = useContentTypes();
   const isClipDragging = draggedClipId !== null && draggedClipId !== undefined;
-  const {
-    activeDragBinId,
-    sortedBins,
-    binListRef,
-    binReorderOffsets,
-    isBinReorderSettling,
-    isBinReorderActive,
-    startBinDrag: handlePointerDownBin,
-    consumeBinDragClick,
-  } = useSidebarBinOrder(bins, isClipDragging);
+  const binTree = useSidebarBinOrder(bins, isClipDragging, onRefreshBins);
   const {
     hoveredControl: hoveredSidebarControl,
     isHoverMuted: isSidebarHoverMuted,
     onPointerEnter: handleSidebarPointerEnter,
     onPointerMove: handleSidebarPointerMove,
     onPointerLeave: handleSidebarPointerLeave,
-  } = useSidebarHoverState(isClipDragging, isBinReorderActive);
+  } = useSidebarHoverState(isClipDragging, binTree.isDragging);
   const { clipNavItems, toolNavItems } = buildSidebarNavigation(features);
   const clipCountByTab = buildClipCountByTab(clipCollectionSummary, totalClipCount, seqStatus);
   const { typeItems, clipTypeItems, fileFormatItems, sourceItems, sourceIcons } = useSidebarFacets(
@@ -169,7 +161,7 @@ const SidebarComponent: React.FC<SidebarProps> = ({
     return (
       <CollapsedSidebar
         binsEnabled={features.bins}
-        bins={sortedBins}
+        bins={binTree.sortedBins}
         searchEnabled={features.search}
         clipNavItems={clipNavItems}
         toolNavItems={toolNavItems}
@@ -239,7 +231,7 @@ const SidebarComponent: React.FC<SidebarProps> = ({
         />
         {features.bins && (
           <SidebarBinsSection
-            bins={sortedBins}
+            tree={binTree}
             isOpen={sectionState.bins}
             setIsOpen={setSectionOpen('bins')}
             currentTab={currentTab}
@@ -248,14 +240,8 @@ const SidebarComponent: React.FC<SidebarProps> = ({
             draggedClipId={draggedClipId}
             disabledDropBinId={disabledDropBinId}
             pointerDropTargetBinId={pointerDropTargetBinId}
-            activeDragBinId={activeDragBinId}
-            reorderOffsets={binReorderOffsets}
-            isReorderSettling={isBinReorderSettling}
             isHoverMuted={isSidebarHoverMuted}
             hoveredControl={hoveredSidebarControl}
-            binListRef={binListRef}
-            onStartBinDrag={handlePointerDownBin}
-            consumeBinDragClick={consumeBinDragClick}
             onOpenNewBin={onOpenNewBinModal}
             onSelectBin={(id) => {
               setCurrentTab('bin');

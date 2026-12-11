@@ -9,6 +9,7 @@ const sidebar = [
   'src/components/Sidebar.tsx',
   'src/components/CollapsedSidebar.tsx',
   'src/components/SidebarBinsSection.tsx',
+  'src/components/SidebarBinRow.tsx',
   'src/components/SidebarClipSection.tsx',
   'src/components/SidebarFacetSections.tsx',
   'src/components/SidebarSearchFooter.tsx',

@@ -94,9 +94,8 @@ export function AppShellView({ controller }: { controller: AppController }) {
         bins={bins}
         clipCollectionSummary={clipCollectionSummary}
         features={enabledFeatures}
-        onRefreshBins={() => {
-          void Promise.all([fetchBins(), fetchClips(), fetchClipCollectionSummary()]);
-        }}
+        onRefreshBins={() => Promise.all([fetchBins(), fetchClips(), fetchClipCollectionSummary()])
+          .then(() => undefined)}
         onOpenNewBinModal={handleOpenNewBinModal}
         onEditBin={handleEditBin}
         onDeleteBin={handleRequestDeleteBin}
