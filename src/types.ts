@@ -175,6 +175,8 @@ export function getClipOriginKind(
 
 export interface Bin {
   id: number;
+  parent_id?: number | null;
+  sort_order?: number;
   name: string;
   icon: string;
   color: string;

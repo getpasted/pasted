@@ -1,6 +1,8 @@
 pub mod analysis_attempt_policy;
 pub mod analysis_contract;
 pub mod analysis_execution;
+#[cfg(feature = "gui")]
+mod app_builder;
 pub mod app_event_names;
 #[cfg(feature = "gui")]
 pub mod app_events;
@@ -115,26 +117,7 @@ use tauri::Manager;
 pub fn run() {
     let hotkey_manager = Arc::new(hotkey_manager::HotkeyManager::new());
 
-    let mut builder = tauri::Builder::default()
-        .manage(hotkey_manager.clone())
-        .manage(app_updates::PendingUpdate(std::sync::Mutex::new(None)))
-        .on_menu_event(app_menu::handle_menu_event)
-        .plugin(
-            tauri_plugin_window_state::Builder::default()
-                .with_filter(|label| label == "main")
-                .skip_initial_state("main")
-                .with_state_flags(app_windows::main_window_state_flags())
-                .build(),
-        )
-        .plugin(tauri_plugin_dialog::init());
-
-    if app_updates::updater_is_configured() {
-        builder = builder.plugin(
-            tauri_plugin_updater::Builder::new()
-                .pubkey(app_updates::updater_public_key())
-                .build(),
-        );
-    }
+    let builder = app_builder::base_builder(hotkey_manager.clone());
 
     builder
         .plugin(single_instance::init())
@@ -279,6 +262,8 @@ pub fn run() {
             commands::get_bins,
             commands::create_bin,
             commands::update_bin,
+            commands::reorder_bin_siblings,
+            commands::move_bin_subtree,
             commands::delete_bin,
             commands::get_manual_transforms,
             commands::create_manual_transform,

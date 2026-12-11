@@ -1,6 +1,24 @@
 use super::super::*;
 use super::*;
 
+fn parent_id_argument(args: &[String]) -> Option<i64> {
+    let value = argument_value(args, "--parent-id");
+    if args.iter().any(|argument| argument == "--parent-id") && value.is_none() {
+        eprintln!("--parent-id requires a positive Bin ID.");
+        std::process::exit(2);
+    }
+    value.map(|value| {
+        value
+            .parse::<i64>()
+            .ok()
+            .filter(|id| *id > 0)
+            .unwrap_or_else(|| {
+                eprintln!("--parent-id requires a positive Bin ID.");
+                std::process::exit(2);
+            })
+    })
+}
+
 pub(crate) fn run_bins(args: Vec<String>, db_path: PathBuf, _conn: Connection) -> Result<()> {
     let db = DbState::new(db_path.clone())?;
     let bins_setting = db.get_setting(Feature::Bins.setting_key())?;
@@ -20,10 +38,21 @@ pub(crate) fn run_bins(args: Vec<String>, db_path: PathBuf, _conn: Connection) -
                     })?
                 );
             } else {
+                let parents = bins
+                    .iter()
+                    .map(|bin| (bin.id, bin.parent_id))
+                    .collect::<std::collections::HashMap<_, _>>();
                 for bin in bins {
+                    let mut depth = 0;
+                    let mut parent_id = bin.parent_id;
+                    while let Some(id) = parent_id {
+                        depth += 1;
+                        parent_id = parents.get(&id).copied().flatten();
+                    }
                     println!(
-                        "{}\t{}\t{} clips",
+                        "{}\t{}{}\t{} clips",
                         bin.id,
+                        "  ".repeat(depth),
                         bin.name,
                         bin.clip_count.unwrap_or(0)
                     );
@@ -45,18 +74,19 @@ pub(crate) fn run_bins(args: Vec<String>, db_path: PathBuf, _conn: Connection) -
         }
         "create" | "new" => {
             let name = argument_value(&args, "--name").unwrap_or_else(|| {
-            eprintln!("Usage: pasted bin create --name NAME [--icon ICON] [--color COLOR] [--smart-rule-json JSON] [--transform REF] [--json]");
+            eprintln!("Usage: pasted bin create --name NAME [--parent-id BIN] [--icon ICON] [--color COLOR] [--smart-rule-json JSON] [--transform REF] [--json]");
             std::process::exit(2);
         });
             let smart_rule = argument_value(&args, "--smart-rule-json");
             validate_smart_bin_rule_or_exit(smart_rule.as_deref());
-            let bin = db.create_bin(
+            let bin = db.create_bin_in_parent(
                 &name,
                 argument_value(&args, "--icon").as_deref().unwrap_or("📂"),
                 argument_value(&args, "--color")
                     .as_deref()
                     .unwrap_or("default"),
                 smart_rule.as_deref(),
+                parent_id_argument(&args),
             )?;
             if let Some(transform_ref) = argument_value(&args, "--transform") {
                 db.set_bin_transform_ref(bin.id, Some(&transform_ref))?;
@@ -80,7 +110,18 @@ pub(crate) fn run_bins(args: Vec<String>, db_path: PathBuf, _conn: Connection) -
                 current.smart_rule,
             );
             validate_smart_bin_rule_or_exit(smart_rule.as_deref());
-            db.update_bin(
+            if args.iter().any(|argument| argument == "--clear-parent")
+                && args.iter().any(|argument| argument == "--parent-id")
+            {
+                eprintln!("Use either --parent-id or --clear-parent.");
+                std::process::exit(2);
+            }
+            let parent_id = if args.iter().any(|argument| argument == "--clear-parent") {
+                None
+            } else {
+                parent_id_argument(&args).or(current.parent_id)
+            };
+            db.update_bin_in_parent(
                 bin_id,
                 argument_value(&args, "--name")
                     .as_deref()
@@ -92,6 +133,7 @@ pub(crate) fn run_bins(args: Vec<String>, db_path: PathBuf, _conn: Connection) -
                     .as_deref()
                     .unwrap_or(&current.color),
                 smart_rule.as_deref(),
+                parent_id,
             )?;
             print_bin(
                 &db.get_bin(bin_id)?,
@@ -107,11 +149,12 @@ pub(crate) fn run_bins(args: Vec<String>, db_path: PathBuf, _conn: Connection) -
             let source = db.get_bin(bin_id)?;
             let duplicate_name =
                 argument_value(&args, "--name").unwrap_or_else(|| format!("{} Copy", source.name));
-            let duplicate = db.create_bin(
+            let duplicate = db.create_bin_in_parent(
                 &duplicate_name,
                 &source.icon,
                 &source.color,
                 source.smart_rule.as_deref(),
+                source.parent_id,
             )?;
             if let Some(transform_ref) = db.get_bin_transform_ref(source.id)? {
                 db.set_bin_transform_ref(duplicate.id, Some(&transform_ref))?;

@@ -6,6 +6,7 @@ import { handleAnalyticsBrowserMock } from './analytics';
 import { browserClipListItem, handleClipBrowserMock } from './clips';
 import { handleClipVersionBrowserMock } from './clipVersions';
 import { handleBinBrowserMock } from './bins';
+import { handleBinMutationsBrowserMock } from './binMutations';
 import { handleAnalysisBrowserMock } from './analysis';
 import { handleQueueBrowserMock } from './queue';
 import { handleAppStateBrowserMock } from './appState';
@@ -149,6 +150,7 @@ export async function invokeLibraryBrowserMock<T>(
     handleClipBrowserMock(cmd, args, mockClips, mockBins, withMockProtection),
     handleClipVersionBrowserMock(cmd, args, mockClips),
     handleBinBrowserMock(cmd, mockBins, mockClips),
+    handleBinMutationsBrowserMock(cmd, args, mockBins),
     handleAnalysisBrowserMock(cmd),
     handleQueueBrowserMock(cmd, args),
     handleAppStateBrowserMock(cmd, args),
@@ -343,31 +345,6 @@ export async function invokeLibraryBrowserMock<T>(
       if (binId === null || Number.isInteger(binId)) assignMockClips(ids, binId);
       return true as unknown as T;
     }
-    case 'create_bin': {
-      const id = Math.max(0, ...mockBins.map((bin) => bin.id)) + 1;
-      const created = {
-        id,
-        name: typeof args?.name === 'string' ? args.name : 'Untitled Bin',
-        icon: typeof args?.icon === 'string' ? args.icon : '📂',
-        color: typeof args?.color === 'string' ? args.color : 'default',
-        smart_rule: typeof args?.smartRule === 'string' ? args.smartRule : null,
-        bin_type: 'category',
-        protect_clips: false,
-        conceal_clips: false,
-      };
-      mockBins.push(created);
-      return created as unknown as T;
-    }
-    case 'update_bin': {
-      const bin = mockBins.find((item) => item.id === Number(args?.id));
-      if (bin) {
-        if (typeof args?.name === 'string') bin.name = args.name;
-        if (typeof args?.icon === 'string') bin.icon = args.icon;
-        if (typeof args?.color === 'string') bin.color = args.color;
-        bin.smart_rule = typeof args?.smartRule === 'string' ? args.smartRule : null;
-      }
-      return null as unknown as T;
-    }
     case 'update_bin_protection': {
       const bin = mockBins.find((item) => item.id === Number(args?.id));
       if (bin && !bin.smart_rule) bin.protect_clips = Boolean(args?.protectClips);
@@ -399,6 +376,14 @@ export async function invokeLibraryBrowserMock<T>(
       const id = Number(args?.id);
       const disposition = typeof args?.disposition === 'string' ? args.disposition : 'keep';
       const destinationBinId = Number(args?.destinationBinId);
+      const parentId = mockBins.find((bin) => bin.id === id)?.parent_id ?? null;
+      let nextOrder = Math.max(-1, ...mockBins.filter((bin) => (bin.parent_id ?? null) === parentId)
+        .map((bin) => bin.sort_order ?? bin.id)) + 1;
+      for (const child of mockBins.filter((bin) => bin.parent_id === id)
+        .sort((left, right) => (left.sort_order ?? left.id) - (right.sort_order ?? right.id))) {
+        child.parent_id = parentId;
+        child.sort_order = nextOrder++;
+      }
       mockBins = mockBins.filter((bin) => bin.id !== id);
       for (const clip of mockClips) {
         const belongsToBin = clip.bin_id === id || clip.bin_ids.includes(id);

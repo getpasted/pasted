@@ -1,3 +1,5 @@
+mod bin_import;
+
 use rusqlite::{params, Result};
 
 use super::super::{
@@ -10,7 +12,6 @@ impl DbState {
         let (payload, _) = Self::parse_library_archive(json_str)?;
         let mut conn = self.conn.lock();
         let tx = conn.transaction()?;
-        let mut bin_id_map = std::collections::HashMap::new();
         if payload.content_type_groups.len() > 64 {
             return Err(rusqlite::Error::InvalidParameterName(
                 "Backup contains more than 64 content type groups".to_string(),
@@ -156,42 +157,7 @@ impl DbState {
             .map(|entry| (entry.content_hash.clone(), entry.clone()))
             .collect::<std::collections::HashMap<_, _>>();
 
-        for mut bin in payload.bins {
-            if let Some(rule) = bin.smart_rule.as_mut() {
-                *rule = rule.replace("\"source_app\"", "\"source\"");
-                *rule = crate::smart_bins::normalize_rule_json(rule)
-                    .map_err(rusqlite::Error::InvalidParameterName)?;
-            }
-            let existing_id = tx.query_row(
-                "SELECT id FROM bins WHERE name = ?1 AND COALESCE(bin_type, 'category') = ?2 LIMIT 1",
-                params![bin.name, bin.bin_type],
-                |row| row.get::<_, i64>(0),
-            ).ok();
-            let new_id = if let Some(id) = existing_id {
-                tx.execute(
-                    "UPDATE bins SET icon = ?1, color = ?2, smart_rule = ?3, shortcut = ?4,
-                                     protect_clips = ?5, conceal_clips = ?6 WHERE id = ?7",
-                    params![
-                        bin.icon,
-                        bin.color,
-                        bin.smart_rule,
-                        bin.shortcut,
-                        bin.protect_clips,
-                        bin.conceal_clips,
-                        id
-                    ],
-                )?;
-                id
-            } else {
-                tx.execute(
-                    "INSERT INTO bins (name, icon, color, smart_rule, bin_type, shortcut, protect_clips, conceal_clips, created_at)
-                     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
-                    params![bin.name, bin.icon, bin.color, bin.smart_rule, bin.bin_type, bin.shortcut, bin.protect_clips, bin.conceal_clips, bin.created_at],
-                )?;
-                tx.last_insert_rowid()
-            };
-            bin_id_map.insert(bin.id, new_id);
-        }
+        let bin_id_map = bin_import::import_bins(&tx, payload.bins)?;
 
         for operation in payload.operations {
             // Registry built-ins are definitions, not persisted records.
