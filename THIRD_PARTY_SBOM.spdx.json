@@ -3,7 +3,7 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "Pasted-1.2.3-distributed-components",
-  "documentNamespace": "https://getpasted.app/sbom/1.2.3/79c5a8a86a09c4c6704bae600b70e0e2ae142a377ba31a9a727ebd3a460cf565",
+  "documentNamespace": "https://getpasted.app/sbom/1.2.3/eb6154b3f522da240ecba2a48441048c34749f547e42d8f48afa484ad30d5a2e",
   "creationInfo": {
     "creators": [
       "Tool: Pasted deterministic dependency inventory"
@@ -658,9 +658,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-cargo-d9199e1af7d08f45",
+      "SPDXID": "SPDXRef-cargo-c03afa08fa9187f3",
       "name": "chrono",
-      "versionInfo": "0.4.45",
+      "versionInfo": "0.4.46",
       "downloadLocation": "https://github.com/chronotope/chrono",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT OR Apache-2.0",
@@ -670,7 +670,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:cargo/chrono@0.4.45"
+          "referenceLocator": "pkg:cargo/chrono@0.4.46"
         }
       ]
     },
@@ -4755,9 +4755,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-cargo-d11d11b1d493a45c",
+      "SPDXID": "SPDXRef-cargo-900381e0d03bc958",
       "name": "serde",
-      "versionInfo": "1.0.229",
+      "versionInfo": "1.0.230",
       "downloadLocation": "https://github.com/serde-rs/serde",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT OR Apache-2.0",
@@ -4767,14 +4767,14 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:cargo/serde@1.0.229"
+          "referenceLocator": "pkg:cargo/serde@1.0.230"
         }
       ]
     },
     {
-      "SPDXID": "SPDXRef-cargo-0f54d2cfbc66115f",
+      "SPDXID": "SPDXRef-cargo-5907f2acb98de957",
       "name": "serde_core",
-      "versionInfo": "1.0.229",
+      "versionInfo": "1.0.230",
       "downloadLocation": "https://github.com/serde-rs/serde",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT OR Apache-2.0",
@@ -4784,14 +4784,14 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:cargo/serde_core@1.0.229"
+          "referenceLocator": "pkg:cargo/serde_core@1.0.230"
         }
       ]
     },
     {
-      "SPDXID": "SPDXRef-cargo-54b46a19636b261a",
+      "SPDXID": "SPDXRef-cargo-65a401b6f47b8e44",
       "name": "serde_derive",
-      "versionInfo": "1.0.229",
+      "versionInfo": "1.0.230",
       "downloadLocation": "https://github.com/serde-rs/serde",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT OR Apache-2.0",
@@ -4801,7 +4801,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:cargo/serde_derive@1.0.229"
+          "referenceLocator": "pkg:cargo/serde_derive@1.0.230"
         }
       ]
     },
@@ -9845,7 +9845,7 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-cargo-d9199e1af7d08f45"
+      "relatedSpdxElement": "SPDXRef-cargo-c03afa08fa9187f3"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
@@ -11050,17 +11050,17 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-cargo-d11d11b1d493a45c"
+      "relatedSpdxElement": "SPDXRef-cargo-900381e0d03bc958"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-cargo-0f54d2cfbc66115f"
+      "relatedSpdxElement": "SPDXRef-cargo-5907f2acb98de957"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-cargo-54b46a19636b261a"
+      "relatedSpdxElement": "SPDXRef-cargo-65a401b6f47b8e44"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
