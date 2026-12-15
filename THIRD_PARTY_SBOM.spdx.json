@@ -3,7 +3,7 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "Pasted-1.2.3-distributed-components",
-  "documentNamespace": "https://getpasted.app/sbom/1.2.3/0beabd68b29446512d454f8e69fca1460e70136047811a230bc2dc99260f7bf6",
+  "documentNamespace": "https://getpasted.app/sbom/1.2.3/b7d64594054373ada8706c253b2315376bb2a812399ebeeef78e353e5be69379",
   "creationInfo": {
     "creators": [
       "Tool: Pasted deterministic dependency inventory"
@@ -3072,9 +3072,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-cargo-7eee421ce8a18ad9",
+      "SPDXID": "SPDXRef-cargo-d5c71f4ec1b581b8",
       "name": "libsqlite3-sys",
-      "versionInfo": "0.40.0",
+      "versionInfo": "0.41.0",
       "downloadLocation": "https://github.com/rusqlite/rusqlite",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT",
@@ -3084,7 +3084,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:cargo/libsqlite3-sys@0.40.0"
+          "referenceLocator": "pkg:cargo/libsqlite3-sys@0.41.0"
         }
       ]
     },
@@ -4466,9 +4466,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-cargo-f585588de9b65f12",
+      "SPDXID": "SPDXRef-cargo-633bc0ca43049954",
       "name": "rusqlite",
-      "versionInfo": "0.43.0",
+      "versionInfo": "0.44.0",
       "downloadLocation": "https://github.com/rusqlite/rusqlite",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT",
@@ -4478,7 +4478,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:cargo/rusqlite@0.43.0"
+          "referenceLocator": "pkg:cargo/rusqlite@0.44.0"
         }
       ]
     },
@@ -10555,7 +10555,7 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-cargo-7eee421ce8a18ad9"
+      "relatedSpdxElement": "SPDXRef-cargo-d5c71f4ec1b581b8"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
@@ -10965,7 +10965,7 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-cargo-f585588de9b65f12"
+      "relatedSpdxElement": "SPDXRef-cargo-633bc0ca43049954"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
