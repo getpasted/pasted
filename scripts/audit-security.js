@@ -113,7 +113,7 @@ assert.match(
 );
 assert.match(
   dependabotComplianceApplyWorkflow,
-  /actions: write[\s\S]*?contents: write[\s\S]*?pull-requests: read/,
+  /actions: read\s+contents: write\s+pull-requests: read/,
   'The privileged compliance workflow must declare only its required repository permissions',
 );
 assert.match(
@@ -138,8 +138,13 @@ assert.doesNotMatch(
 );
 assert.match(
   dependabotComplianceApplyWorkflow,
-  /git ls-remote origin[\s\S]*?git push origin "HEAD:refs\/heads\/\$HEAD_BRANCH"[\s\S]*?gh workflow run desktop-builds\.yml[\s\S]*?gh workflow run codeql\.yml/,
-  'The privileged compliance workflow must reject moved heads and dispatch exact-head validation after pushing',
+  /persist-credentials: false[\s\S]*?git show ":\$path"[\s\S]*?createCommitOnBranch[\s\S]*?expectedHeadOid: \$sha[\s\S]*?fileChanges: \{additions: \.\}[\s\S]*?gh api graphql --input -[\s\S]*?\.signature\.isValid and \.signature\.wasSignedByGitHub/,
+  'GitHub must sign the validated index data and reject moved heads atomically',
+);
+assert.doesNotMatch(
+  dependabotComplianceApplyWorkflow,
+  /git (?:commit|push)|actions: write|gh workflow run|\/approve\b/,
+  'The trusted job must leave PR approval to a maintainer and avoid duplicate dispatches',
 );
 assert.match(
   desktopBuildWorkflow,
@@ -153,10 +158,31 @@ assert.match(
 );
 assert.match(
   desktopBuildWorkflow,
+  /id: refresh[\s\S]*?github\.actor == 'dependabot\[bot\]'[\s\S]*?pull_request\.user\.login == 'dependabot\[bot\]'[\s\S]*?head\.repo\.full_name == github\.repository[\s\S]*?startsWith\(github\.event\.pull_request\.head\.ref, 'dependabot\/'\)/,
+  'Only same-repository Dependabot events may wait for a compliance update',
+);
+assert.match(
+  desktopBuildWorkflow,
+  /lock_changed=false[\s\S]*?git show "\$HEAD_SHA:THIRD_PARTY_LICENSES\.json"[\s\S]*?\.packageLock == \$npm and \.cargoLock == \$cargo[\s\S]*?gh api "repos\/\$GITHUB_REPOSITORY\/pulls\/\$PR_NUMBER"[\s\S]*?"\$current" != "\$HEAD_SHA"[\s\S]*?superseded=true[\s\S]*?exit 1/,
+  'Stale lockfiles must fail unless the PR advances to a different head',
+);
+assert.match(
+  desktopBuildWorkflow,
+  /validate-frontend:[\s\S]*?needs: \[validation-scope\][\s\S]*?needs\.validation-scope\.outputs\.superseded != 'true'[\s\S]*?npm run test:frontend/,
+  'Frontend validation must run on every current non-draft PR head',
+);
+assert.match(
+  desktopBuildWorkflow,
   /COMPLIANCE_DISPATCH: \$\{\{ github\.event_name == 'workflow_dispatch' && inputs\.dependency_review_head_ref != '' \}\}[\s\S]*?test "\$COMPLIANCE_DISPATCH" = "true"[\s\S]*?test "\$MACOS_RESULT" = "success"[\s\S]*?test "\$LINUX_RESULT" = "success"[\s\S]*?test "\$WINDOWS_RESULT" = "success"/,
   'Compliance dispatches must require the complete native smoke matrix',
 );
 for (const job of ['smoke-macos', 'smoke-linux', 'smoke-windows']) {
+  const definition = desktopBuildWorkflow.split(`\n  ${job}:\n`)[1]?.split(/\n  [\w-]+:\n/)[0] ?? '';
+  assert.match(
+    definition,
+    /needs: \[validation-scope, validate-frontend, dependency-review, dependency-policy\]/,
+    `${job} must wait for frontend validation and both dependency gates`,
+  );
   assert.match(
     desktopBuildWorkflow,
     new RegExp(`${job}:[\\s\\S]*?github\\.event_name == 'workflow_dispatch'[\\s\\S]*?inputs\\.dependency_review_head_ref != ''`),
