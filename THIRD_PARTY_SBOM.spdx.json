@@ -2,8 +2,8 @@
   "spdxVersion": "SPDX-2.3",
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
-  "name": "Pasted-1.2.3-distributed-components",
-  "documentNamespace": "https://getpasted.app/sbom/1.2.3/b7d64594054373ada8706c253b2315376bb2a812399ebeeef78e353e5be69379",
+  "name": "Pasted-1.3.0-distributed-components",
+  "documentNamespace": "https://getpasted.app/sbom/1.3.0/6889a98e9ccb10a39c27f1bbc41a1fb174f55fc9efd8ccf2505951b47060684a",
   "creationInfo": {
     "creators": [
       "Tool: Pasted deterministic dependency inventory"

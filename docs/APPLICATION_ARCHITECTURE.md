@@ -79,11 +79,20 @@ automation, Files owns preview prefetching, and Image owns bounded encoding and
 OCR scheduling. Their shared context centralizes deduplication, App Exclusions,
 capture suppression, source attribution, and privacy-safe feedback.
 
-The policy is portable apart from its explicitly gated pasteboard generation
-adapter. Platform clipboard reads stay in the monitor, while policy decisions
-and payload preflight are covered by host-independent fixtures. The monitor is a
-small coordinator for pause state, clipboard acquisition, policy resolution, and
-handler dispatch.
+The monitor reads clipboard payloads and dispatches them to the handlers.
+On macOS, `clipboard_capture_policy/pasteboard.rs` reads the pasteboard change
+count and privacy markers. The monitor consumes skipped changes during a pause
+and on the first poll after leaving a fully excluded app. It rechecks the
+generation and markers before ingestion. Portable fixtures cover policy
+decisions and payload preflight.
+
+When Safari is active and a 1Password rule exists, the macOS Accessibility
+adapter checks the signed extension's toolbar button for a popover. The lookup
+is bounded and does not inspect the page or popover contents. The monitor
+keeps the last known popup state on a failed lookup. Hotkeys use that cached
+state to avoid synchronous Accessibility calls. Capture applies the union of
+the current and previous poll's rules on platforms with a change counter so
+partial exclusions also cover a copy immediately before a focus change.
 
 ## Compatibility boundaries
 

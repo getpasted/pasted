@@ -4684,7 +4684,8 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
 TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ================================================================================
-rfd — LICENSE
+MIT License / rfd — LICENSE
+License identifier: MIT
 Used by: rfd 0.17.2 (cargo)
 --------------------------------------------------------------------------------
 MIT License
@@ -8028,7 +8029,7 @@ limitations under the License.
 ================================================================================
 MIT License
 License identifier: MIT
-Used by: ashpd 0.13.0 (cargo), rfd 0.17.2 (cargo)
+Used by: ashpd 0.13.0 (cargo)
 --------------------------------------------------------------------------------
 MIT License
 

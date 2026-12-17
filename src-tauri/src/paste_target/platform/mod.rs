@@ -3,7 +3,7 @@ mod linux;
 #[cfg(target_os = "macos")]
 mod macos;
 #[cfg(target_os = "macos")]
-mod macos_accessibility;
+pub(super) mod macos_accessibility;
 #[cfg(target_os = "windows")]
 mod windows;
 #[cfg(target_os = "windows")]
