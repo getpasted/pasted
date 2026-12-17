@@ -1,8 +1,8 @@
 use rusqlite::{params, Result};
 
 use super::{
-    derived_origin_kind, push_smart_condition, smart_bin_feature_policy, Bin, DbState,
-    SmartBinFeaturePolicy,
+    bin_hierarchy::sort_bins_tree, derived_origin_kind, push_smart_condition,
+    smart_bin_feature_policy, Bin, DbState, SmartBinFeaturePolicy,
 };
 
 type BinRow = (
@@ -16,13 +16,15 @@ type BinRow = (
     bool,
     bool,
     String,
+    Option<i64>,
+    i64,
 );
 
 impl DbState {
     pub fn get_bins(&self) -> Result<Vec<Bin>> {
         let conn = self.conn.lock();
         let features = smart_bin_feature_policy(&conn)?;
-        let mut stmt = conn.prepare("SELECT id, name, icon, color, smart_rule, COALESCE(bin_type, 'category'), shortcut, COALESCE(protect_clips, 0), COALESCE(conceal_clips, 0), created_at FROM bins ORDER BY id ASC")?;
+        let mut stmt = conn.prepare("SELECT id, name, icon, color, smart_rule, COALESCE(bin_type, 'category'), shortcut, COALESCE(protect_clips, 0), COALESCE(conceal_clips, 0), created_at, parent_id, sort_order FROM bins ORDER BY id ASC")?;
         let bin_rows: Vec<BinRow> = stmt
             .query_map([], |row| {
                 Ok((
@@ -36,6 +38,8 @@ impl DbState {
                     row.get(7)?,
                     row.get(8)?,
                     row.get(9)?,
+                    row.get(10)?,
+                    row.get(11)?,
                 ))
             })?
             .collect::<Result<Vec<_>, _>>()?;
@@ -52,6 +56,8 @@ impl DbState {
             protect_clips,
             conceal_clips,
             created_at,
+            parent_id,
+            sort_order,
         ) in bin_rows
         {
             let count: i64 = if let Some(ref sr_json) = smart_rule {
@@ -107,6 +113,8 @@ impl DbState {
 
             bins.push(Bin {
                 id,
+                parent_id,
+                sort_order,
                 name,
                 icon,
                 color,
@@ -120,6 +128,7 @@ impl DbState {
                 created_at,
             });
         }
+        sort_bins_tree(&mut bins)?;
         Ok(bins)
     }
 
@@ -365,288 +374,5 @@ impl DbState {
             }
         }
         Ok(matches)
-    }
-
-    pub fn create_bin_with_type(
-        &self,
-        name: &str,
-        icon: &str,
-        color: &str,
-        smart_rule: Option<&str>,
-        bin_type: &str,
-    ) -> Result<Bin> {
-        let smart_rule = smart_rule
-            .map(crate::smart_bins::normalize_rule_json)
-            .transpose()
-            .map_err(rusqlite::Error::InvalidParameterName)?;
-        let conn = self.conn.lock();
-        conn.execute(
-            "INSERT INTO bins (name, icon, color, smart_rule, bin_type) VALUES (?1, ?2, ?3, ?4, ?5)",
-            params![name, icon, color, smart_rule, bin_type],
-        )?;
-        let id = conn.last_insert_rowid();
-        conn.query_row(
-            "SELECT id, name, icon, color, smart_rule, COALESCE(bin_type, 'category'), shortcut, COALESCE(protect_clips, 0), COALESCE(conceal_clips, 0), created_at FROM bins WHERE id = ?1",
-            params![id],
-            |row| {
-                Ok(Bin {
-                    id: row.get(0)?,
-                    name: row.get(1)?,
-                    icon: row.get(2)?,
-                    color: row.get(3)?,
-                    smart_rule: row.get(4)?,
-                    bin_type: row.get(5)?,
-                    shortcut: row.get(6)?,
-                    protect_clips: row.get(7)?,
-                    conceal_clips: row.get(8)?,
-                    clip_count: Some(0),
-                    clip_order: Vec::new(),
-                    created_at: row.get(9)?,
-                })
-            },
-        )
-    }
-
-    pub fn create_bin(
-        &self,
-        name: &str,
-        icon: &str,
-        color: &str,
-        smart_rule: Option<&str>,
-    ) -> Result<Bin> {
-        self.create_bin_with_type(name, icon, color, smart_rule, "category")
-    }
-
-    pub fn reorder_pinned_clips(&self, ids: Vec<i64>) -> Result<()> {
-        if ids.len() > 100_000 {
-            return Err(rusqlite::Error::InvalidParameterName(
-                "Pinned order exceeds Pasted's safety limit".to_string(),
-            ));
-        }
-        let requested = ids
-            .iter()
-            .copied()
-            .collect::<std::collections::HashSet<_>>();
-        if requested.len() != ids.len() {
-            return Err(rusqlite::Error::InvalidParameterName(
-                "Pinned order contains duplicate clips".to_string(),
-            ));
-        }
-        let current = self
-            .get_clips(None, true)?
-            .into_iter()
-            .map(|clip| clip.id)
-            .collect::<std::collections::HashSet<_>>();
-        if requested != current {
-            return Err(rusqlite::Error::InvalidParameterName(
-                "Pinned order must contain every current pinned clip exactly once".to_string(),
-            ));
-        }
-        let mut conn = self.conn.lock();
-        let tx = conn.transaction()?;
-        for (idx, id) in ids.iter().enumerate() {
-            tx.execute(
-                "UPDATE clips SET pin_order = ?1 WHERE id = ?2",
-                params![idx as i32, id],
-            )?;
-        }
-        tx.commit()
-    }
-
-    pub fn reorder_bin_clips(&self, bin_id: i64, ids: Vec<i64>) -> Result<()> {
-        if ids.len() > 100_000 {
-            return Err(rusqlite::Error::InvalidParameterName(
-                "Bin order exceeds Pasted's safety limit".to_string(),
-            ));
-        }
-        let unique = ids
-            .iter()
-            .copied()
-            .collect::<std::collections::HashSet<_>>();
-        if unique.len() != ids.len() {
-            return Err(rusqlite::Error::InvalidParameterName(
-                "Bin order contains duplicate clips".to_string(),
-            ));
-        }
-        let current_ids = self
-            .get_clips(Some(bin_id), false)?
-            .into_iter()
-            .map(|clip| clip.id)
-            .collect::<std::collections::HashSet<_>>();
-        if current_ids != unique {
-            return Err(rusqlite::Error::InvalidParameterName(
-                "Bin order must contain every current clip exactly once".to_string(),
-            ));
-        }
-
-        let mut conn = self.conn.lock();
-        let tx = conn.transaction()?;
-        let exists: bool = tx.query_row(
-            "SELECT EXISTS(SELECT 1 FROM bins WHERE id = ?1)",
-            params![bin_id],
-            |row| row.get(0),
-        )?;
-        if !exists {
-            return Err(rusqlite::Error::QueryReturnedNoRows);
-        }
-        tx.execute(
-            "DELETE FROM bin_clip_order WHERE bin_id = ?1",
-            params![bin_id],
-        )?;
-        for (position, clip_id) in ids.iter().enumerate() {
-            tx.execute(
-                "INSERT INTO bin_clip_order (bin_id, clip_id, position) VALUES (?1, ?2, ?3)",
-                params![bin_id, clip_id, position as i64],
-            )?;
-        }
-        self.log_activity_internal(
-            &tx,
-            "bin_clips_reordered",
-            &format!("Reordered {} clips in Bin #{bin_id}", ids.len()),
-        )?;
-        tx.commit()
-    }
-
-    pub fn update_bin(
-        &self,
-        id: i64,
-        name: &str,
-        icon: &str,
-        color: &str,
-        smart_rule: Option<&str>,
-    ) -> Result<()> {
-        let smart_rule = smart_rule
-            .map(crate::smart_bins::normalize_rule_json)
-            .transpose()
-            .map_err(rusqlite::Error::InvalidParameterName)?;
-        let conn = self.conn.lock();
-        conn.execute(
-            "UPDATE bins
-             SET name = ?1, icon = ?2, color = ?3, smart_rule = ?4,
-                 protect_clips = CASE WHEN ?4 IS NOT NULL THEN 0 ELSE protect_clips END,
-                 conceal_clips = CASE WHEN ?4 IS NOT NULL THEN 0 ELSE conceal_clips END
-             WHERE id = ?5",
-            params![name, icon, color, smart_rule, id],
-        )?;
-        Ok(())
-    }
-
-    pub fn delete_bin(
-        &self,
-        id: i64,
-        disposition: &str,
-        destination_bin_id: Option<i64>,
-    ) -> Result<()> {
-        let mut conn = self.conn.lock();
-        let tx = conn.transaction()?;
-
-        let bin_name: String =
-            tx.query_row("SELECT name FROM bins WHERE id = ?1", params![id], |row| {
-                row.get(0)
-            })?;
-        let clip_ids = {
-            let mut stmt = tx.prepare(
-                "SELECT id FROM clips
-                 WHERE (is_trashed IS NULL OR is_trashed = 0)
-                   AND (bin_id = ?1 OR id IN (SELECT clip_id FROM clip_bins WHERE bin_id = ?1))",
-            )?;
-            let ids = stmt
-                .query_map(params![id], |row| row.get::<_, i64>(0))?
-                .collect::<Result<Vec<_>>>()?;
-            ids
-        };
-
-        match disposition {
-            "keep" => {
-                for clip_id in &clip_ids {
-                    tx.execute(
-                        "UPDATE clips SET bin_id = NULL WHERE id = ?1 AND bin_id = ?2",
-                        params![clip_id, id],
-                    )?;
-                }
-            }
-            "trash" => {
-                for clip_id in &clip_ids {
-                    let changed = tx.execute(
-                        "UPDATE clips
-                         SET is_trashed = 1,
-                             trashed_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
-                         WHERE id = ?1 AND clips.id NOT IN (SELECT clip_id FROM effective_clip_protection WHERE is_protected = 1)",
-                        params![clip_id],
-                    )?;
-                    if changed > 0 {
-                        self.clear_category_bin_assignments_internal(&tx, *clip_id)?;
-                    } else {
-                        tx.execute(
-                            "UPDATE clips SET bin_id = NULL WHERE id = ?1 AND bin_id = ?2",
-                            params![clip_id, id],
-                        )?;
-                    }
-                }
-                self.enforce_trash_limit_internal(&tx)?;
-            }
-            "move" => {
-                let destination_id = destination_bin_id.ok_or_else(|| {
-                    rusqlite::Error::InvalidParameterName(
-                        "A destination Bin is required when moving clips".to_string(),
-                    )
-                })?;
-                if destination_id == id {
-                    return Err(rusqlite::Error::InvalidParameterName(
-                        "The destination Bin must be different from the deleted Bin".to_string(),
-                    ));
-                }
-                let destination_exists = tx.query_row(
-                    "SELECT EXISTS(
-                         SELECT 1 FROM bins
-                         WHERE id = ?1
-                           AND (smart_rule IS NULL OR TRIM(smart_rule) = '')
-                           AND COALESCE(bin_type, 'category') != 'tag'
-                     )",
-                    params![destination_id],
-                    |row| row.get::<_, bool>(0),
-                )?;
-                if !destination_exists {
-                    return Err(rusqlite::Error::InvalidParameterName(
-                        "The destination must be another manual Bin".to_string(),
-                    ));
-                }
-                for clip_id in &clip_ids {
-                    self.clear_category_bin_assignments_internal(&tx, *clip_id)?;
-                    tx.execute(
-                        "INSERT OR REPLACE INTO clip_bins (clip_id, bin_id) VALUES (?1, ?2)",
-                        params![clip_id, destination_id],
-                    )?;
-                    tx.execute(
-                        "UPDATE clips SET bin_id = ?1 WHERE id = ?2",
-                        params![destination_id, clip_id],
-                    )?;
-                }
-            }
-            _ => {
-                return Err(rusqlite::Error::InvalidParameterName(
-                    "Unknown Bin deletion outcome".to_string(),
-                ));
-            }
-        }
-
-        tx.execute("DELETE FROM clip_bins WHERE bin_id = ?1", params![id])?;
-        tx.execute("DELETE FROM bins WHERE id = ?1", params![id])?;
-        let outcome = match disposition {
-            "trash" => "moved its clips to Trash",
-            "move" => "moved its clips to another Bin",
-            _ => "kept its clips in No Bin",
-        };
-        self.log_activity_internal(
-            &tx,
-            "bin_deleted",
-            &format!(
-                "Deleted Bin \"{}\" and {} ({} clips)",
-                bin_name,
-                outcome,
-                clip_ids.len()
-            ),
-        )?;
-        tx.commit()
     }
 }

@@ -102,8 +102,8 @@ Current and Original cannot be deleted from Version History. In structured outpu
 ```text
 pasted bin list [--json]
 pasted bin get <id> [--json]
-pasted bin create --name <name> [--icon <icon>] [--color <color>] [--smart-rule-json <json>] [--transform <ref>] [--json]
-pasted bin update <id> [--name <name>] [--icon <icon>] [--color <color>] [--smart-rule-json <json> | --clear-smart-rule] [--json]
+pasted bin create --name <name> [--parent-id <bin-id>] [--icon <icon>] [--color <color>] [--smart-rule-json <json>] [--transform <ref>] [--json]
+pasted bin update <id> [--parent-id <bin-id> | --clear-parent] [--name <name>] [--icon <icon>] [--color <color>] [--smart-rule-json <json> | --clear-smart-rule] [--json]
 pasted bin duplicate <id> [--name <name>] [--json]
 pasted bin delete <id> [--disposition keep|trash|move] [--move-to <bin-id>] [--json]
 pasted bin clips <bin-id> [--json]
@@ -114,6 +114,8 @@ pasted bin protect <id> <on|off> [--json]
 ```
 
 `bin order` replaces the complete saved order and rejects invalid/duplicate membership atomically. `bin protect` controls inherited protection for manual Bins and Tags; Smart Bins cannot confer protection. `clip hotkey` assigns a paste-by-ID hotkey and explicitly protects the clip. Clearing the hotkey does not remove that protection. Hotkey mutations require Hotkeys under Functionality; use `pasted settings set enableHotkeys true` to re-enable them. Disabling Hotkeys preserves assignments. A running app stops dispatching them immediately and releases their system registrations when its settings refresh or the app next launches.
+
+`bin list` prints an indented hierarchy and keeps each Bin's ID unchanged. Its `--json` output, as well as `bin get`, `create`, `update`, and `duplicate --json`, includes `parent_id` and `sort_order`. `bin duplicate` creates the copy beneath the same parent as the source. Parent changes do not move clips or inherit Bin behavior. Parent IDs must exist, and self-parenting, cycles, and trees deeper than eight Bins are rejected.
 
 Smart Bin rules use the version 1 `clip_type`, `content_type`, `file_format`, and `source` collection axes. Conditions support case-insensitive `is` and `contains` operators and combine with `match: "any"` or `match: "all"`.
 

@@ -29,6 +29,8 @@ export type MockClip = {
 
 export type MockBin = {
   id: number;
+  parent_id?: number | null;
+  sort_order?: number;
   name: string;
   icon: string;
   color: string;

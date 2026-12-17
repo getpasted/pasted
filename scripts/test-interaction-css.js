@@ -21,6 +21,7 @@ const sidebarComponent = [
   'src/components/Sidebar.tsx',
   'src/components/CollapsedSidebar.tsx',
   'src/components/SidebarBinsSection.tsx',
+  'src/components/SidebarBinRow.tsx',
   'src/components/SidebarSearchFooter.tsx',
   'src/hooks/useSidebarHoverState.ts',
 ].map(read).join('\n');
