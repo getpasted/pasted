@@ -1,5 +1,13 @@
 use crate::db::DbState;
 use serde::Deserialize;
+use std::sync::atomic::{AtomicBool, Ordering};
+
+mod capture;
+pub(crate) use capture::CaptureRules;
+
+// Only the clipboard monitor performs Accessibility IPC. Hotkey callbacks use
+// its latest observation and still resolve the current user settings.
+static SAFARI_POPUP_OPEN: AtomicBool = AtomicBool::new(false);
 
 const MAX_APP_EXCLUSIONS: usize = 256;
 const MAX_APP_NAME_BYTES: usize = 256;
@@ -120,13 +128,40 @@ fn name_matches(active_app: &str, excluded_app: &str) -> bool {
         .is_some_and(|suffix| suffix.starts_with(' '))
 }
 
-pub(crate) fn matching_rule<'a>(
+fn matching_rule<'a>(
     rules: &'a [AppExclusionRule],
     active_app: &str,
 ) -> Option<&'a AppExclusionRule> {
     rules
         .iter()
         .find(|rule| name_matches(active_app, &rule.name))
+}
+
+impl AppExclusionRule {
+    fn include(&mut self, other: &Self) {
+        self.ignore_text |= other.ignore_text;
+        self.ignore_images |= other.ignore_images;
+        self.ignore_files |= other.ignore_files;
+        self.ignore_hotkeys |= other.ignore_hotkeys;
+    }
+}
+
+fn rule_with_popup(
+    rules: &[AppExclusionRule],
+    app: &str,
+    popup_open: impl FnOnce() -> bool,
+) -> Option<AppExclusionRule> {
+    let host = matching_rule(rules, app);
+    if app.eq_ignore_ascii_case("Safari") {
+        if let Some(extension) = matching_rule(rules, "1Password").filter(|_| popup_open()) {
+            let mut rule = extension.clone();
+            if let Some(browser) = host {
+                rule.include(browser);
+            }
+            return Some(rule);
+        }
+    }
+    host.cloned()
 }
 
 pub(crate) fn ignores_capture(rule: &AppExclusionRule, kind: ExcludedCaptureKind) -> bool {
@@ -145,7 +180,10 @@ pub(crate) fn should_ignore_hotkeys(db: &DbState, active_app: Option<&str>) -> b
     let Some(active_app) = active_app else {
         return false;
     };
-    matching_rule(&load_rules(db), active_app).is_some_and(|rule| rule.ignore_hotkeys)
+    rule_with_popup(&load_rules(db), active_app, || {
+        SAFARI_POPUP_OPEN.load(Ordering::Relaxed)
+    })
+    .is_some_and(|rule| rule.ignore_hotkeys)
 }
 
 #[cfg(test)]
@@ -153,6 +191,31 @@ mod tests {
     use super::*;
     use rusqlite::Connection;
     use std::time::{SystemTime, UNIX_EPOCH};
+
+    #[test]
+    fn safari_only_inherits_the_configured_rule_while_the_popup_is_open() {
+        let rules = parse_rules(None);
+        assert!(ignores_all_capture(
+            &rule_with_popup(&rules, "Safari", || true).unwrap()
+        ));
+        assert!(rule_with_popup(&rules, "Safari", || false).is_none());
+        assert!(rule_with_popup(&rules, "Finder", || panic!()).is_none());
+        assert!(rule_with_popup(&[], "Safari", || panic!()).is_none());
+
+        let rules = parse_rules(Some(
+            r#"[
+            {"name":"Safari","ignoreText":false,"ignoreFiles":false,"ignoreHotkeys":true},
+            {"name":"1Password","ignoreImages":false,"ignoreFiles":false}
+        ]"#,
+        ));
+        let open = rule_with_popup(&rules, "Safari", || true).unwrap();
+        assert!(open.ignore_text && open.ignore_images && open.ignore_hotkeys);
+        assert!(!open.ignore_files);
+        assert_eq!(
+            rule_with_popup(&rules, "Safari", || false).as_ref(),
+            Some(&rules[0])
+        );
+    }
 
     #[test]
     fn missing_invalid_and_legacy_settings_migrate_safely() {

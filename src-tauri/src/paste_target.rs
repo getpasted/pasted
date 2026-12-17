@@ -229,9 +229,8 @@ pub(crate) fn active_application_context(
     platform::active_application_context(include_private_mode_signal)
 }
 
-pub(crate) fn active_application_name() -> Option<String> {
-    active_application_context(false).map(|context| context.name)
-}
+#[cfg(target_os = "macos")]
+pub(crate) use platform::macos_accessibility::safari_onepassword_popup_open;
 
 pub(crate) fn focused_smart_paste_context() -> Result<crate::smart_paste::SmartPasteContext, String>
 {

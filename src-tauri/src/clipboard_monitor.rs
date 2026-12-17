@@ -6,9 +6,9 @@ use std::time::Duration;
 use tauri::{AppHandle, Manager};
 
 use crate::clipboard_capture_policy::{
-    already_processed_change, clipboard_change_marker, composite_image_source,
-    configured_capture_bytes, inferred_screenshot_source, is_image_file_path, is_pasted_source,
-    resolved_capture_source, should_coalesce_recent_image, should_prefer_composite_image,
+    clipboard_change_marker, composite_image_source, configured_capture_bytes, finish_change,
+    inferred_screenshot_source, is_image_file_path, is_pasted_source, resolved_capture_source,
+    should_coalesce_recent_image, should_prefer_composite_image, should_skip_change,
     RecentImageCapture, FILE_IMAGE_STABILIZATION_ATTEMPTS, FILE_IMAGE_STABILIZATION_INTERVAL,
 };
 use crate::clipboard_image::{image_file_clipboard_payload, image_file_rgba_fingerprint};
@@ -73,27 +73,26 @@ pub fn start_clipboard_monitor(
         // matching clip that the user already moved to Trash.
         let mut last_processed_change_marker = clipboard_change_marker();
         let mut initial_snapshot_pending = last_processed_change_marker.is_none();
+        let mut exclusions = crate::app_exclusions::CaptureRules::default();
         let mut auto_paused_app: Option<String> = None;
         let mut recent_image_capture: Option<RecentImageCapture> = None;
 
         while running_clone.load(Ordering::Relaxed) {
             thread::sleep(Duration::from_millis(300));
 
+            let change_marker = clipboard_change_marker();
             let inspect_private_mode = crate::private_browsing::is_enabled(&db_state);
             let active_context =
                 crate::paste_target::active_application_context(inspect_private_mode);
             let active_app_opt = active_context.as_ref().map(|context| context.name.clone());
-            let exclusion_rules = crate::app_exclusions::load_rules(&db_state);
-            let active_exclusion = active_app_opt.as_deref().and_then(|active_app| {
-                crate::app_exclusions::matching_rule(&exclusion_rules, active_app)
-            });
+            let decision = exclusions.poll(&db_state, active_app_opt.as_deref(), change_marker);
+            let active_exclusion = decision.rule.as_ref();
             let private_browser_excluded = active_context
                 .as_ref()
                 .is_some_and(|context| crate::private_browsing::should_exclude(&db_state, context));
-            let fully_excluded_app = active_app_opt.as_ref().filter(|_| {
-                private_browser_excluded
-                    || active_exclusion.is_some_and(crate::app_exclusions::ignores_all_capture)
-            });
+            let fully_excluded_app =
+                decision.paused_app(active_app_opt.as_ref(), private_browser_excluded);
+            let leaving_excluded_app = fully_excluded_app.is_none() && auto_paused_app.is_some();
 
             // Only a rule that excludes every capture kind presents as a full recording pause.
             // Partial rules remain active below and suppress only their selected clipboard kind.
@@ -121,20 +120,27 @@ pub fn start_clipboard_monitor(
                 crate::app_events::emit_clipboard_pause_changed(&app, is_still_paused, None);
             }
 
-            if is_manually_paused_clone.load(Ordering::Relaxed)
-                || is_auto_paused_clone.load(Ordering::Relaxed)
-            {
+            if should_skip_change(
+                change_marker,
+                is_manually_paused_clone.load(Ordering::Relaxed)
+                    || is_auto_paused_clone.load(Ordering::Relaxed)
+                    || (leaving_excluded_app && change_marker.is_some()),
+                &mut last_processed_change_marker,
+            ) {
+                if active_exclusion.is_some() {
+                    exclusions.preserve_if_replaced(&decision, clipboard_change_marker());
+                }
                 continue;
             }
 
+            let mut finish_read = || {
+                let accepted = finish_change(change_marker, &mut last_processed_change_marker);
+                exclusions.preserve_if_replaced(&decision, last_processed_change_marker);
+                accepted
+            };
             let capture_suppressed = app
                 .try_state::<Arc<crate::app_lock::AppLockState>>()
                 .is_some_and(|state| !crate::app_lock::capture_allowed(&db_state, &state));
-
-            let change_marker = clipboard_change_marker();
-            if already_processed_change(change_marker, last_processed_change_marker) {
-                continue;
-            }
 
             let clipboard_files = clipboard.get().file_list().unwrap_or_default();
 
@@ -202,6 +208,15 @@ pub fn start_clipboard_monitor(
             } else {
                 resolved_capture_source(active_app_opt.as_deref(), inferred_source)
             };
+            let context = CaptureContext {
+                app: &app,
+                db: &db_state,
+                queue: &seq_state,
+                active_app: active_app_opt.as_deref(),
+                active_exclusion,
+                source: capture_source.unwrap_or("System Clipboard"),
+                suppressed: capture_suppressed || initial_snapshot_pending,
+            };
             let matches_recent_image = clipboard_files.first().is_some_and(|path| {
                 clipboard_files.len() == 1
                     && is_image_file_path(path)
@@ -225,21 +240,14 @@ pub fn start_clipboard_monitor(
             // A single image file accompanied by bitmap bytes is resolved above so screenshot
             // tools retain image/OCR behavior while explicit file-manager copies remain files.
             if !prefer_composite_image && !clipboard_files.is_empty() {
-                last_processed_change_marker = change_marker;
+                if !finish_read() {
+                    continue;
+                }
                 let paths: Vec<String> = clipboard_files
                     .iter()
                     .map(|path| path.to_string_lossy().into_owned())
                     .collect();
                 let hash = crate::clipboard_fingerprint::file_list(&paths);
-                let context = CaptureContext {
-                    app: &app,
-                    db: &db_state,
-                    queue: &seq_state,
-                    active_app: active_app_opt.as_deref(),
-                    active_exclusion,
-                    source: capture_source.unwrap_or("System Clipboard"),
-                    suppressed: capture_suppressed || initial_snapshot_pending,
-                };
                 let coalesced_image = coalesce_with_recent_image
                     .then(|| {
                         recent_image_capture
@@ -260,17 +268,10 @@ pub fn start_clipboard_monitor(
             };
             if let Some(text) = clipboard_text {
                 if !text.is_empty() {
-                    last_processed_change_marker = change_marker;
+                    if !finish_read() {
+                        continue;
+                    }
                     let hash = crate::clipboard_fingerprint::text(&text);
-                    let context = CaptureContext {
-                        app: &app,
-                        db: &db_state,
-                        queue: &seq_state,
-                        active_app: active_app_opt.as_deref(),
-                        active_exclusion,
-                        source: capture_source.unwrap_or("System Clipboard"),
-                        suppressed: capture_suppressed || initial_snapshot_pending,
-                    };
                     ingest_text(
                         &context,
                         text,
@@ -285,16 +286,9 @@ pub fn start_clipboard_monitor(
 
             // Attempt to read image
             if let Some(image) = composite_image.or_else(|| clipboard.get_image().ok()) {
-                last_processed_change_marker = change_marker;
-                let context = CaptureContext {
-                    app: &app,
-                    db: &db_state,
-                    queue: &seq_state,
-                    active_app: active_app_opt.as_deref(),
-                    active_exclusion,
-                    source: capture_source.unwrap_or("System Clipboard"),
-                    suppressed: capture_suppressed || initial_snapshot_pending,
-                };
+                if !finish_read() {
+                    continue;
+                }
                 let reattribute_source = (is_pasted_source(active_app_opt.as_deref())
                     && recent_image_capture
                         .as_ref()
