@@ -138,6 +138,11 @@ assert.doesNotMatch(
 );
 assert.match(
   dependabotComplianceApplyWorkflow,
+  /branch:\s*\{\s*repositoryNameWithOwner:\s*\$repo,\s*branchName:\s*\$branch\s*\}/,
+  'The signed commit must identify the Dependabot branch using GitHub’s CommittableBranch fields',
+);
+assert.match(
+  dependabotComplianceApplyWorkflow,
   /persist-credentials: false[\s\S]*?git show ":\$path"[\s\S]*?createCommitOnBranch[\s\S]*?expectedHeadOid: \$sha[\s\S]*?fileChanges: \{additions: \.\}[\s\S]*?gh api graphql --input -[\s\S]*?\.signature\.isValid and \.signature\.wasSignedByGitHub/,
   'GitHub must sign the validated index data and reject moved heads atomically',
 );

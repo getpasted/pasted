@@ -15,7 +15,7 @@ Operating-system frameworks are supplied by the operating system. Linux AppImage
 runtime notices are embedded by the AppImage runtime and must remain intact.
 Windows installer-tool components and their notices are included in this inventory.
 
-Component inventory (567)
+Component inventory (568)
 
 - adler2 2.0.1 [cargo; 0BSD OR MIT OR Apache-2.0] — https://github.com/oyvindln/adler2
 - aho-corasick 1.1.5 [cargo; Unlicense OR MIT] — https://github.com/BurntSushi/aho-corasick
@@ -360,7 +360,7 @@ Component inventory (567)
 - tinystr 0.8.4 [cargo; Unicode-3.0] — https://github.com/unicode-org/icu4x
 - tinyvec 1.12.0 [cargo; Zlib OR Apache-2.0 OR MIT] — https://github.com/Lokathor/tinyvec
 - tinyvec_macros 0.1.1 [cargo; MIT OR Apache-2.0 OR Zlib] — https://github.com/Soveu/tinyvec_macros
-- tokio 1.54.1 [cargo; MIT] — https://github.com/tokio-rs/tokio
+- tokio 1.54.2 [cargo; MIT] — https://github.com/tokio-rs/tokio
 - tokio-rustls 0.26.4 [cargo; MIT OR Apache-2.0] — https://github.com/rustls/tokio-rustls
 - tokio-util 0.7.19 [cargo; MIT] — https://github.com/tokio-rs/tokio
 - toml 1.1.4+spec-1.1.0 [cargo; MIT OR Apache-2.0] — https://github.com/toml-rs/toml
@@ -456,8 +456,8 @@ Component inventory (567)
 - xkeysym 0.2.1 [cargo; MIT OR Apache-2.0 OR Zlib] — https://github.com/notgull/xkeysym
 - yoke 0.8.3 [cargo; Unicode-3.0] — https://github.com/unicode-org/icu4x
 - yoke-derive 0.8.2 [cargo; Unicode-3.0] — https://github.com/unicode-org/icu4x
-- zbus 6.6.0 [cargo; MIT] — https://github.com/z-galaxy/zbus/
-- zbus_macros 6.6.0 [cargo; MIT] — https://github.com/z-galaxy/zbus/
+- zbus 6.7.0 [cargo; MIT] — https://github.com/z-galaxy/zbus/
+- zbus_macros 6.8.0 [cargo; MIT] — https://github.com/z-galaxy/zbus/
 - zbus_utils 6.2.0 [cargo; MIT] — https://github.com/z-galaxy/zbus/
 - zcheapstr 1.4.0 [cargo; MIT] — https://github.com/z-galaxy/zcheapstr/
 - zerocopy 0.8.56 [cargo; BSD-2-Clause OR Apache-2.0 OR MIT] — https://github.com/google/zerocopy
@@ -469,7 +469,8 @@ Component inventory (567)
 - zerovec 0.11.8 [cargo; Unicode-3.0] — https://github.com/unicode-org/icu4x
 - zerovec-derive 0.11.6 [cargo; Unicode-3.0] — https://github.com/unicode-org/icu4x
 - zmij 1.0.23 [cargo; MIT] — https://github.com/dtolnay/zmij
-- zruntime 0.2.1 [cargo; MIT] — https://github.com/z-galaxy/zruntime
+- zocket 0.2.1 [cargo; MIT] — https://github.com/z-galaxy/zocket
+- zruntime 0.2.5 [cargo; MIT] — https://github.com/z-galaxy/zruntime
 - zune-core 0.5.3 [cargo; MIT OR Apache-2.0 OR Zlib] — https://github.com/etemesi254/zune-image
 - zune-jpeg 0.5.15 [cargo; MIT OR Apache-2.0 OR Zlib] — https://github.com/etemesi254/zune-image/tree/dev/crates/zune-jpeg
 - @tauri-apps/api 2.12.5 [npm; Apache-2.0 OR MIT] — https://github.com/tauri-apps/tauri
@@ -585,7 +586,7 @@ Component inventory (567)
 - nsis_tauri_utils 0.5.3 [packaging; Apache-2.0] — https://github.com/tauri-apps/nsis-tauri-utils
 - Nullsoft Scriptable Install System 3.11 [packaging; Zlib] — https://github.com/kichik/nsis
 
-License and attribution notices (149)
+License and attribution notices (150)
 
 ================================================================================
 unified — license / vfile — license
@@ -2318,7 +2319,7 @@ DEALINGS IN THE SOFTWARE.
 ================================================================================
 MIT License
 License identifier: MIT
-Used by: tokio 1.54.1 (cargo), tokio-util 0.7.19 (cargo)
+Used by: tokio 1.54.2 (cargo), tokio-util 0.7.19 (cargo)
 --------------------------------------------------------------------------------
 MIT License
 
@@ -2344,7 +2345,7 @@ SOFTWARE.
 ================================================================================
 MIT License
 License identifier: MIT
-Used by: zbus 6.6.0 (cargo), zbus_macros 6.6.0 (cargo), zbus_utils 6.2.0 (cargo)
+Used by: zbus 6.7.0 (cargo), zbus_macros 6.8.0 (cargo), zbus_utils 6.2.0 (cargo)
 --------------------------------------------------------------------------------
 Copyright (c) 2024 Zeeshan Ali Khan & zbus contributors
 
@@ -8348,6 +8349,36 @@ SOFTWARE.
 ================================================================================
 MIT License
 License identifier: MIT
+Used by: zocket 0.2.1 (cargo)
+--------------------------------------------------------------------------------
+Copyright (c) 2026 Zeeshan Ali Khan & zocket contributors
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+================================================================================
+MIT License
+License identifier: MIT
 Used by: plist 1.10.5 (cargo)
 --------------------------------------------------------------------------------
 Copyright (c) 2015 Edward Barnard
@@ -10047,7 +10078,7 @@ SOFTWARE.
 ================================================================================
 MIT License
 License identifier: MIT
-Used by: zruntime 0.2.1 (cargo)
+Used by: zruntime 0.2.5 (cargo)
 --------------------------------------------------------------------------------
 Copyright (c) 2026 Zeeshan Ali Khan & zruntime contributors
 
