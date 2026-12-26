@@ -101,7 +101,17 @@ impl DbState {
         offset: Option<i64>,
     ) -> Result<Vec<ClipItem>> {
         let conn = self.conn.lock();
-        let features = smart_bin_feature_policy(&conn)?;
+        Self::clips_page_in(&conn, bin_id, only_pinned, limit, offset)
+    }
+
+    pub(super) fn clips_page_in(
+        conn: &Connection,
+        bin_id: Option<i64>,
+        only_pinned: bool,
+        limit: Option<i64>,
+        offset: Option<i64>,
+    ) -> Result<Vec<ClipItem>> {
+        let features = smart_bin_feature_policy(conn)?;
 
         // Check if target bin has smart_rule
         let mut smart_rule_str: Option<String> = None;
@@ -265,7 +275,7 @@ impl DbState {
         for clip in clip_iter {
             clips.push(clip?);
         }
-        append_smart_bin_memberships(&conn, &mut clips)?;
+        append_smart_bin_memberships(conn, &mut clips)?;
         Ok(clips)
     }
 

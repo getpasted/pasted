@@ -2618,5 +2618,14 @@
   "feature.backups.description": "ライブラリのデータをエクスポート、インポート、復元します。",
   "feature.factoryReset.label": "リセット",
   "feature.factoryReset.description": "保存済みデータを消去し、設定を初期値に戻します。",
-  "component.settingsSyncPanel.migrateFromAnotherClipboardManager": "別のクリップボードマネージャーから移行"
+  "component.settingsSyncPanel.migrateFromAnotherClipboardManager": "別のクリップボードマネージャーから移行",
+  "agentShare.action": "エージェントと共有…",
+  "agentShare.title": "エージェントと共有",
+  "agentShare.description": "以下のテキストのみが暗号化されていないJSONファイルに保存されます。信頼できるエージェントとのみ共有してください。",
+  "agentShare.loading": "プレビューを準備中…",
+  "agentShare.save": "JSONを保存…",
+  "agentShare.limit": "クリップは100件以内、JSONファイルは256 KB以内にしてください。",
+  "agentShare.unavailable": "共有できるテキストがありません。表示中のテキストクリップを選んでやり直してください。",
+  "agentShare.changed": "選択内容が変わりました。プレビューを閉じてもう一度確認してください。",
+  "agentShare.path": "書き込み可能なフォルダで新しいファイル名を選んでください。"
 }

@@ -2,6 +2,7 @@ import { Edit3, Trash2 } from 'lucide-react';
 import type { Bin } from '../types';
 import { AnchoredMenu, MenuDivider, MenuItem } from './AnchoredMenu';
 import { translate } from '../localization/runtime';
+import { AgentShareItem } from './AgentShare';
 
 interface BinContextMenuProps {
   menu: { x: number; y: number; bin: Bin };
@@ -25,6 +26,7 @@ export function BinContextMenu({ menu, onClose, onEdit, onDelete }: BinContextMe
         <Edit3 className="theme-status-info-text w-3.5 h-3.5" />
         <span>{translate('component.binContextMenu.editBin')}</span>
       </MenuItem>
+      <AgentShareItem scope={{ binId: menu.bin.id }} onClose={onClose} />
       <MenuDivider />
       <MenuItem
         danger
