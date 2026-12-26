@@ -29,6 +29,7 @@ import {
   Check,
   FilePenLine,
 } from 'lucide-react';
+import { AgentShareItem } from './AgentShare';
 import { useContentTypes } from './ContentTypeProvider';
 import { clipConcealmentPolicy } from '../utils/clipConcealment';
 
@@ -37,7 +38,7 @@ interface ContextMenuProps {
   y: number;
   clip: ClipItem;
   viewPolicy: ClipViewPolicy;
-  selectedCount?: number;
+  selection: number[];
   bins: Bin[];
   onClose: () => void;
   onCopy: () => void;
@@ -65,7 +66,7 @@ export const ContextMenu: React.FC<ContextMenuProps> = ({
   y,
   clip,
   viewPolicy,
-  selectedCount,
+  selection,
   bins,
   onClose,
   onCopy,
@@ -95,6 +96,7 @@ export const ContextMenu: React.FC<ContextMenuProps> = ({
   const isAltPressed = useAltKeyPressed();
   const protectedByBin = Boolean(clip.protecting_bin_ids?.length);
   const protectionToggleDisabled = Boolean(clip.hotkey) || protectedByBin;
+  const selectedCount = selection.length;
   const concealment = clipConcealmentPolicy(clip, bins, contentTypes);
 
   useEffect(() => {
@@ -141,6 +143,10 @@ export const ContextMenu: React.FC<ContextMenuProps> = ({
       </button>
 
       <MenuDivider />
+
+      {viewPolicy.canOrganize && !concealment.effective && (
+        <AgentShareItem scope={{ clipIds: selection }} onClose={onClose} />
+      )}
 
       {/* Bin */}
       {features.bins && viewPolicy.canAssignBins && (

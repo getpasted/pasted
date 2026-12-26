@@ -2721,5 +2721,14 @@
   "feature.backups.description": "تصدير بيانات المكتبة واستيرادها واستعادتها.",
   "feature.factoryReset.label": "إعادة الضبط",
   "feature.factoryReset.description": "مسح البيانات المحفوظة واستعادة الإعدادات الافتراضية.",
-  "component.settingsSyncPanel.migrateFromAnotherClipboardManager": "الترحيل من مدير حافظة آخر"
+  "component.settingsSyncPanel.migrateFromAnotherClipboardManager": "الترحيل من مدير حافظة آخر",
+  "agentShare.action": "مشاركة مع وكيل…",
+  "agentShare.title": "مشاركة مع وكيل",
+  "agentShare.description": "سيُحفظ النص أدناه فقط في ملف JSON غير مشفر. لا تشاركه إلا مع وكيل موثوق.",
+  "agentShare.loading": "جارٍ تحضير المعاينة…",
+  "agentShare.save": "حفظ JSON…",
+  "agentShare.limit": "حدّد حتى 100 مقطع على ألا يتجاوز حجم ملف JSON ‏256 كيلوبايت.",
+  "agentShare.unavailable": "لا يوجد نص متاح للمشاركة. حدّد مقاطع نصية ظاهرة وحاول مجددًا.",
+  "agentShare.changed": "تغيّر التحديد. أغلق المعاينة وراجع التحديد مجددًا.",
+  "agentShare.path": "اختر اسمًا جديدًا في مجلد قابل للكتابة."
 }

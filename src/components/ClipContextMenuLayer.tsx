@@ -41,7 +41,7 @@ export function ClipContextMenuLayer(props: ClipContextMenuLayerProps) {
     y={props.menu.y}
     clip={clip}
     viewPolicy={getClipViewPolicy(props.currentTab, clip)}
-    selectedCount={props.selectedClipIds.has(clip.id) ? props.selectedClipIds.size : 1}
+    selection={props.selectedClipIds.has(clip.id) ? Array.from(props.selectedClipIds) : [clip.id]}
     bins={props.bins}
     onClose={() => props.setMenu(null)}
     onCopy={() => props.onCopy(clip)}

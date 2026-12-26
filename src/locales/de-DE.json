@@ -2625,5 +2625,14 @@
   "feature.backups.description": "Bibliotheksdaten exportieren, importieren und wiederherstellen.",
   "feature.factoryReset.label": "Zurücksetzen",
   "feature.factoryReset.description": "Gespeicherte Daten löschen und Standardeinstellungen wiederherstellen.",
-  "component.settingsSyncPanel.migrateFromAnotherClipboardManager": "Von einem anderen Zwischenablage-Manager migrieren"
+  "component.settingsSyncPanel.migrateFromAnotherClipboardManager": "Von einem anderen Zwischenablage-Manager migrieren",
+  "agentShare.action": "Mit Agent teilen…",
+  "agentShare.title": "Mit Agent teilen",
+  "agentShare.description": "Nur der folgende Text wird in einer unverschlüsselten JSON-Datei gespeichert. Nur mit einem vertrauenswürdigen Agenten teilen.",
+  "agentShare.loading": "Vorschau wird vorbereitet…",
+  "agentShare.save": "JSON speichern…",
+  "agentShare.limit": "Bis zu 100 Clips auswählen und die JSON-Datei unter 256 KB halten.",
+  "agentShare.unavailable": "Kein geeigneter Text verfügbar. Sichtbare Textclips auswählen und erneut versuchen.",
+  "agentShare.changed": "Die Auswahl hat sich geändert. Vorschau schließen und erneut prüfen.",
+  "agentShare.path": "Einen neuen Dateinamen in einem beschreibbaren Ordner wählen."
 }

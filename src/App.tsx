@@ -1,6 +1,6 @@
 import { AppShellView } from './components/AppShellView';
 import { useAppController } from './hooks/useAppController';
-import { FeatureProvider } from './hooks/useFeatures';
+import { AppProviders } from './components/AppProviders';
 import './App.css';
 
 export default function App() {
@@ -8,8 +8,8 @@ export default function App() {
   const { enabledFeatures } = controller.shell;
 
   return (
-    <FeatureProvider features={enabledFeatures}>
+    <AppProviders features={enabledFeatures}>
       <AppShellView controller={controller} />
-    </FeatureProvider>
+    </AppProviders>
   );
 }

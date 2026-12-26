@@ -17,6 +17,9 @@ pub async fn search_clips(
     .map_err(|error| error.to_string())?
 }
 
+#[path = "agent_share.rs"]
+pub mod agent_share;
+
 #[path = "library_exports.rs"]
 mod exports;
 pub use exports::*;

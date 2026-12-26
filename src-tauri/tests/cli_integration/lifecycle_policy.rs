@@ -1,5 +1,6 @@
 use super::support::*;
 
+mod agent_share;
 mod bin_hierarchy;
 mod copy;
 #[path = "search_history.rs"]

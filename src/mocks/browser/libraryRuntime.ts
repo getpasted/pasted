@@ -530,6 +530,9 @@ export async function invokeLibraryBrowserMock<T>(
       if (bin) bin.hotkey = typeof args?.hotkey === 'string' ? args.hotkey : null;
       return undefined as unknown as T;
     }
+    case 'preview_agent_share':
+    case 'save_agent_share':
+      throw new Error('agent_share_unavailable');
     case 'export_clips_json':
       return JSON.stringify(mockClips) as unknown as T;
     case 'export_clips_csv':

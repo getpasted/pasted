@@ -2649,5 +2649,14 @@
   "feature.backups.description": "ייצוא, ייבוא ושחזור של נתוני הספרייה.",
   "feature.factoryReset.label": "איפוס",
   "feature.factoryReset.description": "מחיקת הנתונים השמורים ושחזור הגדרות ברירת המחדל.",
-  "component.settingsSyncPanel.migrateFromAnotherClipboardManager": "מעבר ממנהל לוח אחר"
+  "component.settingsSyncPanel.migrateFromAnotherClipboardManager": "מעבר ממנהל לוח אחר",
+  "agentShare.action": "שיתוף עם סוכן…",
+  "agentShare.title": "שיתוף עם סוכן",
+  "agentShare.description": "רק הטקסט שלהלן יישמר בקובץ JSON לא מוצפן. יש לשתף אותו רק עם סוכן מהימן.",
+  "agentShare.loading": "הכנת תצוגה מקדימה…",
+  "agentShare.save": "שמירת JSON…",
+  "agentShare.limit": "ניתן לבחור עד 100 קטעים ולשמור קובץ JSON בגודל של עד 256 ק״ב.",
+  "agentShare.unavailable": "אין טקסט זמין לשיתוף. יש לבחור קטעי טקסט גלויים ולנסות שוב.",
+  "agentShare.changed": "הבחירה השתנתה. יש לסגור את התצוגה המקדימה ולבדוק שוב.",
+  "agentShare.path": "יש לבחור שם חדש בתיקייה עם הרשאת כתיבה."
 }

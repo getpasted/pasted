@@ -2625,5 +2625,14 @@
   "feature.backups.description": "Exporta, importa y restaura los datos de la biblioteca.",
   "feature.factoryReset.label": "Restablecer",
   "feature.factoryReset.description": "Borra los datos guardados y restaura los ajustes predeterminados.",
-  "component.settingsSyncPanel.migrateFromAnotherClipboardManager": "Migrar desde otro gestor de portapapeles"
+  "component.settingsSyncPanel.migrateFromAnotherClipboardManager": "Migrar desde otro gestor de portapapeles",
+  "agentShare.action": "Compartir con un agente…",
+  "agentShare.title": "Compartir con un agente",
+  "agentShare.description": "Solo se guardará el texto siguiente en un archivo JSON sin cifrar. Compártelo solo con un agente de confianza.",
+  "agentShare.loading": "Preparando la vista previa…",
+  "agentShare.save": "Guardar JSON…",
+  "agentShare.limit": "Selecciona hasta 100 clips y limita el archivo JSON a 256 KB.",
+  "agentShare.unavailable": "No hay texto disponible para compartir. Selecciona clips de texto visibles e inténtalo de nuevo.",
+  "agentShare.changed": "La selección ha cambiado. Cierra la vista previa y revísala de nuevo.",
+  "agentShare.path": "Elige un nombre nuevo en una carpeta con permiso de escritura."
 }

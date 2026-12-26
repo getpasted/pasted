@@ -2,6 +2,7 @@ pub(super) const HELP_LINES: &[&str] = &[
     "  pasted copy [<text>] [--json] Classify and save content, or pipe stdin",
     "  pasted list [--limit N] [--offset N] [--bin ID|--pinned|--named|--trash] [--json]",
     "  pasted search [query] [--clip TYPE] [--content TYPE] [--format FORMAT] [--source APP] [--ids ID,...] [--trash] [--limit N] [--offset N] [--json]",
+    "  pasted agent export <new-file.json> (--ids ID,... | --bin ID) --yes [--json]",
     "  pasted search-history list [--limit N] [--offset N] [--json]",
     "  pasted search-history delete <id> [--json] | clear --yes [--json]",
     "  pasted import sources [--json] List supported external-history sources",
