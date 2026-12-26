@@ -65,8 +65,9 @@ impl HotkeyManager {
             return;
         }
         if let Some(db) = app.try_state::<Arc<DbState>>() {
-            let active_app = crate::paste_target::active_application_name();
-            if crate::app_exclusions::should_ignore_hotkeys(&db, active_app.as_deref()) {
+            let context = crate::paste_target::active_application_context(false);
+            let name = context.as_ref().map(|app| app.name.as_str());
+            if crate::app_exclusions::should_ignore_hotkeys(&db, name) {
                 return;
             }
         }

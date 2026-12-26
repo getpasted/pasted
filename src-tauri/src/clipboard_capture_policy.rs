@@ -3,6 +3,10 @@ use std::time::{Duration, Instant};
 
 use crate::db::DbState;
 
+mod pasteboard;
+pub(crate) use pasteboard::clipboard_change_marker;
+use pasteboard::clipboard_has_skip_marker;
+
 pub(crate) const FILE_IMAGE_STABILIZATION_ATTEMPTS: usize = 20;
 pub(crate) const FILE_IMAGE_STABILIZATION_INTERVAL: Duration = Duration::from_millis(100);
 
@@ -150,33 +154,86 @@ pub(crate) fn should_coalesce_recent_image(
         && recent_image_is_current
 }
 
-#[cfg(target_os = "macos")]
-pub(crate) fn clipboard_change_marker() -> Option<i64> {
-    use objc::runtime::Object;
-    use objc::{msg_send, sel, sel_impl};
-
-    unsafe {
-        let pasteboard: *mut Object = msg_send![objc::class!(NSPasteboard), generalPasteboard];
-        if pasteboard.is_null() {
-            return None;
-        }
-        let change_count: isize = msg_send![pasteboard, changeCount];
-        i64::try_from(change_count).ok()
-    }
-}
-
-#[cfg(not(target_os = "macos"))]
-pub(crate) fn clipboard_change_marker() -> Option<i64> {
-    None
-}
-
 pub(crate) fn already_processed_change(marker: Option<i64>, processed: Option<i64>) -> bool {
     marker.is_some() && marker == processed
+}
+
+pub(crate) fn should_skip_change(
+    marker: Option<i64>,
+    paused: bool,
+    processed: &mut Option<i64>,
+) -> bool {
+    skip_change(marker, paused, processed, clipboard_has_skip_marker)
+}
+
+fn skip_change(
+    marker: Option<i64>,
+    paused: bool,
+    processed: &mut Option<i64>,
+    marked_private: impl FnOnce() -> bool,
+) -> bool {
+    if already_processed_change(marker, *processed) {
+        return true;
+    }
+    if paused || marked_private() {
+        // Consume skipped copies so that a focus change cannot replay them.
+        *processed = marker.or(*processed);
+        return true;
+    }
+    false
+}
+
+pub(crate) fn finish_change(marker: Option<i64>, processed: &mut Option<i64>) -> bool {
+    // A producer can replace the clipboard during a read, particularly while
+    // waiting for a screenshot. Re-evaluate a replacement on the next poll.
+    let private = clipboard_has_skip_marker();
+    accept_generation(marker, clipboard_change_marker(), private, processed)
+}
+
+fn accept_generation(
+    start: Option<i64>,
+    end: Option<i64>,
+    private: bool,
+    processed: &mut Option<i64>,
+) -> bool {
+    if start != end {
+        return false;
+    }
+    *processed = start;
+    !private
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn paused_and_private_changes_cannot_be_replayed_after_focus_moves() {
+        let mut processed = Some(10);
+        assert!(skip_change(Some(11), true, &mut processed, || panic!()));
+        assert!(skip_change(Some(11), false, &mut processed, || panic!()));
+        assert!(skip_change(Some(12), false, &mut processed, || true));
+        assert!(skip_change(Some(12), false, &mut processed, || panic!()));
+        assert!(!skip_change(Some(13), false, &mut processed, || false));
+        assert_eq!(processed, Some(12));
+    }
+
+    #[test]
+    fn only_stable_unmarked_reads_are_accepted() {
+        let mut processed = Some(10);
+        assert!(!accept_generation(
+            Some(11),
+            Some(12),
+            false,
+            &mut processed
+        ));
+        assert_eq!(processed, Some(10));
+        assert!(!accept_generation(Some(12), Some(12), true, &mut processed));
+        assert_eq!(processed, Some(12));
+        assert!(accept_generation(Some(13), Some(13), false, &mut processed));
+        assert_eq!(processed, Some(13));
+        assert!(accept_generation(None, None, false, &mut None));
+    }
 
     #[test]
     fn screenshot_sources_override_ambiguous_producers() {

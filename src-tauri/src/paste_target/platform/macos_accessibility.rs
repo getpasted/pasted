@@ -1,6 +1,9 @@
 use std::ffi::{c_void, CStr, CString};
 use std::ptr;
 
+mod safari;
+pub(crate) use safari::safari_onepassword_popup_open;
+
 type CfTypeRef = *const c_void;
 type CfStringRef = *const c_void;
 type CfTypeId = usize;

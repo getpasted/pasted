@@ -17,6 +17,7 @@ const nativeAppRuntime = read('src-tauri/src/app_runtime.rs');
 const nativeAppTray = read('src-tauri/src/app_tray.rs');
 const nativeAppWindows = read('src-tauri/src/app_windows.rs');
 const clipboardCapturePolicy = read('src-tauri/src/clipboard_capture_policy.rs');
+const clipboardPasteboard = read('src-tauri/src/clipboard_capture_policy/pasteboard.rs');
 const clipboardIngestion = readRustModuleTree(
   'src-tauri/src/clipboard_ingestion/mod.rs',
   'src-tauri/src/clipboard_ingestion',
@@ -645,7 +646,7 @@ assert.doesNotMatch(clipboardMonitor, /fn inferred_screenshot_source|fn resolved
   'The clipboard monitor must not reclaim source attribution or coalescing policy');
 assert.match(clipboardCapturePolicy, /fn resolved_capture_source[\s\S]*fn should_prefer_composite_image[\s\S]*fn should_coalesce_recent_image/,
   'Capture policy must own source attribution and composite/recent-image decisions');
-assert.match(clipboardCapturePolicy, /cfg\(target_os = "macos"\)[\s\S]*fn clipboard_change_marker[\s\S]*cfg\(not\(target_os = "macos"\)\)/,
+assert.match(clipboardPasteboard, /cfg\(target_os = "macos"\)[\s\S]*fn clipboard_change_marker[\s\S]*cfg\(not\(target_os = "macos"\)\)/,
   'Platform pasteboard generation must retain explicit portable gating');
 for (const handler of ['ingest_files', 'ingest_text', 'ingest_image']) {
   assert.match(clipboardMonitor, new RegExp(handler),

@@ -2,8 +2,8 @@
   "spdxVersion": "SPDX-2.3",
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
-  "name": "Pasted-1.2.3-distributed-components",
-  "documentNamespace": "https://getpasted.app/sbom/1.2.3/79c5a8a86a09c4c6704bae600b70e0e2ae142a377ba31a9a727ebd3a460cf565",
+  "name": "Pasted-1.3.0-distributed-components",
+  "documentNamespace": "https://getpasted.app/sbom/1.3.0/a073cce26d6603af713ca2d7920c2e453ffec64184680eecd39d53c398f0e901",
   "creationInfo": {
     "creators": [
       "Tool: Pasted deterministic dependency inventory"
@@ -658,9 +658,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-cargo-d9199e1af7d08f45",
+      "SPDXID": "SPDXRef-cargo-c03afa08fa9187f3",
       "name": "chrono",
-      "versionInfo": "0.4.45",
+      "versionInfo": "0.4.46",
       "downloadLocation": "https://github.com/chronotope/chrono",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT OR Apache-2.0",
@@ -670,7 +670,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:cargo/chrono@0.4.45"
+          "referenceLocator": "pkg:cargo/chrono@0.4.46"
         }
       ]
     },
@@ -3072,9 +3072,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-cargo-7eee421ce8a18ad9",
+      "SPDXID": "SPDXRef-cargo-d5c71f4ec1b581b8",
       "name": "libsqlite3-sys",
-      "versionInfo": "0.40.0",
+      "versionInfo": "0.41.0",
       "downloadLocation": "https://github.com/rusqlite/rusqlite",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT",
@@ -3084,7 +3084,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:cargo/libsqlite3-sys@0.40.0"
+          "referenceLocator": "pkg:cargo/libsqlite3-sys@0.41.0"
         }
       ]
     },
@@ -4466,9 +4466,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-cargo-f585588de9b65f12",
+      "SPDXID": "SPDXRef-cargo-633bc0ca43049954",
       "name": "rusqlite",
-      "versionInfo": "0.43.0",
+      "versionInfo": "0.44.0",
       "downloadLocation": "https://github.com/rusqlite/rusqlite",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT",
@@ -4478,7 +4478,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:cargo/rusqlite@0.43.0"
+          "referenceLocator": "pkg:cargo/rusqlite@0.44.0"
         }
       ]
     },
@@ -4755,9 +4755,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-cargo-d11d11b1d493a45c",
+      "SPDXID": "SPDXRef-cargo-900381e0d03bc958",
       "name": "serde",
-      "versionInfo": "1.0.229",
+      "versionInfo": "1.0.230",
       "downloadLocation": "https://github.com/serde-rs/serde",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT OR Apache-2.0",
@@ -4767,14 +4767,14 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:cargo/serde@1.0.229"
+          "referenceLocator": "pkg:cargo/serde@1.0.230"
         }
       ]
     },
     {
-      "SPDXID": "SPDXRef-cargo-0f54d2cfbc66115f",
+      "SPDXID": "SPDXRef-cargo-5907f2acb98de957",
       "name": "serde_core",
-      "versionInfo": "1.0.229",
+      "versionInfo": "1.0.230",
       "downloadLocation": "https://github.com/serde-rs/serde",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT OR Apache-2.0",
@@ -4784,14 +4784,14 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:cargo/serde_core@1.0.229"
+          "referenceLocator": "pkg:cargo/serde_core@1.0.230"
         }
       ]
     },
     {
-      "SPDXID": "SPDXRef-cargo-54b46a19636b261a",
+      "SPDXID": "SPDXRef-cargo-65a401b6f47b8e44",
       "name": "serde_derive",
-      "versionInfo": "1.0.229",
+      "versionInfo": "1.0.230",
       "downloadLocation": "https://github.com/serde-rs/serde",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT OR Apache-2.0",
@@ -4801,7 +4801,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:cargo/serde_derive@1.0.229"
+          "referenceLocator": "pkg:cargo/serde_derive@1.0.230"
         }
       ]
     },
@@ -5843,9 +5843,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-cargo-2499cb395c5981cb",
+      "SPDXID": "SPDXRef-cargo-f75f1732d23533c6",
       "name": "tokio",
-      "versionInfo": "1.54.1",
+      "versionInfo": "1.54.2",
       "downloadLocation": "https://github.com/tokio-rs/tokio",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT",
@@ -5855,7 +5855,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:cargo/tokio@1.54.1"
+          "referenceLocator": "pkg:cargo/tokio@1.54.2"
         }
       ]
     },
@@ -7475,9 +7475,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-cargo-d027bb332ff30934",
+      "SPDXID": "SPDXRef-cargo-5de4b63890b32535",
       "name": "zbus",
-      "versionInfo": "6.6.0",
+      "versionInfo": "6.7.0",
       "downloadLocation": "https://github.com/z-galaxy/zbus/",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT",
@@ -7487,14 +7487,14 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:cargo/zbus@6.6.0"
+          "referenceLocator": "pkg:cargo/zbus@6.7.0"
         }
       ]
     },
     {
-      "SPDXID": "SPDXRef-cargo-6fa2c6b45046f59d",
+      "SPDXID": "SPDXRef-cargo-30efc41d9a1bf120",
       "name": "zbus_macros",
-      "versionInfo": "6.6.0",
+      "versionInfo": "6.8.0",
       "downloadLocation": "https://github.com/z-galaxy/zbus/",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT",
@@ -7504,7 +7504,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:cargo/zbus_macros@6.6.0"
+          "referenceLocator": "pkg:cargo/zbus_macros@6.8.0"
         }
       ]
     },
@@ -7696,9 +7696,26 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-cargo-b2f1ca06cea5bacb",
-      "name": "zruntime",
+      "SPDXID": "SPDXRef-cargo-bf520598fc32a545",
+      "name": "zocket",
       "versionInfo": "0.2.1",
+      "downloadLocation": "https://github.com/z-galaxy/zocket",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:cargo/zocket@0.2.1"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-cargo-d677af360e3971d7",
+      "name": "zruntime",
+      "versionInfo": "0.2.5",
       "downloadLocation": "https://github.com/z-galaxy/zruntime",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT",
@@ -7708,7 +7725,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:cargo/zruntime@0.2.1"
+          "referenceLocator": "pkg:cargo/zruntime@0.2.5"
         }
       ]
     },
@@ -7883,9 +7900,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-50d352cfb873ccb0",
+      "SPDXID": "SPDXRef-npm-37abc29fde7e57e7",
       "name": "@types/react",
-      "versionInfo": "19.3.3",
+      "versionInfo": "19.3.4",
       "downloadLocation": "https://github.com/DefinitelyTyped/DefinitelyTyped",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT",
@@ -7895,7 +7912,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40types/react@19.3.3"
+          "referenceLocator": "pkg:npm/%40types/react@19.3.4"
         }
       ]
     },
@@ -8393,9 +8410,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-7a20109ac3643163",
+      "SPDXID": "SPDXRef-npm-67d34eb3f949fe9e",
       "name": "lucide-react",
-      "versionInfo": "1.87.0",
+      "versionInfo": "1.94.0",
       "downloadLocation": "https://github.com/lucide-icons/lucide",
       "filesAnalyzed": false,
       "licenseConcluded": "ISC",
@@ -8405,7 +8422,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/lucide-react@1.87.0"
+          "referenceLocator": "pkg:npm/lucide-react@1.94.0"
         }
       ]
     },
@@ -9845,7 +9862,7 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-cargo-d9199e1af7d08f45"
+      "relatedSpdxElement": "SPDXRef-cargo-c03afa08fa9187f3"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
@@ -10555,7 +10572,7 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-cargo-7eee421ce8a18ad9"
+      "relatedSpdxElement": "SPDXRef-cargo-d5c71f4ec1b581b8"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
@@ -10965,7 +10982,7 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-cargo-f585588de9b65f12"
+      "relatedSpdxElement": "SPDXRef-cargo-633bc0ca43049954"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
@@ -11050,17 +11067,17 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-cargo-d11d11b1d493a45c"
+      "relatedSpdxElement": "SPDXRef-cargo-900381e0d03bc958"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-cargo-0f54d2cfbc66115f"
+      "relatedSpdxElement": "SPDXRef-cargo-5907f2acb98de957"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-cargo-54b46a19636b261a"
+      "relatedSpdxElement": "SPDXRef-cargo-65a401b6f47b8e44"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
@@ -11370,7 +11387,7 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-cargo-2499cb395c5981cb"
+      "relatedSpdxElement": "SPDXRef-cargo-f75f1732d23533c6"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
@@ -11850,12 +11867,12 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-cargo-d027bb332ff30934"
+      "relatedSpdxElement": "SPDXRef-cargo-5de4b63890b32535"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-cargo-6fa2c6b45046f59d"
+      "relatedSpdxElement": "SPDXRef-cargo-30efc41d9a1bf120"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
@@ -11915,7 +11932,12 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-cargo-b2f1ca06cea5bacb"
+      "relatedSpdxElement": "SPDXRef-cargo-bf520598fc32a545"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-cargo-d677af360e3971d7"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
@@ -11970,7 +11992,7 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-npm-50d352cfb873ccb0"
+      "relatedSpdxElement": "SPDXRef-npm-37abc29fde7e57e7"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
@@ -12120,7 +12142,7 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-npm-7a20109ac3643163"
+      "relatedSpdxElement": "SPDXRef-npm-67d34eb3f949fe9e"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",

@@ -8,6 +8,10 @@ The release gate checks production dependency licenses, known Rust advisories, p
 
 - Common password managers and sensitive apps are included in App Exclusions by default.
 - Text, image, file, and Pasted hotkey rules can be configured independently under **Settings → App Exclusions**. Blocking every content kind presents as an automatic capture pause; partial rules skip only the selected kinds.
+- On macOS, Pasted skips copies marked concealed or transient and copies with 1Password's legacy confidential marker, regardless of the focused app.
+- With macOS Accessibility access, Pasted applies the 1Password exclusion when it detects the 1Password toolbar popup in Safari. Safari's own rules still apply. If a check fails while the popup is open, the exclusion stays active until Pasted detects closure or you leave Safari.
+- On macOS the first clipboard check after leaving an excluded app or popup still respects its text, image, and file exclusions. This can skip a new copy made immediately after switching apps.
+- Safari Technology Preview and other extension surfaces aren't covered by popup detection. Unmarked copies can still reach History if the button is hidden, the popup opens and closes between checks, or the extension writes to the clipboard after the first check following closure. Use Autofill or pause recording before copying in those cases.
 - **Exclude private browser windows** blocks capture from private or incognito windows in Safari, Chrome, Edge, Firefox, DuckDuckGo, and Brave when the platform can verify that state. It is independent of the per-browser content rules, so ordinary browser windows can remain eligible.
 - If the operating system or browser does not expose enough information to distinguish the window, choose whether Pasted should continue capturing (the default) or exclude that browser entirely. The same fallback is available through `pasted private-browsing fallback <capture|exclude-browser>`.
 - Native Wayland sessions do not expose the globally focused application, so App Exclusions cannot be enforced there.

@@ -21,7 +21,7 @@ jobs:
       github.event.workflow_run.actor.login == 'dependabot[bot]' &&
       startsWith(github.event.workflow_run.head_branch, 'dependabot/')
     permissions:
-      actions: write
+      actions: read
       contents: write
       pull-requests: read
     runs-on: ubuntu-22.04
@@ -136,7 +136,7 @@ jobs:
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
           fetch-depth: 0
-          token: ${{ secrets.GITHUB_TOKEN }}
+          persist-credentials: false
 
       # The privileged job never executes repository or dependency code. It
       # applies the artifact as data, then revalidates the resulting index.
@@ -170,37 +170,33 @@ jobs:
             exit 1
           fi
 
-      - name: Commit and push the refreshed artifacts
+      - name: Create a signed compliance commit on the validated head
         if: steps.artifact.outputs.has_changes == 'true'
-        id: commit
+        shell: bash
         env:
           EXPECTED_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
           HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          remote_sha="$(git ls-remote origin "refs/heads/$HEAD_BRANCH" | awk 'NR == 1 { print $1 }')"
-          if [ "$remote_sha" != "$EXPECTED_HEAD_SHA" ]; then
-            echo "The Dependabot branch moved before the compliance commit." >&2
-            exit 1
-          fi
+          # Stream only validated index blobs. GitHub signs the commit and
+          # atomically rejects it if the branch has moved since preparation.
+          git diff --cached --name-only -z |
+            while IFS= read -r -d '' path; do
+              git show ":$path" | base64 -w 0 | jq -Rs --arg path "$path" '{path: $path, contents: .}'
+            done |
+            jq -s --arg repo "$GITHUB_REPOSITORY" --arg branch "$HEAD_BRANCH" --arg sha "$EXPECTED_HEAD_SHA" '{
+              query: "mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { oid signature { isValid wasSignedByGitHub } } } }",
+              variables: {input: {
+                branch: {repositoryNameWithOwner: $repo, branchName: $branch},
+                expectedHeadOid: $sha,
+                message: {headline: "chore: refresh dependency compliance artifacts"},
+                fileChanges: {additions: .}
+              }}
+            }' |
+            gh api graphql --input - |
+            jq -er '.data.createCommitOnBranch.commit
+              | select(.signature.isValid and .signature.wasSignedByGitHub) | .oid'
 
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: refresh dependency compliance artifacts"
-          git push origin "HEAD:refs/heads/$HEAD_BRANCH"
-          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-
-      # GITHUB_TOKEN pushes do not emit pull_request or push workflows. Dispatch
-      # the protected validation workflows explicitly against the new exact head.
-      - name: Validate the refreshed exact head
-        if: steps.commit.outputs.sha != ''
-        env:
-          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
-          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
-          NEW_HEAD_SHA: ${{ steps.commit.outputs.sha }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh workflow run desktop-builds.yml \
-            --ref "$HEAD_BRANCH" \
-            -f dependency_review_base_ref="$DEFAULT_BRANCH" \
-            -f dependency_review_head_ref="$NEW_HEAD_SHA"
-          gh workflow run codeql.yml --ref "$HEAD_BRANCH"
+          # GITHUB_TOKEN updates trigger approval-required PR runs. Separate
+          # dispatches duplicate work and cannot satisfy the PR approval.
+          echo "Review the signed changes and approve the pull request workflows to run Desktop builds and CodeQL." >> "$GITHUB_STEP_SUMMARY"

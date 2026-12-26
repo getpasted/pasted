@@ -4,6 +4,14 @@ Notable user-facing changes to Pasted are recorded here. The project follows sem
 
 ## Unreleased
 
+## 1.3.0 (2026-12-16)
+
+- applied the 1Password exclusion to its Safari toolbar popup when macOS Accessibility can detect it, while keeping ordinary Safari copies eligible for History
+- skipped macOS clipboard entries marked concealed or transient, including 1Password's legacy confidential marker
+- prevented copies made during a recording pause from entering History when recording resumes on macOS
+- kept macOS app exclusions in effect through the first check after switching apps, which can also skip a new copy made immediately after switching
+- refreshed frontend, Rust, and packaging dependencies
+
 ## 1.2.3 (2026-11-17)
 
 - kept macOS menu bar icon clicks in the native tray menu instead of focusing the main window and dismissing the menu; and
