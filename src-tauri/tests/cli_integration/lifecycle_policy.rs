@@ -1,6 +1,7 @@
 use super::support::*;
 
 mod bin_hierarchy;
+mod copy;
 #[path = "search_history.rs"]
 mod search_history;
 mod version_support;

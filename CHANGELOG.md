@@ -4,6 +4,8 @@ Notable user-facing changes to Pasted are recorded here. The project follows sem
 
 ## Unreleased
 
+- fixed `pasted copy --json` and `pasted add --json` saving the output flag as clip text when reading from stdin
+
 ## 1.4.0 (2026-12-26)
 
 - added nested manual and Smart Bins with a Parent Bin picker and support for up to eight levels
