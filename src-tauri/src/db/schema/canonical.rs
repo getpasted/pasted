@@ -1,6 +1,7 @@
 use super::*;
 
 mod analysis_history;
+mod bin_schema;
 mod clips;
 mod content_compatibility;
 mod content_registry;
@@ -10,6 +11,7 @@ mod organization;
 mod search_history;
 mod visual_labels;
 
+use bin_schema::initialize_bin_schema;
 use clips::initialize_clip_schema;
 use content_compatibility::finalize_content_registry;
 use content_registry::initialize_content_registry;

@@ -19,6 +19,7 @@ const source = createStorage({
   pasted_sidebar_width: '284',
   pasted_list_width: '412',
   pasted_bin_order: '[3,1,2]',
+  pasted_collapsed_bin_ids: '[4,8]',
   pasted_scroll_positions: '{"version":1,"positions":{"activity":{"scrollTop":640}}}',
   unrelated_secret: 'must-not-leave-storage',
 });
@@ -30,6 +31,7 @@ assert.deepEqual(JSON.parse(encoded), {
     pasted_sidebar_width: '284',
     pasted_list_width: '412',
     pasted_bin_order: '[3,1,2]',
+    pasted_collapsed_bin_ids: '[4,8]',
     pasted_scroll_positions: '{"version":1,"positions":{"activity":{"scrollTop":640}}}',
   },
 });
@@ -45,6 +47,7 @@ assert.deepEqual(destination.snapshot(), {
   pasted_sidebar_width: '284',
   pasted_list_width: '412',
   pasted_bin_order: '[3,1,2]',
+  pasted_collapsed_bin_ids: '[4,8]',
   pasted_scroll_positions: '{"version":1,"positions":{"activity":{"scrollTop":640}}}',
   unrelated_secret: 'preserved',
 });

@@ -45,6 +45,11 @@ impl DbState {
         // Opening through DbState applies any forward migrations before the live
         // library is replaced. A failed migration leaves the current library intact.
         let migrated = DbState::new(temporary.clone())?;
+        if let Err(error) = migrated.get_bins() {
+            drop(migrated);
+            let _ = fs::remove_file(&temporary);
+            return Err(error);
+        }
         if let Some(client_state) = manifest.client_state_json.as_deref() {
             migrated.save_setting(PENDING_CLIENT_STATE_SETTING, client_state)?;
         }

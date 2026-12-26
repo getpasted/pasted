@@ -11,6 +11,7 @@ export interface MenuSelectOption {
   count?: number;
   icon?: ReactNode;
   color?: string;
+  depth?: number;
   disabled?: boolean;
   dividerBefore?: boolean;
 }
@@ -120,7 +121,10 @@ export function MenuSelect({
                   aria-checked={active}
                   active={active}
                   disabled={option.disabled}
-                  style={option.color ? { color: option.color } : undefined}
+                  style={{
+                    ...(option.color ? { color: option.color } : {}),
+                    ...(option.depth ? { paddingInlineStart: `${10 + option.depth * 12}px` } : {}),
+                  }}
                   className={`gap-2 px-2.5 ${compact ? 'py-1.5' : 'py-2'}`}
                   onClick={() => {
                     if (option.disabled) return;

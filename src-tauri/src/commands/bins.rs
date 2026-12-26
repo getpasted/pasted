@@ -4,7 +4,17 @@ use tauri::{AppHandle, State};
 use crate::db::{Bin, DbState};
 use crate::features::{self, Feature};
 
-use super::{refresh_native_app_menu, register_all_app_shortcuts, register_changed_hotkeys};
+use super::refresh_native_app_menu;
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct BinUpdateInput {
+    name: String,
+    icon: String,
+    color: String,
+    smart_rule: Option<String>,
+    parent_id: Option<i64>,
+}
 
 #[tauri::command]
 pub fn get_bins(db: State<'_, Arc<DbState>>) -> Result<Vec<Bin>, String> {
@@ -17,12 +27,13 @@ pub fn create_bin(
     icon: String,
     color: String,
     smart_rule: Option<String>,
+    parent_id: Option<i64>,
     app: AppHandle,
     db: State<'_, Arc<DbState>>,
 ) -> Result<Bin, String> {
     features::require(&db, Feature::Bins)?;
     let bin = db
-        .create_bin(&name, &icon, &color, smart_rule.as_deref())
+        .create_bin_in_parent(&name, &icon, &color, smart_rule.as_deref(), parent_id)
         .map_err(|e| e.to_string())?;
     refresh_native_app_menu(&app, &db);
     Ok(bin)
@@ -50,40 +61,20 @@ pub fn delete_bin(
 #[tauri::command]
 pub fn update_bin(
     id: i64,
-    name: String,
-    icon: String,
-    color: String,
-    smart_rule: Option<String>,
+    input: BinUpdateInput,
     app: AppHandle,
     db: State<'_, Arc<DbState>>,
 ) -> Result<(), String> {
     features::require(&db, Feature::Bins)?;
-    db.update_bin(id, &name, &icon, &color, smart_rule.as_deref())
-        .map_err(|e| e.to_string())?;
+    db.update_bin_in_parent(
+        id,
+        &input.name,
+        &input.icon,
+        &input.color,
+        input.smart_rule.as_deref(),
+        input.parent_id,
+    )
+    .map_err(|e| e.to_string())?;
     refresh_native_app_menu(&app, &db);
-    Ok(())
-}
-
-#[tauri::command]
-pub fn update_bin_hotkey(
-    id: i64,
-    hotkey: Option<String>,
-    db: State<'_, Arc<DbState>>,
-    app: AppHandle,
-) -> Result<(), String> {
-    features::require(&db, Feature::Bins)?;
-    features::require(&db, Feature::Hotkeys)?;
-    let previous = db.get_bin(id).map_err(|error| error.to_string())?.shortcut;
-    db.update_bin_hotkey(id, hotkey.as_deref())
-        .map_err(|e| e.to_string())?;
-    let changed_hotkeys: Vec<String> = hotkey.clone().into_iter().collect();
-    if let Err(error) = register_changed_hotkeys(&app, &changed_hotkeys) {
-        db.update_bin_hotkey(id, previous.as_deref())
-            .map_err(|rollback| {
-                format!("{error}; restoring the previous Bin hotkey failed: {rollback}")
-            })?;
-        let _ = register_all_app_shortcuts(&app);
-        return Err(error);
-    }
     Ok(())
 }

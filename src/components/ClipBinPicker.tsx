@@ -3,9 +3,10 @@ import { Check, ChevronDown, Folder, FolderX, Funnel } from 'lucide-react';
 import type { Bin } from '../types';
 import { binTextColor } from '../utils/binColor';
 import { formatEmojiIcon } from '../utils/emoji';
-import { AnchoredMenu, MenuDivider, MenuItem } from './AnchoredMenu';
+import { AnchoredMenu, MenuItem } from './AnchoredMenu';
 import { OverflowText } from './OverflowText';
 import { translate } from '../localization/runtime';
+import { binDepth, binPath } from '../utils/binHierarchy';
 
 interface ClipBinPickerProps {
   bins: Bin[];
@@ -20,7 +21,6 @@ export function ClipBinPicker({ bins, selectedBinIds, viewedBinId, onClear, onTo
   const [isOpen, setIsOpen] = useState(false);
   const selected = new Set(selectedBinIds);
   const manualBins = bins.filter((bin) => !bin.smart_rule);
-  const smartBins = bins.filter((bin) => Boolean(bin.smart_rule));
   const selectedCount = bins.filter((bin) => selected.has(bin.id)).length;
   const label = selectedCount === 0
     ? translate('common.noBin')
@@ -35,8 +35,10 @@ export function ClipBinPicker({ bins, selectedBinIds, viewedBinId, onClear, onTo
         aria-checked={active}
         active={active}
         disabled={smart}
+        aria-label={binPath(bin, bins)}
         title={smart ? translate('component.clipBinPicker.smartBinMembershipIsManagedAutomatically') : undefined}
         className="gap-2 px-2.5 py-2"
+        style={{ paddingInlineStart: `${10 + binDepth(bin, bins) * 12}px` }}
         onClick={() => {
           const nextSelected = !active;
           if (!nextSelected && bin.id === viewedBinId) setIsOpen(false);
@@ -103,22 +105,7 @@ export function ClipBinPicker({ bins, selectedBinIds, viewedBinId, onClear, onTo
             <FolderX className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span className="min-w-0 flex-1">{translate('common.noBin')}</span>
           </MenuItem>
-          {manualBins.length > 0 && (
-            <>
-              <div className="theme-text-subtle px-2.5 pb-1 pt-2 text-[10px] font-bold uppercase tracking-wider">{translate('component.clipBinPicker.manualBins')}</div>
-              {manualBins.map((bin) => renderBin(bin, false))}
-            </>
-          )}
-          {smartBins.length > 0 && (
-            <>
-              <MenuDivider />
-              <div className="theme-text-subtle flex items-center gap-1.5 px-2.5 pb-1 pt-1 text-[10px] font-bold uppercase tracking-wider">
-                <Funnel className="theme-smart-bin-text h-3 w-3" aria-hidden="true" />
-                {translate('component.clipBinPicker.smartBinsAutomatic')}
-              </div>
-              {smartBins.map((bin) => renderBin(bin, true))}
-            </>
-          )}
+          {bins.map((bin) => renderBin(bin, Boolean(bin.smart_rule)))}
         </AnchoredMenu>
       )}
     </>

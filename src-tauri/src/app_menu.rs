@@ -365,8 +365,8 @@ pub fn install(app: &AppHandle, db: &Arc<DbState>) -> tauri::Result<()> {
             .build()?
     } else {
         let mut builder = SubmenuBuilder::with_id(app, "view.bins", t("native.clips.bins"));
-        for bin in bins {
-            let name = safe_menu_label(&bin.name);
+        for bin in &bins {
+            let name = safe_menu_label(&crate::db::bin_path(bin, &bins));
             let icon = safe_menu_label(&bin.icon);
             let label = if icon.trim().is_empty() {
                 name

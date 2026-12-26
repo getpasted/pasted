@@ -3,6 +3,7 @@ import { Keyboard, MonitorCog, ShieldCheck, TriangleAlert } from 'lucide-react';
 import type { AppSettings, Bin, ManualTransform } from '../types';
 import { transformsApi } from '../api/transforms';
 import { binsApi } from '../api/bins';
+import { binPath } from '../utils/binHierarchy';
 import { safeInvoke as invoke } from '../utils/tauri';
 import { HotkeyRecorder } from './HotkeyRecorder';
 import { SettingsPanelHeader } from './SettingsPanelHeader';
@@ -288,7 +289,7 @@ export function SettingsHotkeysPanel({
         <div className="theme-surface overflow-hidden rounded-xl border">
           {bins.length === 0
             ? <p className="theme-text-subtle p-2.5 text-[11px] italic">{translate('component.settingsHotkeysPanel.noCustomBinsCreatedYetCreateBinsInTheSidebarToAssign')}</p>
-            : bins.map((bin) => <HotkeyRow key={bin.id} label={bin.name} value={bin.hotkey ?? null} onChange={async (hotkey) => {
+            : bins.map((bin) => <HotkeyRow key={bin.id} label={binPath(bin, bins)} value={bin.hotkey ?? null} onChange={async (hotkey) => {
               try {
                 await binsApi.updateHotkey(bin.id, hotkey);
                 onRefreshBins?.();
