@@ -159,27 +159,24 @@ pub fn run_bundled_extractor_helper(arguments: &[String]) -> Option<i32> {
     let request_path = arguments.get(marker + 2).map(Path::new);
     let result = match (method, request_path) {
         (Some(method @ ("apple-vision-ocr" | "apple-vision-labels")), Some(request_path)) => {
-            request::read_images(request_path).map_or_else(
-                || Err("invalid_input"),
-                |images| {
-                    if method == "apple-vision-labels" {
-                        let labels = crate::content_extraction::normalize_visual_labels(
-                            images
-                                .iter()
-                                .flat_map(|image| perform_apple_vision_labels(image))
-                                .collect(),
-                        );
-                        Ok(serde_json::json!({ "text": null, "labels": labels }))
-                    } else {
-                        let text = images
+            request::read_images(request_path).map_or(Err("invalid_input"), |images| {
+                if method == "apple-vision-labels" {
+                    let labels = crate::content_extraction::normalize_visual_labels(
+                        images
                             .iter()
-                            .filter_map(|image| perform_apple_vision_ocr(image))
-                            .collect::<Vec<_>>()
-                            .join("\n");
-                        Ok(serde_json::json!({ "text": text }))
-                    }
-                },
-            )
+                            .flat_map(|image| perform_apple_vision_labels(image))
+                            .collect(),
+                    );
+                    Ok(serde_json::json!({ "text": null, "labels": labels }))
+                } else {
+                    let text = images
+                        .iter()
+                        .filter_map(|image| perform_apple_vision_ocr(image))
+                        .collect::<Vec<_>>()
+                        .join("\n");
+                    Ok(serde_json::json!({ "text": text }))
+                }
+            })
         }
         _ => Err("unsupported_helper"),
     };
