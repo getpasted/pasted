@@ -345,6 +345,8 @@ pub fn run() {
             commands::remove_clip_visual_label,
             commands::reset_clip_visual_labels,
             commands::get_clip_extraction_history,
+            commands::library_access::agent_share::preview_agent_share,
+            commands::library_access::agent_share::save_agent_share,
             commands::library_access::search_clips,
             commands::extract_text_from_file_clip,
             commands::register_hud_hotkey,

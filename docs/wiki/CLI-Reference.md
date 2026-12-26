@@ -99,6 +99,14 @@ Mutating commands report stable summaries and use explicit desired states rather
 
 Current and Original cannot be deleted from Version History. In structured output, `versions --json` identifies them with `is_current` and `is_original`; `delete-version --json` returns `clipId`, `versionId`, and `deleted`. The command permanently removes only the selected historical version. The legacy `revisions`, `restore-revision`, and `delete-revision` spellings remain accepted as compatibility aliases.
 
+## Agent sharing
+
+Create a new [Pasted agent file](Agent-Skill.md) from selected text clips or one Bin. Review the file before giving it to an agent. The file is unencrypted.
+
+```text
+pasted agent export <new-file.json> (--ids ID,... | --bin ID) --yes [--json]
+```
+
 ## Bins and Transforms
 
 ```text

@@ -2621,5 +2621,14 @@
   "feature.backups.description": "Exporter, importer et restaurer les données de la bibliothèque.",
   "feature.factoryReset.label": "Réinitialisation",
   "feature.factoryReset.description": "Effacer les données enregistrées et rétablir les réglages par défaut.",
-  "component.settingsSyncPanel.migrateFromAnotherClipboardManager": "Migrer depuis un autre gestionnaire de presse-papiers"
+  "component.settingsSyncPanel.migrateFromAnotherClipboardManager": "Migrer depuis un autre gestionnaire de presse-papiers",
+  "agentShare.action": "Partager avec un agent…",
+  "agentShare.title": "Partager avec un agent",
+  "agentShare.description": "Seul le texte ci-dessous sera enregistré dans un fichier JSON non chiffré. Ne le partager qu’avec un agent de confiance.",
+  "agentShare.loading": "Préparation de l’aperçu…",
+  "agentShare.save": "Enregistrer le JSON…",
+  "agentShare.limit": "Sélectionner jusqu’à 100 clips et limiter le fichier JSON à 256 Ko.",
+  "agentShare.unavailable": "Aucun texte admissible. Sélectionner des clips de texte visibles et réessayer.",
+  "agentShare.changed": "La sélection a changé. Fermer cet aperçu et vérifier à nouveau la sélection.",
+  "agentShare.path": "Choisir un nouveau nom dans un dossier accessible en écriture."
 }

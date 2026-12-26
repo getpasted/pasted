@@ -9,6 +9,7 @@ use std::path::{Path, PathBuf};
 use crate::external_import::ExternalTextClip;
 
 mod activity;
+pub mod agent_share;
 mod analysis_activity;
 mod analytics;
 mod bin_hierarchy;

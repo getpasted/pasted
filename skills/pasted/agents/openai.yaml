@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pasted"
+  short_description: "Work with selected Pasted clips and Bins"
+  default_prompt: "Use $pasted to summarize the Pasted selection I shared."

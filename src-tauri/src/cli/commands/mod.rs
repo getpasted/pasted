@@ -1,4 +1,5 @@
 pub(super) mod activity;
+pub(super) mod agent;
 pub(super) mod analyzer;
 pub(super) mod app_lock;
 pub(super) mod bins;

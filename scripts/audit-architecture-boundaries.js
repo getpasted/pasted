@@ -35,6 +35,11 @@ const snapshotStorage = readRustModuleTree(
   'src-tauri/src/library_storage/snapshots',
 );
 const storageCommands = read('src-tauri/src/commands/storage.rs');
+const agentShare = read('src-tauri/src/commands/agent_share.rs');
+assert.match(agentShare, /pub async fn save_agent_share[\s\S]*blocking_save_file[\s\S]*spawn_blocking/,
+  'Agent export must use an async picker and recheck the selection off the UI thread');
+assert.match(read('src/components/AgentShare.tsx'), /<AppDialog\b[\s\S]*preview\.clips[\s\S]*agentShare\.save/,
+  'Agent export must preview the actual shared text before opening the picker');
 const liveApp = read('src-tauri/src/live_app.rs');
 const clipboardActions = read('src-tauri/src/clipboard_actions.rs');
 const contentInspection = read('src-tauri/src/content_inspection.rs');

@@ -2621,5 +2621,14 @@
   "feature.backups.description": "Export, import, and restore library data.",
   "feature.factoryReset.label": "Reset",
   "feature.factoryReset.description": "Erase saved data and restore default settings.",
-  "component.settingsSyncPanel.migrateFromAnotherClipboardManager": "Migrate from another clipboard manager"
+  "component.settingsSyncPanel.migrateFromAnotherClipboardManager": "Migrate from another clipboard manager",
+  "agentShare.action": "Share with agent…",
+  "agentShare.title": "Share with agent",
+  "agentShare.description": "Only the text below will be saved in an unencrypted JSON file. Share it only with a trusted agent.",
+  "agentShare.loading": "Preparing preview…",
+  "agentShare.save": "Save JSON…",
+  "agentShare.limit": "Select up to 100 clips and keep the JSON file under 256 KB.",
+  "agentShare.unavailable": "No eligible text is available. Choose visible text clips and try again.",
+  "agentShare.changed": "The selection changed. Close this preview and review it again.",
+  "agentShare.path": "Choose a new filename in a writable folder."
 }

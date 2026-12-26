@@ -202,6 +202,7 @@ fn run_command(
         "recording" | "capture" => cli_commands::live_app::run_recording(&args)?,
         "queue" => cli_commands::live_app::run_queue(&args)?,
         "activity" => cli_commands::activity::run(&args, db_path, conn)?,
+        "agent" => cli_commands::agent::run(&args, db_path)?,
         "transfer" | "archive" => cli_commands::portability::run_transfer(&args, db_path, conn)?,
         "snapshots" => cli_commands::snapshots::run(&args, db_path, conn, session)?,
         "backup" => cli_commands::portability::run_backup(&args, db_path, conn, session)?,
