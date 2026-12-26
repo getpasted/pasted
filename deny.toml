@@ -8,24 +8,9 @@ targets = [
 all-features = true
 
 [advisories]
+# Include indirect dependencies such as GLib in the Linux GTK stack.
+unsound = "all"
 ignore = [
-    { id = "RUSTSEC-2024-0370", reason = "Build-time-only through the GTK3 macros required by Tauri's Linux stack; no safe upgrade is available." },
-    { id = "RUSTSEC-2024-0411", reason = "Unmaintained GTK3 binding required by Tauri's Linux stack; no safe upgrade is available." },
-    { id = "RUSTSEC-2024-0412", reason = "Unmaintained GTK3 binding required by Tauri's Linux stack; no safe upgrade is available." },
-    { id = "RUSTSEC-2024-0413", reason = "Unmaintained GTK3 binding required by Tauri's Linux stack; no safe upgrade is available." },
-    { id = "RUSTSEC-2024-0414", reason = "Unmaintained GTK3 binding required by Tauri's Linux stack; no safe upgrade is available." },
-    { id = "RUSTSEC-2024-0415", reason = "Unmaintained GTK3 binding required by Tauri's Linux stack; no safe upgrade is available." },
-    { id = "RUSTSEC-2024-0416", reason = "Unmaintained GTK3 binding required by Tauri's Linux stack; no safe upgrade is available." },
-    { id = "RUSTSEC-2024-0417", reason = "Unmaintained GTK3 binding required by Tauri's Linux stack; no safe upgrade is available." },
-    { id = "RUSTSEC-2024-0418", reason = "Unmaintained GTK3 binding required by Tauri's Linux stack; no safe upgrade is available." },
-    { id = "RUSTSEC-2024-0419", reason = "Build-time-only GTK3 macro required by Tauri's Linux stack; no safe upgrade is available." },
-    { id = "RUSTSEC-2024-0420", reason = "Unmaintained GTK3 binding required by Tauri's Linux stack; no safe upgrade is available." },
-    { id = "RUSTSEC-2024-0429", reason = "Linux GTK/Tauri transitively requires glib 0.18; Pasted does not use VariantStrIter, and issue #15 tracks the upstream migration." },
-    { id = "RUSTSEC-2025-0075", reason = "Unmaintained Unicode crate transitive through Tauri's URL-pattern parser; no safe upgrade is available." },
-    { id = "RUSTSEC-2025-0080", reason = "Unmaintained Unicode crate transitive through Tauri's URL-pattern parser; no safe upgrade is available." },
-    { id = "RUSTSEC-2025-0081", reason = "Unmaintained Unicode crate transitive through Tauri's URL-pattern parser; no safe upgrade is available." },
-    { id = "RUSTSEC-2025-0098", reason = "Unmaintained Unicode crate transitive through Tauri's URL-pattern parser; no safe upgrade is available." },
-    { id = "RUSTSEC-2025-0100", reason = "Unmaintained Unicode crate transitive through Tauri's URL-pattern parser; no safe upgrade is available." },
     { id = "RUSTSEC-2026-0543", reason = "Informational unmaintained notice for chrono; Pasted uses it directly for timestamp handling and serde_with also depends on it. Migration needs separate compatibility work." },
 ]
 

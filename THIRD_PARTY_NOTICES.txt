@@ -15,7 +15,7 @@ Operating-system frameworks are supplied by the operating system. Linux AppImage
 runtime notices are embedded by the AppImage runtime and must remain intact.
 Windows installer-tool components and their notices are included in this inventory.
 
-Component inventory (568)
+Component inventory (559)
 
 - adler2 2.0.1 [cargo; 0BSD OR MIT OR Apache-2.0] — https://github.com/oyvindln/adler2
 - aho-corasick 1.1.5 [cargo; Unlicense OR MIT] — https://github.com/BurntSushi/aho-corasick
@@ -25,21 +25,20 @@ Component inventory (568)
 - arboard 3.7.0 [cargo; MIT OR Apache-2.0] — https://github.com/1Password/arboard
 - argon2 0.6.0 [cargo; MIT OR Apache-2.0] — https://github.com/RustCrypto/password-hashes
 - ashpd 0.13.0 [cargo; MIT] — https://github.com/bilelmoussaoui/ashpd
+- async-channel 2.5.0 [cargo; Apache-2.0 OR MIT] — https://github.com/smol-rs/async-channel
 - async-trait 0.1.92 [cargo; MIT OR Apache-2.0] — https://github.com/dtolnay/async-trait
-- atk 0.18.2 [cargo; MIT] — https://github.com/gtk-rs/gtk3-rs
-- atk-sys 0.18.2 [cargo; MIT] — https://github.com/gtk-rs/gtk3-rs
+- atk 0.19.0 [cargo; MIT] — https://github.com/gtk-rs/gtk3-rs
+- atk-sys 0.19.0 [cargo; MIT] — https://github.com/gtk-rs/gtk3-rs
 - atomic-waker 1.1.2 [cargo; Apache-2.0 OR MIT] — https://github.com/smol-rs/atomic-waker
 - auto-launch 0.6.0 [cargo; MIT] — https://github.com/zzzgydi/auto-launch.git
 - base64 0.21.7 [cargo; MIT OR Apache-2.0] — https://github.com/marshallpierce/rust-base64
 - base64 0.22.1 [cargo; MIT OR Apache-2.0] — https://github.com/marshallpierce/rust-base64
 - base64 0.23.1 [cargo; MIT OR Apache-2.0] — https://github.com/marshallpierce/rust-base64
 - base64ct 1.8.3 [cargo; Apache-2.0 OR MIT] — https://github.com/RustCrypto/formats
-- bit-set 0.8.0 [cargo; Apache-2.0 OR MIT] — https://github.com/contain-rs/bit-set
-- bit-vec 0.8.0 [cargo; Apache-2.0 OR MIT] — https://github.com/contain-rs/bit-vec
-- bitflags 1.3.2 [cargo; MIT OR Apache-2.0] — https://github.com/bitflags/bitflags
+- bit-set 0.11.1 [cargo; Apache-2.0 OR MIT] — https://github.com/contain-rs/bit-vec
+- bit-vec 0.10.2 [cargo; Apache-2.0 OR MIT] — https://github.com/contain-rs/bit-vec
 - bitflags 2.13.2 [cargo; MIT OR Apache-2.0] — https://github.com/bitflags/bitflags
 - blake2 0.11.0 [cargo; MIT OR Apache-2.0] — https://github.com/RustCrypto/hashes
-- block-buffer 0.10.4 [cargo; MIT OR Apache-2.0] — https://github.com/RustCrypto/utils
 - block-buffer 0.12.1 [cargo; MIT OR Apache-2.0] — https://github.com/RustCrypto/utils
 - block2 0.6.2 [cargo; MIT] — https://github.com/madsmtm/objc2
 - brotli 9.0.0 [cargo; BSD-3-Clause AND MIT] — https://github.com/dropbox/rust-brotli
@@ -48,16 +47,17 @@ Component inventory (568)
 - byteorder 1.5.0 [cargo; Unlicense OR MIT] — https://github.com/BurntSushi/byteorder
 - byteorder-lite 0.1.0 [cargo; Unlicense OR MIT] — https://github.com/image-rs/byteorder-lite
 - bytes 1.12.1 [cargo; MIT] — https://github.com/tokio-rs/bytes
-- cairo-rs 0.18.5 [cargo; MIT] — https://github.com/gtk-rs/gtk-rs-core
-- cairo-sys-rs 0.18.2 [cargo; MIT] — https://github.com/gtk-rs/gtk-rs-core
+- cairo-rs 0.22.11 [cargo; MIT] — https://github.com/gtk-rs/gtk-rs-core
+- cairo-sys-rs 0.22.9 [cargo; MIT] — https://github.com/gtk-rs/gtk-rs-core
 - camino 1.2.5 [cargo; MIT OR Apache-2.0] — https://github.com/camino-rs/camino
-- cargo_metadata 0.19.2 [cargo; MIT] — https://github.com/oli-obk/cargo_metadata
-- cargo-platform 0.1.9 [cargo; MIT OR Apache-2.0] — https://github.com/rust-lang/cargo
+- cargo_metadata 0.23.1 [cargo; MIT] — https://github.com/oli-obk/cargo_metadata
+- cargo-platform 0.3.5 [cargo; MIT OR Apache-2.0] — https://github.com/rust-lang/cargo
 - cfb 0.14.0 [cargo; MIT] — https://github.com/mdsteele/rust-cfb
 - cfg-if 1.0.4 [cargo; MIT OR Apache-2.0] — https://github.com/rust-lang/cfg-if
 - chrono 0.4.46 [cargo; MIT OR Apache-2.0] — https://github.com/chronotope/chrono
 - clipboard-win 5.4.3 [cargo; BSL-1.0] — https://github.com/DoumanAsh/clipboard-win
 - cmov 0.5.4 [cargo; Apache-2.0 OR MIT] — https://github.com/RustCrypto/utils
+- concurrent-queue 2.5.0 [cargo; Apache-2.0 OR MIT] — https://github.com/smol-rs/concurrent-queue
 - const-oid 0.10.2 [cargo; Apache-2.0 OR MIT] — https://github.com/RustCrypto/formats
 - cookie 0.18.3 [cargo; MIT OR Apache-2.0] — https://github.com/SergioBenitez/cookie-rs
 - core-foundation 0.10.1 [cargo; MIT OR Apache-2.0] — https://github.com/servo/core-foundation-rs
@@ -65,14 +65,12 @@ Component inventory (568)
 - core-foundation-sys 0.8.7 [cargo; MIT OR Apache-2.0] — https://github.com/servo/core-foundation-rs
 - core-graphics 0.25.0 [cargo; MIT OR Apache-2.0] — https://github.com/servo/core-foundation-rs
 - core-graphics-types 0.2.0 [cargo; MIT OR Apache-2.0] — https://github.com/servo/core-foundation-rs
-- cpufeatures 0.2.17 [cargo; MIT OR Apache-2.0] — https://github.com/RustCrypto/utils
 - cpufeatures 0.3.0 [cargo; MIT OR Apache-2.0] — https://github.com/RustCrypto/utils
 - crc32fast 1.5.1 [cargo; MIT OR Apache-2.0] — https://github.com/srijs/rust-crc32fast
 - crossbeam-channel 0.5.16 [cargo; MIT OR Apache-2.0] — https://github.com/crossbeam-rs/crossbeam
 - crossbeam-utils 0.8.22 [cargo; MIT OR Apache-2.0] — https://github.com/crossbeam-rs/crossbeam
-- crypto-common 0.1.7 [cargo; MIT OR Apache-2.0] — https://github.com/RustCrypto/traits
 - crypto-common 0.2.2 [cargo; MIT OR Apache-2.0] — https://github.com/RustCrypto/traits
-- cssparser 0.37.0 [cargo; MPL-2.0] — https://github.com/servo/rust-cssparser
+- cssparser 0.38.0 [cargo; MPL-2.0] — https://github.com/servo/rust-cssparser
 - cssparser-macros 0.7.1 [cargo; MPL-2.0] — https://github.com/servo/rust-cssparser
 - ctor 1.0.13 [cargo; Apache-2.0 OR MIT] — https://github.com/mmastrac/linktime
 - ctutils 0.4.4 [cargo; Apache-2.0 OR MIT] — https://github.com/RustCrypto/utils
@@ -83,7 +81,6 @@ Component inventory (568)
 - deranged 0.5.8 [cargo; MIT OR Apache-2.0] — https://github.com/jhpratt/deranged
 - derive_more 2.1.1 [cargo; MIT] — https://github.com/JelteF/derive_more
 - derive_more-impl 2.1.1 [cargo; MIT] — https://github.com/JelteF/derive_more
-- digest 0.10.7 [cargo; MIT OR Apache-2.0] — https://github.com/RustCrypto/traits
 - digest 0.11.3 [cargo; MIT OR Apache-2.0] — https://github.com/RustCrypto/traits
 - dirs 6.0.0 [cargo; MIT OR Apache-2.0] — https://github.com/soc/dirs-rs
 - dirs 7.0.0 [cargo; MIT OR Apache-2.0] — https://codeberg.org/dirs/dirs-rs
@@ -92,7 +89,7 @@ Component inventory (568)
 - displaydoc 0.2.7 [cargo; MIT OR Apache-2.0] — https://github.com/yaahc/displaydoc
 - dlopen2 0.8.2 [cargo; MIT] — https://github.com/OpenByteDev/dlopen2
 - dlopen2_derive 0.4.3 [cargo; MIT] — https://github.com/OpenByteDev/dlopen2
-- dom_query 0.28.0 [cargo; MIT] — https://github.com/niklak/dom_query
+- dom_query 0.30.1 [cargo; MIT] — https://github.com/niklak/dom_query
 - downcast-rs 1.2.1 [cargo; MIT OR Apache-2.0] — https://github.com/marcianx/downcast-rs
 - dpi 0.1.2 [cargo; Apache-2.0 AND MIT] — https://github.com/rust-windowing/winit
 - dtoa 1.0.11 [cargo; MIT OR Apache-2.0] — https://github.com/dtolnay/dtoa
@@ -105,6 +102,8 @@ Component inventory (568)
 - erased-serde 0.4.10 [cargo; MIT OR Apache-2.0] — https://github.com/dtolnay/erased-serde
 - errno 0.3.14 [cargo; MIT OR Apache-2.0] — https://github.com/lambda-fairy/rust-errno
 - error-code 3.4.0 [cargo; BSL-1.0] — https://github.com/DoumanAsh/error-code
+- event-listener 5.4.2 [cargo; Apache-2.0 OR MIT] — https://github.com/smol-rs/event-listener
+- event-listener-strategy 0.5.4 [cargo; Apache-2.0 OR MIT] — https://github.com/smol-rs/event-listener-strategy
 - fallible-iterator 0.3.0 [cargo; MIT OR Apache-2.0] — https://github.com/sfackler/rust-fallible-iterator
 - fallible-streaming-iterator 0.1.9 [cargo; MIT OR Apache-2.0] — https://github.com/sfackler/fallible-streaming-iterator
 - fastrand 2.5.0 [cargo; Apache-2.0 OR MIT] — https://github.com/smol-rs/fastrand
@@ -129,37 +128,35 @@ Component inventory (568)
 - futures-sink 0.3.34 [cargo; MIT OR Apache-2.0] — https://github.com/rust-lang/futures-rs
 - futures-task 0.3.34 [cargo; MIT OR Apache-2.0] — https://github.com/rust-lang/futures-rs
 - futures-util 0.3.34 [cargo; MIT OR Apache-2.0] — https://github.com/rust-lang/futures-rs
-- gdk 0.18.2 [cargo; MIT] — https://github.com/gtk-rs/gtk3-rs
-- gdk-pixbuf 0.18.5 [cargo; MIT] — https://github.com/gtk-rs/gtk-rs-core
-- gdk-pixbuf-sys 0.18.0 [cargo; MIT] — https://github.com/gtk-rs/gtk-rs-core
-- gdk-sys 0.18.2 [cargo; MIT] — https://github.com/gtk-rs/gtk3-rs
-- gdkwayland-sys 0.18.2 [cargo; MIT] — https://github.com/gtk-rs/gtk3-rs
-- gdkx11 0.18.2 [cargo; MIT] — https://github.com/gtk-rs/gtk3-rs
-- gdkx11-sys 0.18.2 [cargo; MIT] — https://github.com/gtk-rs/gtk3-rs
-- generic-array 0.14.7 [cargo; MIT] — https://github.com/fizyk20/generic-array.git
+- gdk 0.19.0 [cargo; MIT] — https://github.com/gtk-rs/gtk3-rs
+- gdk-pixbuf 0.22.11 [cargo; MIT] — https://github.com/gtk-rs/gtk-rs-core
+- gdk-pixbuf-sys 0.22.9 [cargo; MIT] — https://github.com/gtk-rs/gtk-rs-core
+- gdk-sys 0.19.0 [cargo; MIT] — https://github.com/gtk-rs/gtk3-rs
+- gdkwayland-sys 0.19.0 [cargo; MIT] — https://github.com/gtk-rs/gtk3-rs
+- gdkx11 0.19.0 [cargo; MIT] — https://github.com/gtk-rs/gtk3-rs
+- gdkx11-sys 0.19.0 [cargo; MIT] — https://github.com/gtk-rs/gtk3-rs
 - gethostname 1.1.0 [cargo; Apache-2.0] — https://codeberg.org/swsnr/gethostname.rs.git
 - getrandom 0.2.17 [cargo; MIT OR Apache-2.0] — https://github.com/rust-random/getrandom
 - getrandom 0.3.4 [cargo; MIT OR Apache-2.0] — https://github.com/rust-random/getrandom
 - getrandom 0.4.3 [cargo; MIT OR Apache-2.0] — https://github.com/rust-random/getrandom
-- gio 0.18.4 [cargo; MIT] — https://github.com/gtk-rs/gtk-rs-core
-- gio-sys 0.18.1 [cargo; MIT] — https://github.com/gtk-rs/gtk-rs-core
-- glib 0.18.5 [cargo; MIT] — https://github.com/gtk-rs/gtk-rs-core
-- glib-macros 0.18.5 [cargo; MIT] — https://github.com/gtk-rs/gtk-rs-core
-- glib-sys 0.18.1 [cargo; MIT] — https://github.com/gtk-rs/gtk-rs-core
+- gio 0.22.11 [cargo; MIT] — https://github.com/gtk-rs/gtk-rs-core
+- gio-sys 0.22.11 [cargo; MIT] — https://github.com/gtk-rs/gtk-rs-core
+- glib 0.22.11 [cargo; MIT] — https://github.com/gtk-rs/gtk-rs-core
+- glib-macros 0.22.11 [cargo; MIT] — https://github.com/gtk-rs/gtk-rs-core
+- glib-sys 0.22.11 [cargo; MIT] — https://github.com/gtk-rs/gtk-rs-core
 - glob 0.3.4 [cargo; MIT OR Apache-2.0] — https://github.com/rust-lang/glob
 - global-hotkey 0.8.0 [cargo; Apache-2.0 OR MIT] — https://github.com/tauri-apps/global-hotkey
-- gobject-sys 0.18.0 [cargo; MIT] — https://github.com/gtk-rs/gtk-rs-core
-- gtk 0.18.2 [cargo; MIT] — https://github.com/gtk-rs/gtk3-rs
-- gtk-sys 0.18.2 [cargo; MIT] — https://github.com/gtk-rs/gtk3-rs
-- gtk3-macros 0.18.2 [cargo; MIT] — https://github.com/gtk-rs/gtk3-rs
+- gobject-sys 0.22.9 [cargo; MIT] — https://github.com/gtk-rs/gtk-rs-core
+- gtk 0.19.0 [cargo; MIT] — https://github.com/gtk-rs/gtk3-rs
+- gtk-sys 0.19.0 [cargo; MIT] — https://github.com/gtk-rs/gtk3-rs
+- gtk3-macros 0.19.0 [cargo; MIT] — https://github.com/gtk-rs/gtk3-rs
 - half 2.7.1 [cargo; MIT OR Apache-2.0] — https://github.com/VoidStarKat/half-rs
 - hashbrown 0.15.5 [cargo; MIT OR Apache-2.0] — https://github.com/rust-lang/hashbrown
 - hashbrown 0.17.1 [cargo; MIT OR Apache-2.0] — https://github.com/rust-lang/hashbrown
 - hashlink 0.12.1 [cargo; MIT OR Apache-2.0] — https://github.com/djc/hashlink
-- heck 0.4.1 [cargo; MIT OR Apache-2.0] — https://github.com/withoutboats/heck
 - heck 0.5.0 [cargo; MIT OR Apache-2.0] — https://github.com/withoutboats/heck
 - hex 0.4.3 [cargo; MIT OR Apache-2.0] — https://github.com/KokaKiwi/rust-hex
-- html5ever 0.39.0 [cargo; MIT OR Apache-2.0] — https://github.com/servo/html5ever
+- html5ever 0.40.1 [cargo; MIT OR Apache-2.0] — https://github.com/servo/html5ever
 - http 1.5.0 [cargo; MIT OR Apache-2.0] — https://github.com/hyperium/http
 - http-body 1.1.0 [cargo; MIT] — https://github.com/hyperium/http-body
 - http-body-util 0.1.5 [cargo; MIT] — https://github.com/hyperium/http-body
@@ -169,7 +166,7 @@ Component inventory (568)
 - hyper-rustls 0.27.9 [cargo; Apache-2.0 OR ISC OR MIT] — https://github.com/rustls/hyper-rustls
 - hyper-util 0.1.20 [cargo; MIT] — https://github.com/hyperium/hyper-util
 - iana-time-zone 0.1.65 [cargo; MIT OR Apache-2.0] — https://github.com/strawlab/iana-time-zone
-- ico 0.5.0 [cargo; MIT] — https://github.com/mdsteele/rust-ico
+- ico 0.6.0 [cargo; MIT] — https://github.com/mdsteele/rust-ico
 - icu_collections 2.3.0 [cargo; Unicode-3.0] — https://github.com/unicode-org/icu4x
 - icu_locale_core 2.3.0 [cargo; Unicode-3.0] — https://github.com/unicode-org/icu4x
 - icu_normalizer 2.3.0 [cargo; Unicode-3.0] — https://github.com/unicode-org/icu4x
@@ -186,17 +183,17 @@ Component inventory (568)
 - infer 0.22.0 [cargo; MIT] — https://github.com/bojand/infer
 - ipnet 2.12.1 [cargo; MIT OR Apache-2.0] — https://github.com/krisprice/ipnet
 - itoa 1.0.18 [cargo; MIT OR Apache-2.0] — https://github.com/dtolnay/itoa
-- javascriptcore-rs 1.1.2 [cargo; MIT] — https://github.com/tauri-apps/javascriptcore-rs
-- javascriptcore-rs-sys 1.1.1 [cargo; MIT] — https://github.com/tauri-apps/javascriptcore-rs
-- json-patch 4.2.0 [cargo; MIT OR Apache-2.0] — https://github.com/idubrov/json-patch
-- jsonptr 0.7.1 [cargo; MIT OR Apache-2.0] — https://github.com/chanced/jsonptr
+- javascriptcore-rs 2.1.0 [cargo; MIT] — https://github.com/tauri-apps/javascriptcore-rs
+- javascriptcore-rs-sys 2.1.0 [cargo; MIT] — https://github.com/tauri-apps/javascriptcore-rs
+- json-patch 5.0.0 [cargo; MIT OR Apache-2.0] — https://github.com/idubrov/json-patch
+- jsonptr 0.8.2 [cargo; MIT OR Apache-2.0] — https://github.com/chanced/jsonptr
 - keyboard-types 0.7.0 [cargo; MIT OR Apache-2.0] — https://github.com/pyfisch/keyboard-types
 - keyboard-types 0.8.3 [cargo; MIT OR Apache-2.0] — https://github.com/rust-windowing/keyboard-types
-- libappindicator 0.9.0 [cargo; Apache-2.0 OR MIT]
-- libappindicator-sys 0.9.0 [cargo; Apache-2.0 OR MIT]
+- libappindicator 0.10.0 [cargo; Apache-2.0 OR MIT]
+- libappindicator-sys 0.10.0 [cargo; Apache-2.0 OR MIT]
 - libc 0.2.191 [cargo; MIT OR Apache-2.0] — https://github.com/rust-lang/libc
 - libdbus-sys 0.2.7 [cargo; Apache-2.0 OR MIT] — https://github.com/diwic/dbus-rs
-- libloading 0.7.4 [cargo; ISC] — https://github.com/nagisa/rust_libloading/
+- libloading 0.9.1 [cargo; ISC] — https://github.com/nagisa/rust_libloading/
 - libsqlite3-sys 0.41.0 [cargo; MIT] — https://github.com/rusqlite/rusqlite
 - linux-raw-sys 0.12.1 [cargo; Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT] — https://github.com/sunfishcode/linux-raw-sys
 - litemap 0.8.3 [cargo; Unicode-3.0] — https://github.com/unicode-org/icu4x
@@ -204,7 +201,7 @@ Component inventory (568)
 - lock_api 0.5.0 [cargo; MIT OR Apache-2.0] — https://github.com/Amanieu/parking_lot
 - log 0.4.34 [cargo; MIT OR Apache-2.0] — https://github.com/rust-lang/log
 - malloc_buf 0.0.6 [cargo; MIT] — https://github.com/SSheldon/malloc_buf
-- markup5ever 0.39.0 [cargo; MIT OR Apache-2.0] — https://github.com/servo/html5ever
+- markup5ever 0.40.0 [cargo; MIT OR Apache-2.0] — https://github.com/servo/html5ever
 - memchr 2.8.3 [cargo; Unlicense OR MIT] — https://github.com/BurntSushi/memchr
 - memoffset 0.9.1 [cargo; MIT] — https://github.com/Gilnaa/memoffset
 - mime 0.3.17 [cargo; MIT OR Apache-2.0] — https://github.com/hyperium/mime
@@ -212,7 +209,7 @@ Component inventory (568)
 - miniz_oxide 0.8.9 [cargo; MIT OR Zlib OR Apache-2.0] — https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide
 - mio 1.2.2 [cargo; MIT] — https://github.com/tokio-rs/mio
 - moxcms 0.8.1 [cargo; BSD-3-Clause OR Apache-2.0] — https://github.com/awxkee/moxcms.git
-- muda 0.20.0 [cargo; Apache-2.0 OR MIT] — https://github.com/tauri-apps/muda
+- muda 0.22.3 [cargo; Apache-2.0 OR MIT] — https://github.com/tauri-apps/muda
 - new_debug_unreachable 1.0.6 [cargo; MIT] — https://github.com/mbrubeck/rust-debug-unreachable
 - nix 0.31.3 [cargo; MIT] — https://github.com/nix-rust/nix
 - nom 8.0.0 [cargo; MIT] — https://github.com/rust-bakery/nom
@@ -230,6 +227,7 @@ Component inventory (568)
 - objc2-quartz-core 0.3.2 [cargo; Zlib OR Apache-2.0 OR MIT] — https://github.com/madsmtm/objc2
 - objc2-security 0.3.2 [cargo; Zlib OR Apache-2.0 OR MIT] — https://github.com/madsmtm/objc2
 - objc2-service-management 0.3.2 [cargo; Zlib OR Apache-2.0 OR MIT] — https://github.com/madsmtm/objc2
+- objc2-uniform-type-identifiers 0.3.2 [cargo; Zlib OR Apache-2.0 OR MIT] — https://github.com/madsmtm/objc2
 - objc2-web-kit 0.3.2 [cargo; Zlib OR Apache-2.0 OR MIT] — https://github.com/madsmtm/objc2
 - once_cell 1.21.4 [cargo; MIT OR Apache-2.0] — https://github.com/matklad/once_cell
 - openssl-probe 0.2.1 [cargo; MIT OR Apache-2.0] — https://github.com/rustls/openssl-probe
@@ -238,8 +236,9 @@ Component inventory (568)
 - os_info 3.15.0 [cargo; MIT] — https://github.com/stanislav-tkach/os_info
 - os_pipe 1.2.3 [cargo; MIT] — https://github.com/oconnor663/os_pipe.rs
 - osakit 0.3.1 [cargo; MIT OR Apache-2.0] — https://github.com/mdevils/rust-osakit
-- pango 0.18.3 [cargo; MIT] — https://github.com/gtk-rs/gtk-rs-core
-- pango-sys 0.18.0 [cargo; MIT] — https://github.com/gtk-rs/gtk-rs-core
+- pango 0.22.9 [cargo; MIT] — https://github.com/gtk-rs/gtk-rs-core
+- pango-sys 0.22.11 [cargo; MIT] — https://github.com/gtk-rs/gtk-rs-core
+- parking 2.2.1 [cargo; Apache-2.0 OR MIT] — https://github.com/smol-rs/parking
 - parking_lot 0.12.5 [cargo; MIT OR Apache-2.0] — https://github.com/Amanieu/parking_lot
 - parking_lot 0.13.0 [cargo; MIT OR Apache-2.0] — https://github.com/Amanieu/parking_lot
 - parking_lot_core 0.10.0 [cargo; MIT OR Apache-2.0] — https://github.com/Amanieu/parking_lot
@@ -248,21 +247,17 @@ Component inventory (568)
 - percent-encoding 2.3.2 [cargo; MIT OR Apache-2.0] — https://github.com/servo/rust-url/
 - petgraph 0.8.3 [cargo; MIT OR Apache-2.0] — https://github.com/petgraph/petgraph
 - phc 0.6.1 [cargo; Apache-2.0 OR MIT] — https://github.com/RustCrypto/formats
-- phf 0.13.1 [cargo; MIT] — https://github.com/rust-phf/rust-phf
-- phf_generator 0.13.1 [cargo; MIT] — https://github.com/rust-phf/rust-phf
-- phf_macros 0.13.1 [cargo; MIT] — https://github.com/rust-phf/rust-phf
-- phf_shared 0.13.1 [cargo; MIT] — https://github.com/rust-phf/rust-phf
-- pin-project-lite 0.2.17 [cargo; Apache-2.0 OR MIT] — https://github.com/taiki-e/pin-project-lite
+- phf 0.14.0 [cargo; MIT] — https://github.com/rust-phf/rust-phf
+- phf_generator 0.14.0 [cargo; MIT] — https://github.com/rust-phf/rust-phf
+- phf_macros 0.14.0 [cargo; MIT] — https://github.com/rust-phf/rust-phf
+- phf_shared 0.14.0 [cargo; MIT] — https://github.com/rust-phf/rust-phf
+- pin-project-lite 0.2.19 [cargo; Apache-2.0 OR MIT] — https://github.com/taiki-e/pin-project-lite
 - plist 1.10.5 [cargo; MIT] — https://github.com/ebarnard/rust-plist/
-- png 0.17.16 [cargo; MIT OR Apache-2.0] — https://github.com/image-rs/image-png
 - png 0.18.1 [cargo; MIT OR Apache-2.0] — https://github.com/image-rs/image-png
 - potential_utf 0.1.6 [cargo; Unicode-3.0] — https://github.com/unicode-org/icu4x
 - powerfmt 0.2.0 [cargo; MIT OR Apache-2.0] — https://github.com/jhpratt/powerfmt
 - precomputed-hash 0.1.1 [cargo; MIT] — https://github.com/emilio/precomputed-hash
-- proc-macro-crate 1.3.1 [cargo; MIT OR Apache-2.0] — https://github.com/bkchr/proc-macro-crate
-- proc-macro-crate 2.0.2 [cargo; MIT OR Apache-2.0] — https://github.com/bkchr/proc-macro-crate
-- proc-macro-error 1.0.4 [cargo; MIT OR Apache-2.0] — https://gitlab.com/CreepySkeleton/proc-macro-error
-- proc-macro-error-attr 1.0.4 [cargo; MIT OR Apache-2.0] — https://gitlab.com/CreepySkeleton/proc-macro-error
+- proc-macro-crate 3.5.0 [cargo; MIT OR Apache-2.0] — https://github.com/bkchr/proc-macro-crate
 - proc-macro2 1.0.107 [cargo; MIT OR Apache-2.0] — https://github.com/dtolnay/proc-macro2
 - pxfm 0.1.30 [cargo; BSD-3-Clause OR Apache-2.0] — https://github.com/awxkee/pxfm
 - quick-error 2.0.1 [cargo; MIT OR Apache-2.0] — http://github.com/tailhook/quick-error
@@ -275,13 +270,13 @@ Component inventory (568)
 - regex-automata 0.4.19 [cargo; MIT OR Apache-2.0] — https://github.com/rust-lang/regex
 - regex-syntax 0.8.12 [cargo; MIT OR Apache-2.0] — https://github.com/rust-lang/regex
 - reqwest 0.13.5 [cargo; MIT OR Apache-2.0] — https://github.com/seanmonstar/reqwest
-- rfd 0.17.2 [cargo; MIT] — https://github.com/PolyMeilex/rfd
+- rfd 0.18.0 [cargo; MIT] — https://github.com/PolyMeilex/rfd
 - ring 0.17.14 [cargo; Apache-2.0 AND ISC] — https://github.com/briansmith/ring
 - rpassword 7.5.5 [cargo; Apache-2.0] — https://github.com/conradkleinespel/rpassword
 - rtoolbox 0.0.5 [cargo; Apache-2.0] — https://github.com/conradkleinespel/rtoolbox
 - rusqlite 0.44.0 [cargo; MIT] — https://github.com/rusqlite/rusqlite
 - rustc-hash 2.1.3 [cargo; Apache-2.0 OR MIT] — https://github.com/rust-lang/rustc-hash
-- rustix 1.1.4 [cargo; Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT] — https://github.com/bytecodealliance/rustix
+- rustix 1.1.6 [cargo; Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT] — https://github.com/bytecodealliance/rustix
 - rustls 0.23.46 [cargo; Apache-2.0 OR ISC OR MIT] — https://github.com/rustls/rustls
 - rustls-native-certs 0.8.4 [cargo; Apache-2.0 OR ISC OR MIT] — https://github.com/rustls/rustls-native-certs
 - rustls-pki-types 1.15.1 [cargo; MIT OR Apache-2.0] — https://github.com/rustls/pki-types
@@ -294,7 +289,7 @@ Component inventory (568)
 - scopeguard 1.2.0 [cargo; MIT OR Apache-2.0] — https://github.com/bluss/scopeguard
 - security-framework 3.7.0 [cargo; MIT OR Apache-2.0] — https://github.com/kornelski/rust-security-framework
 - security-framework-sys 2.17.0 [cargo; MIT OR Apache-2.0] — https://github.com/kornelski/rust-security-framework
-- selectors 0.38.0 [cargo; MPL-2.0] — https://github.com/servo/stylo
+- selectors 0.41.0 [cargo; MPL-2.0] — https://github.com/servo/stylo
 - semver 1.0.28 [cargo; MIT OR Apache-2.0] — https://github.com/dtolnay/semver
 - serde 1.0.230 [cargo; MIT OR Apache-2.0] — https://github.com/serde-rs/serde
 - serde_core 1.0.230 [cargo; MIT OR Apache-2.0] — https://github.com/serde-rs/serde
@@ -308,8 +303,7 @@ Component inventory (568)
 - serde-untagged 0.1.9 [cargo; MIT OR Apache-2.0] — https://github.com/dtolnay/serde-untagged
 - serialize-to-javascript 0.1.2 [cargo; MIT OR Apache-2.0] — https://github.com/chippers/serialize-to-javascript
 - serialize-to-javascript-impl 0.1.2 [cargo; MIT OR Apache-2.0] — https://github.com/chippers/serialize-to-javascript
-- servo_arc 0.4.3 [cargo; MIT OR Apache-2.0] — https://github.com/servo/stylo
-- sha2 0.10.9 [cargo; MIT OR Apache-2.0] — https://github.com/RustCrypto/hashes
+- servo_arc 0.5.0 [cargo; MIT OR Apache-2.0] — https://github.com/servo/stylo
 - sha2 0.11.3 [cargo; MIT OR Apache-2.0] — https://github.com/RustCrypto/hashes
 - signal-hook-registry 1.4.8 [cargo; MIT OR Apache-2.0] — https://github.com/vorner/signal-hook
 - simd-adler32 0.3.10 [cargo; MIT] — https://github.com/mcountryman/simd-adler32
@@ -318,40 +312,36 @@ Component inventory (568)
 - smallvec 1.15.2 [cargo; MIT OR Apache-2.0] — https://github.com/servo/rust-smallvec
 - smappservice-rs 0.1.3 [cargo; MIT] — https://github.com/gethopp/smappservice-rs
 - socket2 0.6.5 [cargo; MIT OR Apache-2.0] — https://github.com/rust-lang/socket2
-- softbuffer 0.4.8 [cargo; MIT OR Apache-2.0] — https://github.com/rust-windowing/softbuffer
-- soup3 0.5.0 [cargo; MIT] — https://gitlab.gnome.org/World/Rust/soup3-rs
-- soup3-sys 0.5.0 [cargo; MIT] — https://gitlab.gnome.org/World/Rust/soup3-rs
+- soup3 0.9.0 [cargo; MIT] — https://gitlab.gnome.org/World/Rust/soup3-rs
+- soup3-sys 0.9.0 [cargo; MIT] — https://gitlab.gnome.org/World/Rust/soup3-rs
 - stable_deref_trait 1.2.1 [cargo; MIT OR Apache-2.0] — https://github.com/storyyeller/stable_deref_trait
-- string_cache 0.9.0 [cargo; MIT OR Apache-2.0] — https://github.com/servo/string-cache
+- string_cache 0.11.0 [cargo; MIT OR Apache-2.0] — https://github.com/servo/string-cache
 - strsim 0.11.1 [cargo; MIT] — https://github.com/rapidfuzz/strsim-rs
 - subtle 2.6.1 [cargo; BSD-3-Clause] — https://github.com/dalek-cryptography/subtle
-- swift-rs 1.0.8 [cargo; MIT OR Apache-2.0] — https://github.com/Brendonovich/swift-rs
-- syn 1.0.109 [cargo; MIT OR Apache-2.0] — https://github.com/dtolnay/syn
+- swift-rs 1.0.9 [cargo; MIT OR Apache-2.0] — https://github.com/Brendonovich/swift-rs
 - syn 2.0.119 [cargo; MIT OR Apache-2.0] — https://github.com/dtolnay/syn
 - syn 3.0.4 [cargo; MIT OR Apache-2.0] — https://github.com/dtolnay/syn
 - sync_wrapper 1.0.2 [cargo; Apache-2.0] — https://github.com/Actyx/sync_wrapper
 - synstructure 0.13.2 [cargo; MIT] — https://github.com/mystor/synstructure
 - system-configuration 0.7.0 [cargo; MIT OR Apache-2.0] — https://github.com/mullvad/system-configuration-rs
 - system-configuration-sys 0.6.0 [cargo; MIT OR Apache-2.0] — https://github.com/mullvad/system-configuration-rs
-- tao 0.37.1 [cargo; Apache-2.0] — https://github.com/tauri-apps/tao
+- tao 0.38.0 [cargo; Apache-2.0] — https://github.com/tauri-apps/tao
 - tar 0.4.46 [cargo; MIT OR Apache-2.0] — https://github.com/composefs/tar-rs
-- tauri 2.12.2 [cargo; Apache-2.0 OR MIT] — https://github.com/tauri-apps/tauri
-- tauri-codegen 2.7.1 [cargo; Apache-2.0 OR MIT] — https://github.com/tauri-apps/tauri
-- tauri-macros 2.7.1 [cargo; Apache-2.0 OR MIT] — https://github.com/tauri-apps/tauri
+- tauri 2.13.1 [cargo; Apache-2.0 OR MIT] — https://github.com/tauri-apps/tauri
+- tauri-codegen 2.8.1 [cargo; Apache-2.0 OR MIT] — https://github.com/tauri-apps/tauri
+- tauri-macros 2.8.1 [cargo; Apache-2.0 OR MIT] — https://github.com/tauri-apps/tauri
 - tauri-plugin-autostart 2.7.0 [cargo; Apache-2.0 OR MIT] — https://github.com/tauri-apps/plugins-workspace
-- tauri-plugin-dialog 2.8.4 [cargo; Apache-2.0 OR MIT] — https://github.com/tauri-apps/plugins-workspace
-- tauri-plugin-fs 2.7.1 [cargo; Apache-2.0 OR MIT] — https://github.com/tauri-apps/plugins-workspace
+- tauri-plugin-dialog 2.9.0 [cargo; Apache-2.0 OR MIT] — https://github.com/tauri-apps/plugins-workspace
+- tauri-plugin-fs 2.8.0 [cargo; Apache-2.0 OR MIT] — https://github.com/tauri-apps/plugins-workspace
 - tauri-plugin-global-shortcut 2.4.1 [cargo; Apache-2.0 OR MIT] — https://github.com/tauri-apps/plugins-workspace
 - tauri-plugin-updater 2.14.1 [cargo; Apache-2.0 OR MIT] — https://github.com/tauri-apps/plugins-workspace
 - tauri-plugin-window-state 2.5.0 [cargo; Apache-2.0 OR MIT] — https://github.com/tauri-apps/plugins-workspace
-- tauri-runtime 2.12.1 [cargo; Apache-2.0 OR MIT] — https://github.com/tauri-apps/tauri
-- tauri-runtime-wry 2.12.1 [cargo; Apache-2.0 OR MIT] — https://github.com/tauri-apps/tauri
-- tauri-utils 2.10.1 [cargo; Apache-2.0 OR MIT] — https://github.com/tauri-apps/tauri
+- tauri-runtime 2.13.1 [cargo; Apache-2.0 OR MIT] — https://github.com/tauri-apps/tauri
+- tauri-runtime-wry 2.14.0 [cargo; Apache-2.0 OR MIT] — https://github.com/tauri-apps/tauri
+- tauri-utils 2.11.1 [cargo; Apache-2.0 OR MIT] — https://github.com/tauri-apps/tauri
 - tempfile 3.27.0 [cargo; MIT OR Apache-2.0] — https://github.com/Stebalien/tempfile
 - tendril 0.5.1 [cargo; MIT OR Apache-2.0] — https://github.com/servo/html5ever
-- thiserror 1.0.69 [cargo; MIT OR Apache-2.0] — https://github.com/dtolnay/thiserror
 - thiserror 2.0.20 [cargo; MIT OR Apache-2.0] — https://github.com/dtolnay/thiserror
-- thiserror-impl 1.0.69 [cargo; MIT OR Apache-2.0] — https://github.com/dtolnay/thiserror
 - thiserror-impl 2.0.20 [cargo; MIT OR Apache-2.0] — https://github.com/dtolnay/thiserror
 - tiff 0.11.3 [cargo; MIT] — https://github.com/image-rs/image-tiff
 - time 0.3.55 [cargo; MIT OR Apache-2.0] — https://github.com/time-rs/time
@@ -364,10 +354,8 @@ Component inventory (568)
 - tokio-rustls 0.26.4 [cargo; MIT OR Apache-2.0] — https://github.com/rustls/tokio-rustls
 - tokio-util 0.7.19 [cargo; MIT] — https://github.com/tokio-rs/tokio
 - toml 1.1.4+spec-1.1.0 [cargo; MIT OR Apache-2.0] — https://github.com/toml-rs/toml
-- toml_datetime 0.6.3 [cargo; MIT OR Apache-2.0] — https://github.com/toml-rs/toml
 - toml_datetime 1.1.1+spec-1.1.0 [cargo; MIT OR Apache-2.0] — https://github.com/toml-rs/toml
-- toml_edit 0.19.15 [cargo; MIT OR Apache-2.0] — https://github.com/toml-rs/toml
-- toml_edit 0.20.2 [cargo; MIT OR Apache-2.0] — https://github.com/toml-rs/toml
+- toml_edit 0.25.13+spec-1.1.0 [cargo; MIT OR Apache-2.0] — https://github.com/toml-rs/toml
 - toml_parser 1.1.3+spec-1.1.0 [cargo; MIT OR Apache-2.0] — https://github.com/toml-rs/toml
 - toml_writer 1.1.2+spec-1.1.0 [cargo; MIT OR Apache-2.0] — https://github.com/toml-rs/toml
 - tower 0.5.3 [cargo; MIT] — https://github.com/tower-rs/tower
@@ -376,7 +364,7 @@ Component inventory (568)
 - tower-service 0.3.3 [cargo; MIT] — https://github.com/tower-rs/tower
 - tracing 0.1.44 [cargo; MIT] — https://github.com/tokio-rs/tracing
 - tracing-core 0.1.36 [cargo; MIT] — https://github.com/tokio-rs/tracing
-- tray-icon 0.25.1 [cargo; MIT OR Apache-2.0] — https://github.com/tauri-apps/tray-icon
+- tray-icon 0.27.0 [cargo; MIT OR Apache-2.0] — https://github.com/tauri-apps/tray-icon
 - tree_magic_mini 3.2.2 [cargo; MIT] — https://github.com/mbrubeck/tree_magic/
 - try-lock 0.2.5 [cargo; MIT] — https://github.com/seanmonstar/try-lock
 - typeid 1.0.3 [cargo; MIT OR Apache-2.0] — https://github.com/dtolnay/typeid
@@ -398,10 +386,10 @@ Component inventory (568)
 - wayland-protocols-wlr 0.3.12 [cargo; MIT] — https://github.com/smithay/wayland-rs
 - wayland-scanner 0.31.11 [cargo; MIT] — https://github.com/smithay/wayland-rs
 - wayland-sys 0.31.11 [cargo; MIT] — https://github.com/smithay/wayland-rs
-- web_atoms 0.2.6 [cargo; MIT OR Apache-2.0] — https://github.com/servo/html5ever
+- web_atoms 0.3.0 [cargo; MIT OR Apache-2.0] — https://github.com/servo/html5ever
 - web-time 1.1.0 [cargo; MIT OR Apache-2.0] — https://github.com/daxpedda/web-time
-- webkit2gtk 2.0.2 [cargo; MIT] — https://github.com/tauri-apps/webkit2gtk-rs
-- webkit2gtk-sys 2.0.2 [cargo; MIT] — https://github.com/tauri-apps/webkit2gtk-rs
+- webkit2gtk 3.1.0 [cargo; MIT] — https://github.com/tauri-apps/webkit2gtk-rs
+- webkit2gtk-sys 3.1.0 [cargo; MIT] — https://github.com/tauri-apps/webkit2gtk-rs
 - webview2-com 0.39.1 [cargo; MIT] — https://github.com/wravery/webview2-rs
 - webview2-com-macros 0.8.1 [cargo; MIT] — https://github.com/wravery/webview2-rs
 - webview2-com-sys 0.39.1 [cargo; MIT] — https://github.com/wravery/webview2-rs
@@ -412,6 +400,7 @@ Component inventory (568)
 - windows 0.101.0 [cargo; MIT OR Apache-2.0] — https://github.com/microsoft/windows-rs
 - windows 0.62.2 [cargo; MIT OR Apache-2.0] — https://github.com/microsoft/windows-rs
 - windows_x86_64_gnu 0.52.6 [cargo; MIT OR Apache-2.0] — https://github.com/microsoft/windows-rs
+- windows_x86_64_msvc 0.42.2 [cargo; MIT OR Apache-2.0] — https://github.com/microsoft/windows-rs
 - windows_x86_64_msvc 0.52.6 [cargo; MIT OR Apache-2.0] — https://github.com/microsoft/windows-rs
 - windows-collections 0.101.0 [cargo; MIT OR Apache-2.0] — https://github.com/microsoft/windows-rs
 - windows-collections 0.3.2 [cargo; MIT OR Apache-2.0] — https://github.com/microsoft/windows-rs
@@ -434,18 +423,20 @@ Component inventory (568)
 - windows-strings 0.101.0 [cargo; MIT OR Apache-2.0] — https://github.com/microsoft/windows-rs
 - windows-strings 0.5.1 [cargo; MIT OR Apache-2.0] — https://github.com/microsoft/windows-rs
 - windows-sys 0.101.0 [cargo; MIT OR Apache-2.0] — https://github.com/microsoft/windows-rs
+- windows-sys 0.45.0 [cargo; MIT OR Apache-2.0] — https://github.com/microsoft/windows-rs
+- windows-sys 0.52.0 [cargo; MIT OR Apache-2.0] — https://github.com/microsoft/windows-rs
 - windows-sys 0.59.0 [cargo; MIT OR Apache-2.0] — https://github.com/microsoft/windows-rs
 - windows-sys 0.61.2 [cargo; MIT OR Apache-2.0] — https://github.com/microsoft/windows-rs
+- windows-targets 0.42.2 [cargo; MIT OR Apache-2.0] — https://github.com/microsoft/windows-rs
 - windows-targets 0.52.6 [cargo; MIT OR Apache-2.0] — https://github.com/microsoft/windows-rs
 - windows-threading 0.101.0 [cargo; MIT OR Apache-2.0] — https://github.com/microsoft/windows-rs
 - windows-threading 0.2.1 [cargo; MIT OR Apache-2.0] — https://github.com/microsoft/windows-rs
 - windows-time 0.101.0 [cargo; MIT OR Apache-2.0] — https://github.com/microsoft/windows-rs
 - windows-version 0.1.7 [cargo; MIT OR Apache-2.0] — https://github.com/microsoft/windows-rs
-- winnow 0.5.40 [cargo; MIT] — https://github.com/winnow-rs/winnow
 - winnow 1.0.4 [cargo; MIT] — https://github.com/winnow-rs/winnow
 - wl-clipboard-rs 0.9.3 [cargo; MIT OR Apache-2.0] — https://github.com/YaLTeR/wl-clipboard-rs
 - writeable 0.6.4 [cargo; Unicode-3.0] — https://github.com/unicode-org/icu4x
-- wry 0.57.0 [cargo; Apache-2.0 OR MIT] — https://github.com/tauri-apps/wry
+- wry 0.58.2 [cargo; Apache-2.0 OR MIT] — https://github.com/tauri-apps/wry
 - x11 2.21.0 [cargo; MIT] — https://github.com/AltF02/x11-rs.git
 - x11-dl 2.21.0 [cargo; MIT] — https://github.com/AltF02/x11-rs.git
 - x11rb 0.13.2 [cargo; MIT OR Apache-2.0] — https://github.com/psychon/x11rb
@@ -473,7 +464,7 @@ Component inventory (568)
 - zruntime 0.2.5 [cargo; MIT] — https://github.com/z-galaxy/zruntime
 - zune-core 0.5.3 [cargo; MIT OR Apache-2.0 OR Zlib] — https://github.com/etemesi254/zune-image
 - zune-jpeg 0.5.15 [cargo; MIT OR Apache-2.0 OR Zlib] — https://github.com/etemesi254/zune-image/tree/dev/crates/zune-jpeg
-- @tauri-apps/api 2.12.5 [npm; Apache-2.0 OR MIT] — https://github.com/tauri-apps/tauri
+- @tauri-apps/api 2.13.0 [npm; Apache-2.0 OR MIT] — https://github.com/tauri-apps/tauri
 - @tauri-apps/plugin-autostart 2.7.0 [npm; MIT OR Apache-2.0] — https://github.com/tauri-apps/plugins-workspace
 - @types/debug 4.1.13 [npm; MIT] — https://github.com/DefinitelyTyped/DefinitelyTyped
 - @types/estree 1.0.9 [npm; MIT] — https://github.com/DefinitelyTyped/DefinitelyTyped
@@ -586,7 +577,7 @@ Component inventory (568)
 - nsis_tauri_utils 0.5.3 [packaging; Apache-2.0] — https://github.com/tauri-apps/nsis-tauri-utils
 - Nullsoft Scriptable Install System 3.11 [packaging; Zlib] — https://github.com/kichik/nsis
 
-License and attribution notices (150)
+License and attribution notices (147)
 
 ================================================================================
 unified — license / vfile — license
@@ -617,7 +608,7 @@ THE SOFTWARE.
 ================================================================================
 Apache License 2.0
 License identifier: Apache-2.0
-Used by: anyhow 1.0.104 (cargo), arboard 3.7.0 (cargo), async-trait 0.1.92 (cargo), dirs 6.0.0 (cargo), dirs 7.0.0 (cargo), dirs-sys 0.5.0 (cargo), dispatch2 0.3.1 (cargo), dtoa 1.0.11 (cargo), dunce 1.0.5 (cargo), dyn-clone 1.0.20 (cargo), erased-serde 0.4.10 (cargo), fdeflate 0.3.7 (cargo), field-offset 0.3.6 (cargo), half 2.7.1 (cargo), ident_case 1.0.1 (cargo), image 0.25.10 (cargo), image-webp 0.2.4 (cargo), itoa 1.0.18 (cargo), libappindicator-sys 0.9.0 (cargo), libc 0.2.191 (cargo), miniz_oxide 0.8.9 (cargo), num-conv 0.2.2 (cargo), objc2-app-kit 0.3.2 (cargo), objc2-core-foundation 0.3.2 (cargo), objc2-core-graphics 0.3.2 (cargo), objc2-exception-helper 0.1.1 (cargo), objc2-osa-kit 0.3.2 (cargo), objc2-quartz-core 0.3.2 (cargo), objc2-security 0.3.2 (cargo), objc2-service-management 0.3.2 (cargo), objc2-web-kit 0.3.2 (cargo), osakit 0.3.1 (cargo), pin-project-lite 0.2.17 (cargo), proc-macro2 1.0.107 (cargo), quote 1.0.47 (cargo), raw-window-handle 0.6.2 (cargo), rpassword 7.5.5 (cargo), rtoolbox 0.0.5 (cargo), rustc-hash 2.1.3 (cargo), semver 1.0.28 (cargo), serde 1.0.230 (cargo), serde_core 1.0.230 (cargo), serde_derive 1.0.230 (cargo), serde_derive_internals 0.29.1 (cargo), serde_json 1.0.157 (cargo), serde_repr 0.1.21 (cargo), serde-untagged 0.1.9 (cargo), siphasher 1.0.3 (cargo), syn 2.0.119 (cargo), syn 3.0.4 (cargo), sync_wrapper 1.0.2 (cargo), tauri 2.12.2 (cargo), tauri-codegen 2.7.1 (cargo), tauri-macros 2.7.1 (cargo), tauri-plugin-autostart 2.7.0 (cargo), tauri-plugin-dialog 2.8.4 (cargo), tauri-plugin-fs 2.7.1 (cargo), tauri-plugin-global-shortcut 2.4.1 (cargo), tauri-plugin-updater 2.14.1 (cargo), tauri-plugin-window-state 2.5.0 (cargo), tauri-runtime 2.12.1 (cargo), tauri-runtime-wry 2.12.1 (cargo), tauri-utils 2.10.1 (cargo), thiserror 1.0.69 (cargo), thiserror 2.0.20 (cargo), thiserror-impl 1.0.69 (cargo), thiserror-impl 2.0.20 (cargo), time 0.3.55 (cargo), time-core 0.1.9 (cargo), time-macros 0.2.32 (cargo), typeid 1.0.3 (cargo), unicode-ident 1.0.24 (cargo), nsis_tauri_utils 0.5.3 (packaging)
+Used by: anyhow 1.0.104 (cargo), arboard 3.7.0 (cargo), async-trait 0.1.92 (cargo), dirs 6.0.0 (cargo), dirs 7.0.0 (cargo), dirs-sys 0.5.0 (cargo), dispatch2 0.3.1 (cargo), dtoa 1.0.11 (cargo), dunce 1.0.5 (cargo), dyn-clone 1.0.20 (cargo), erased-serde 0.4.10 (cargo), fdeflate 0.3.7 (cargo), field-offset 0.3.6 (cargo), half 2.7.1 (cargo), ident_case 1.0.1 (cargo), image 0.25.10 (cargo), image-webp 0.2.4 (cargo), itoa 1.0.18 (cargo), libappindicator-sys 0.10.0 (cargo), libc 0.2.191 (cargo), miniz_oxide 0.8.9 (cargo), num-conv 0.2.2 (cargo), objc2-app-kit 0.3.2 (cargo), objc2-core-foundation 0.3.2 (cargo), objc2-core-graphics 0.3.2 (cargo), objc2-exception-helper 0.1.1 (cargo), objc2-osa-kit 0.3.2 (cargo), objc2-quartz-core 0.3.2 (cargo), objc2-security 0.3.2 (cargo), objc2-service-management 0.3.2 (cargo), objc2-uniform-type-identifiers 0.3.2 (cargo), objc2-web-kit 0.3.2 (cargo), osakit 0.3.1 (cargo), pin-project-lite 0.2.19 (cargo), proc-macro2 1.0.107 (cargo), quote 1.0.47 (cargo), raw-window-handle 0.6.2 (cargo), rpassword 7.5.5 (cargo), rtoolbox 0.0.5 (cargo), rustc-hash 2.1.3 (cargo), semver 1.0.28 (cargo), serde 1.0.230 (cargo), serde_core 1.0.230 (cargo), serde_derive 1.0.230 (cargo), serde_derive_internals 0.29.1 (cargo), serde_json 1.0.157 (cargo), serde_repr 0.1.21 (cargo), serde-untagged 0.1.9 (cargo), siphasher 1.0.3 (cargo), syn 2.0.119 (cargo), syn 3.0.4 (cargo), sync_wrapper 1.0.2 (cargo), tauri 2.13.1 (cargo), tauri-codegen 2.8.1 (cargo), tauri-macros 2.8.1 (cargo), tauri-plugin-autostart 2.7.0 (cargo), tauri-plugin-dialog 2.9.0 (cargo), tauri-plugin-fs 2.8.0 (cargo), tauri-plugin-global-shortcut 2.4.1 (cargo), tauri-plugin-updater 2.14.1 (cargo), tauri-plugin-window-state 2.5.0 (cargo), tauri-runtime 2.13.1 (cargo), tauri-runtime-wry 2.14.0 (cargo), tauri-utils 2.11.1 (cargo), thiserror 2.0.20 (cargo), thiserror-impl 2.0.20 (cargo), time 0.3.55 (cargo), time-core 0.1.9 (cargo), time-macros 0.2.32 (cargo), typeid 1.0.3 (cargo), unicode-ident 1.0.24 (cargo), nsis_tauri_utils 0.5.3 (packaging)
 --------------------------------------------------------------------------------
 Apache License
 Version 2.0, January 2004
@@ -745,7 +736,7 @@ MIT License
 ================================================================================
 MIT License
 License identifier: MIT
-Used by: phf 0.13.1 (cargo), phf_generator 0.13.1 (cargo), phf_macros 0.13.1 (cargo), phf_shared 0.13.1 (cargo)
+Used by: phf 0.14.0 (cargo), phf_generator 0.14.0 (cargo), phf_macros 0.14.0 (cargo), phf_shared 0.14.0 (cargo)
 --------------------------------------------------------------------------------
 The MIT License (MIT)
 
@@ -820,7 +811,7 @@ SOFTWARE.
 ================================================================================
 Apache License 2.0
 License identifier: Apache-2.0
-Used by: atomic-waker 1.1.2 (cargo), base64 0.21.7 (cargo), base64 0.22.1 (cargo), base64 0.23.1 (cargo), bitflags 1.3.2 (cargo), bitflags 2.13.2 (cargo), camino 1.2.5 (cargo), cfg-if 1.0.4 (cargo), core-foundation 0.10.1 (cargo), core-foundation 0.9.4 (cargo), core-foundation-sys 0.8.7 (cargo), core-graphics 0.25.0 (cargo), core-graphics-types 0.2.0 (cargo), crossbeam-channel 0.5.16 (cargo), crossbeam-utils 0.8.22 (cargo), displaydoc 0.2.7 (cargo), equivalent 1.0.2 (cargo), errno 0.3.14 (cargo), fastrand 2.5.0 (cargo), filetime 0.2.29 (cargo), fixedbitset 0.5.7 (cargo), flate2 1.1.9 (cargo), fnv 1.0.7 (cargo), form_urlencoded 1.2.3 (cargo), gethostname 1.1.0 (cargo), glob 0.3.4 (cargo), global-hotkey 0.8.0 (cargo), hashbrown 0.15.5 (cargo), hashbrown 0.17.1 (cargo), heck 0.4.1 (cargo), heck 0.5.0 (cargo), html5ever 0.39.0 (cargo), httparse 1.10.1 (cargo), hyper-rustls 0.27.9 (cargo), idna 1.1.0 (cargo), idna_adapter 1.2.2 (cargo), indexmap 2.14.0 (cargo), keyboard-types 0.7.0 (cargo), keyboard-types 0.8.3 (cargo), libappindicator 0.9.0 (cargo), linux-raw-sys 0.12.1 (cargo), lock_api 0.4.14 (cargo), lock_api 0.5.0 (cargo), log 0.4.34 (cargo), markup5ever 0.39.0 (cargo), mime 0.3.17 (cargo), muda 0.20.0 (cargo), num-traits 0.2.19 (cargo), once_cell 1.21.4 (cargo), openssl-probe 0.2.1 (cargo), ordered-stream 0.2.0 (cargo), parking_lot 0.12.5 (cargo), parking_lot 0.13.0 (cargo), parking_lot_core 0.10.0 (cargo), parking_lot_core 0.9.12 (cargo), percent-encoding 2.3.2 (cargo), petgraph 0.8.3 (cargo), png 0.17.16 (cargo), png 0.18.1 (cargo), regex 1.13.2 (cargo), regex-automata 0.4.19 (cargo), regex-syntax 0.8.12 (cargo), ring 0.17.14 (cargo), rustix 1.1.4 (cargo), rustls 0.23.46 (cargo), rustls-native-certs 0.8.4 (cargo), scopeguard 1.2.0 (cargo), security-framework 3.7.0 (cargo), security-framework-sys 2.17.0 (cargo), serde_with 3.22.0 (cargo), serde_with_macros 3.22.0 (cargo), servo_arc 0.4.3 (cargo), signal-hook-registry 1.4.8 (cargo), smallvec 1.15.2 (cargo), socket2 0.6.5 (cargo), stable_deref_trait 1.2.1 (cargo), string_cache 0.9.0 (cargo), syn 1.0.109 (cargo), system-configuration 0.7.0 (cargo), system-configuration-sys 0.6.0 (cargo), tar 0.4.46 (cargo), tempfile 3.27.0 (cargo), tendril 0.5.1 (cargo), toml_datetime 0.6.3 (cargo), tray-icon 0.25.1 (cargo), unicode-normalization 0.1.26 (cargo), unicode-segmentation 1.13.3 (cargo), url 2.5.9 (cargo), uuid 1.25.0 (cargo), web_atoms 0.2.6 (cargo), weezl 0.1.12 (cargo), window-vibrancy 0.8.1 (cargo), wl-clipboard-rs 0.9.3 (cargo), wry 0.57.0 (cargo), xattr 1.6.1 (cargo)
+Used by: async-channel 2.5.0 (cargo), atomic-waker 1.1.2 (cargo), base64 0.21.7 (cargo), base64 0.22.1 (cargo), base64 0.23.1 (cargo), bitflags 2.13.2 (cargo), camino 1.2.5 (cargo), cfg-if 1.0.4 (cargo), concurrent-queue 2.5.0 (cargo), core-foundation 0.10.1 (cargo), core-foundation 0.9.4 (cargo), core-foundation-sys 0.8.7 (cargo), core-graphics 0.25.0 (cargo), core-graphics-types 0.2.0 (cargo), crossbeam-channel 0.5.16 (cargo), crossbeam-utils 0.8.22 (cargo), displaydoc 0.2.7 (cargo), equivalent 1.0.2 (cargo), errno 0.3.14 (cargo), event-listener 5.4.2 (cargo), event-listener-strategy 0.5.4 (cargo), fastrand 2.5.0 (cargo), filetime 0.2.29 (cargo), fixedbitset 0.5.7 (cargo), flate2 1.1.9 (cargo), fnv 1.0.7 (cargo), form_urlencoded 1.2.3 (cargo), gethostname 1.1.0 (cargo), glob 0.3.4 (cargo), global-hotkey 0.8.0 (cargo), hashbrown 0.15.5 (cargo), hashbrown 0.17.1 (cargo), heck 0.5.0 (cargo), html5ever 0.40.1 (cargo), httparse 1.10.1 (cargo), hyper-rustls 0.27.9 (cargo), idna 1.1.0 (cargo), idna_adapter 1.2.2 (cargo), indexmap 2.14.0 (cargo), keyboard-types 0.7.0 (cargo), keyboard-types 0.8.3 (cargo), libappindicator 0.10.0 (cargo), linux-raw-sys 0.12.1 (cargo), lock_api 0.4.14 (cargo), lock_api 0.5.0 (cargo), log 0.4.34 (cargo), markup5ever 0.40.0 (cargo), mime 0.3.17 (cargo), muda 0.22.3 (cargo), num-traits 0.2.19 (cargo), once_cell 1.21.4 (cargo), openssl-probe 0.2.1 (cargo), ordered-stream 0.2.0 (cargo), parking 2.2.1 (cargo), parking_lot 0.12.5 (cargo), parking_lot 0.13.0 (cargo), parking_lot_core 0.10.0 (cargo), parking_lot_core 0.9.12 (cargo), percent-encoding 2.3.2 (cargo), petgraph 0.8.3 (cargo), png 0.18.1 (cargo), regex 1.13.2 (cargo), regex-automata 0.4.19 (cargo), regex-syntax 0.8.12 (cargo), ring 0.17.14 (cargo), rustix 1.1.6 (cargo), rustls 0.23.46 (cargo), rustls-native-certs 0.8.4 (cargo), scopeguard 1.2.0 (cargo), security-framework 3.7.0 (cargo), security-framework-sys 2.17.0 (cargo), serde_with 3.22.0 (cargo), serde_with_macros 3.22.0 (cargo), servo_arc 0.5.0 (cargo), signal-hook-registry 1.4.8 (cargo), smallvec 1.15.2 (cargo), socket2 0.6.5 (cargo), stable_deref_trait 1.2.1 (cargo), string_cache 0.11.0 (cargo), system-configuration 0.7.0 (cargo), system-configuration-sys 0.6.0 (cargo), tar 0.4.46 (cargo), tempfile 3.27.0 (cargo), tendril 0.5.1 (cargo), tray-icon 0.27.0 (cargo), unicode-normalization 0.1.26 (cargo), unicode-segmentation 1.13.3 (cargo), url 2.5.9 (cargo), uuid 1.25.0 (cargo), web_atoms 0.3.0 (cargo), weezl 0.1.12 (cargo), window-vibrancy 0.8.1 (cargo), wl-clipboard-rs 0.9.3 (cargo), wry 0.58.2 (cargo), xattr 1.6.1 (cargo)
 --------------------------------------------------------------------------------
 Apache License
                         Version 2.0, January 2004
@@ -2261,7 +2252,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ================================================================================
 MIT License
 License identifier: MIT
-Used by: cargo_metadata 0.19.2 (cargo), endi 1.1.1 (cargo), x11 2.21.0 (cargo), x11-dl 2.21.0 (cargo), zmij 1.0.23 (cargo)
+Used by: cargo_metadata 0.23.1 (cargo), endi 1.1.1 (cargo), x11 2.21.0 (cargo), x11-dl 2.21.0 (cargo), zmij 1.0.23 (cargo)
 --------------------------------------------------------------------------------
 Permission is hereby granted, free of charge, to any
 person obtaining a copy of this software and associated
@@ -2401,7 +2392,7 @@ SOFTWARE.
 ================================================================================
 MIT License
 License identifier: MIT
-Used by: webkit2gtk-sys 2.0.2 (cargo)
+Used by: webkit2gtk-sys 3.1.0 (cargo)
 --------------------------------------------------------------------------------
 Copyright (c) 2016 Boucher, Antoni <bouanto@zoho.com>
 
@@ -2918,7 +2909,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ================================================================================
 rustix — COPYRIGHT
-Used by: rustix 1.1.4 (cargo)
+Used by: rustix 1.1.6 (cargo)
 --------------------------------------------------------------------------------
 Short version for non-lawyers:
 
@@ -3016,7 +3007,7 @@ MIT License
 ================================================================================
 MIT License
 License identifier: MIT
-Used by: webkit2gtk 2.0.2 (cargo)
+Used by: webkit2gtk 3.1.0 (cargo)
 --------------------------------------------------------------------------------
 Copyright (c) 2016 Boucher, Antoni <bouanto@zoho.com>
 Copyright (c) 2017-2021, The Gtk-rs Project Developers.
@@ -3273,7 +3264,7 @@ THE SOFTWARE.
 ================================================================================
 MIT License
 License identifier: MIT
-Used by: ico 0.5.0 (cargo)
+Used by: ico 0.6.0 (cargo)
 --------------------------------------------------------------------------------
 MIT License
 
@@ -3905,7 +3896,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ================================================================================
 Apache License 2.0
 License identifier: Apache-2.0
-Used by: cargo-platform 0.1.9 (cargo), proc-macro-crate 1.3.1 (cargo), proc-macro-crate 2.0.2 (cargo)
+Used by: cargo-platform 0.3.5 (cargo), proc-macro-crate 3.5.0 (cargo)
 --------------------------------------------------------------------------------
 Apache License
                         Version 2.0, January 2004
@@ -4685,8 +4676,9 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
 TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ================================================================================
-rfd — LICENSE
-Used by: rfd 0.17.2 (cargo)
+MIT License / rfd — LICENSE
+License identifier: MIT
+Used by: rfd 0.18.0 (cargo)
 --------------------------------------------------------------------------------
 MIT License
 
@@ -4712,7 +4704,7 @@ SOFTWARE.
 ================================================================================
 Mozilla Public License 2.0
 License identifier: MPL-2.0
-Used by: option-ext 0.2.0 (cargo), selectors 0.38.0 (cargo)
+Used by: option-ext 0.2.0 (cargo), selectors 0.41.0 (cargo)
 --------------------------------------------------------------------------------
 Mozilla Public License Version 2.0
 ==================================
@@ -5116,7 +5108,7 @@ THE SOFTWARE.
 ================================================================================
 Apache License 2.0
 License identifier: Apache-2.0
-Used by: argon2 0.6.0 (cargo), base64ct 1.8.3 (cargo), blake2 0.11.0 (cargo), block-buffer 0.10.4 (cargo), block-buffer 0.12.1 (cargo), const-oid 0.10.2 (cargo), cpufeatures 0.2.17 (cargo), cpufeatures 0.3.0 (cargo), crypto-common 0.1.7 (cargo), crypto-common 0.2.2 (cargo), digest 0.10.7 (cargo), digest 0.11.3 (cargo), hybrid-array 0.4.14 (cargo), password-hash 0.6.1 (cargo), phc 0.6.1 (cargo), sha2 0.10.9 (cargo), sha2 0.11.3 (cargo)
+Used by: argon2 0.6.0 (cargo), base64ct 1.8.3 (cargo), blake2 0.11.0 (cargo), block-buffer 0.12.1 (cargo), const-oid 0.10.2 (cargo), cpufeatures 0.3.0 (cargo), crypto-common 0.2.2 (cargo), digest 0.11.3 (cargo), hybrid-array 0.4.14 (cargo), password-hash 0.6.1 (cargo), phc 0.6.1 (cargo), sha2 0.11.3 (cargo)
 --------------------------------------------------------------------------------
 Apache License
                         Version 2.0, January 2004
@@ -5387,7 +5379,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
 ================================================================================
 Apache License 2.0
 License identifier: Apache-2.0
-Used by: jsonptr 0.7.1 (cargo)
+Used by: jsonptr 0.8.2 (cargo)
 --------------------------------------------------------------------------------
 Apache License
                            Version 2.0, January 2004
@@ -5800,212 +5792,6 @@ Used by: untrusted 0.9.0 (cargo)
 // WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 // ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 // OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
-================================================================================
-Apache License 2.0
-License identifier: Apache-2.0
-Used by: proc-macro-error 1.0.4 (cargo), proc-macro-error-attr 1.0.4 (cargo)
---------------------------------------------------------------------------------
-Apache License
-                        Version 2.0, January 2004
-                     http://www.apache.org/licenses/
-
-TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
-
-1. Definitions.
-
-   "License" shall mean the terms and conditions for use, reproduction,
-   and distribution as defined by Sections 1 through 9 of this document.
-
-   "Licensor" shall mean the copyright owner or entity authorized by
-   the copyright owner that is granting the License.
-
-   "Legal Entity" shall mean the union of the acting entity and all
-   other entities that control, are controlled by, or are under common
-   control with that entity. For the purposes of this definition,
-   "control" means (i) the power, direct or indirect, to cause the
-   direction or management of such entity, whether by contract or
-   otherwise, or (ii) ownership of fifty percent (50%) or more of the
-   outstanding shares, or (iii) beneficial ownership of such entity.
-
-   "You" (or "Your") shall mean an individual or Legal Entity
-   exercising permissions granted by this License.
-
-   "Source" form shall mean the preferred form for making modifications,
-   including but not limited to software source code, documentation
-   source, and configuration files.
-
-   "Object" form shall mean any form resulting from mechanical
-   transformation or translation of a Source form, including but
-   not limited to compiled object code, generated documentation,
-   and conversions to other media types.
-
-   "Work" shall mean the work of authorship, whether in Source or
-   Object form, made available under the License, as indicated by a
-   copyright notice that is included in or attached to the work
-   (an example is provided in the Appendix below).
-
-   "Derivative Works" shall mean any work, whether in Source or Object
-   form, that is based on (or derived from) the Work and for which the
-   editorial revisions, annotations, elaborations, or other modifications
-   represent, as a whole, an original work of authorship. For the purposes
-   of this License, Derivative Works shall not include works that remain
-   separable from, or merely link (or bind by name) to the interfaces of,
-   the Work and Derivative Works thereof.
-
-   "Contribution" shall mean any work of authorship, including
-   the original version of the Work and any modifications or additions
-   to that Work or Derivative Works thereof, that is intentionally
-   submitted to Licensor for inclusion in the Work by the copyright owner
-   or by an individual or Legal Entity authorized to submit on behalf of
-   the copyright owner. For the purposes of this definition, "submitted"
-   means any form of electronic, verbal, or written communication sent
-   to the Licensor or its representatives, including but not limited to
-   communication on electronic mailing lists, source code control systems,
-   and issue tracking systems that are managed by, or on behalf of, the
-   Licensor for the purpose of discussing and improving the Work, but
-   excluding communication that is conspicuously marked or otherwise
-   designated in writing by the copyright owner as "Not a Contribution."
-
-   "Contributor" shall mean Licensor and any individual or Legal Entity
-   on behalf of whom a Contribution has been received by Licensor and
-   subsequently incorporated within the Work.
-
-2. Grant of Copyright License. Subject to the terms and conditions of
-   this License, each Contributor hereby grants to You a perpetual,
-   worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-   copyright license to reproduce, prepare Derivative Works of,
-   publicly display, publicly perform, sublicense, and distribute the
-   Work and such Derivative Works in Source or Object form.
-
-3. Grant of Patent License. Subject to the terms and conditions of
-   this License, each Contributor hereby grants to You a perpetual,
-   worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-   (except as stated in this section) patent license to make, have made,
-   use, offer to sell, sell, import, and otherwise transfer the Work,
-   where such license applies only to those patent claims licensable
-   by such Contributor that are necessarily infringed by their
-   Contribution(s) alone or by combination of their Contribution(s)
-   with the Work to which such Contribution(s) was submitted. If You
-   institute patent litigation against any entity (including a
-   cross-claim or counterclaim in a lawsuit) alleging that the Work
-   or a Contribution incorporated within the Work constitutes direct
-   or contributory patent infringement, then any patent licenses
-   granted to You under this License for that Work shall terminate
-   as of the date such litigation is filed.
-
-4. Redistribution. You may reproduce and distribute copies of the
-   Work or Derivative Works thereof in any medium, with or without
-   modifications, and in Source or Object form, provided that You
-   meet the following conditions:
-
-   (a) You must give any other recipients of the Work or
-       Derivative Works a copy of this License; and
-
-   (b) You must cause any modified files to carry prominent notices
-       stating that You changed the files; and
-
-   (c) You must retain, in the Source form of any Derivative Works
-       that You distribute, all copyright, patent, trademark, and
-       attribution notices from the Source form of the Work,
-       excluding those notices that do not pertain to any part of
-       the Derivative Works; and
-
-   (d) If the Work includes a "NOTICE" text file as part of its
-       distribution, then any Derivative Works that You distribute must
-       include a readable copy of the attribution notices contained
-       within such NOTICE file, excluding those notices that do not
-       pertain to any part of the Derivative Works, in at least one
-       of the following places: within a NOTICE text file distributed
-       as part of the Derivative Works; within the Source form or
-       documentation, if provided along with the Derivative Works; or,
-       within a display generated by the Derivative Works, if and
-       wherever such third-party notices normally appear. The contents
-       of the NOTICE file are for informational purposes only and
-       do not modify the License. You may add Your own attribution
-       notices within Derivative Works that You distribute, alongside
-       or as an addendum to the NOTICE text from the Work, provided
-       that such additional attribution notices cannot be construed
-       as modifying the License.
-
-   You may add Your own copyright statement to Your modifications and
-   may provide additional or different license terms and conditions
-   for use, reproduction, or distribution of Your modifications, or
-   for any such Derivative Works as a whole, provided Your use,
-   reproduction, and distribution of the Work otherwise complies with
-   the conditions stated in this License.
-
-5. Submission of Contributions. Unless You explicitly state otherwise,
-   any Contribution intentionally submitted for inclusion in the Work
-   by You to the Licensor shall be under the terms and conditions of
-   this License, without any additional terms or conditions.
-   Notwithstanding the above, nothing herein shall supersede or modify
-   the terms of any separate license agreement you may have executed
-   with Licensor regarding such Contributions.
-
-6. Trademarks. This License does not grant permission to use the trade
-   names, trademarks, service marks, or product names of the Licensor,
-   except as required for reasonable and customary use in describing the
-   origin of the Work and reproducing the content of the NOTICE file.
-
-7. Disclaimer of Warranty. Unless required by applicable law or
-   agreed to in writing, Licensor provides the Work (and each
-   Contributor provides its Contributions) on an "AS IS" BASIS,
-   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
-   implied, including, without limitation, any warranties or conditions
-   of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
-   PARTICULAR PURPOSE. You are solely responsible for determining the
-   appropriateness of using or redistributing the Work and assume any
-   risks associated with Your exercise of permissions under this License.
-
-8. Limitation of Liability. In no event and under no legal theory,
-   whether in tort (including negligence), contract, or otherwise,
-   unless required by applicable law (such as deliberate and grossly
-   negligent acts) or agreed to in writing, shall any Contributor be
-   liable to You for damages, including any direct, indirect, special,
-   incidental, or consequential damages of any character arising as a
-   result of this License or out of the use or inability to use the
-   Work (including but not limited to damages for loss of goodwill,
-   work stoppage, computer failure or malfunction, or any and all
-   other commercial damages or losses), even if such Contributor
-   has been advised of the possibility of such damages.
-
-9. Accepting Warranty or Additional Liability. While redistributing
-   the Work or Derivative Works thereof, You may choose to offer,
-   and charge a fee for, acceptance of support, warranty, indemnity,
-   or other liability obligations and/or rights consistent with this
-   License. However, in accepting such obligations, You may act only
-   on Your own behalf and on Your sole responsibility, not on behalf
-   of any other Contributor, and only if You agree to indemnify,
-   defend, and hold each Contributor harmless for any liability
-   incurred by, or claims asserted against, such Contributor by reason
-   of your accepting any such warranty or additional liability.
-
-END OF TERMS AND CONDITIONS
-
-APPENDIX: How to apply the Apache License to your work.
-
-   To apply the Apache License to your work, attach the following
-   boilerplate notice, with the fields enclosed by brackets "[]"
-   replaced with your own identifying information. (Don't include
-   the brackets!)  The text should be enclosed in the appropriate
-   comment syntax for the file format. We also recommend that a
-   file or class name and description of purpose be included on the
-   same "printed page" as the copyright notice for easier
-   identification within third-party archives.
-
-Copyright 2019-2020 CreepySkeleton <creepy-skeleton@yandex.ru>
-
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
-
-    http://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
 ================================================================================
 MIT License
 License identifier: MIT
@@ -6785,7 +6571,7 @@ THE SOFTWARE.
 ================================================================================
 MIT License
 License identifier: MIT
-Used by: dom_query 0.28.0 (cargo)
+Used by: dom_query 0.30.1 (cargo)
 --------------------------------------------------------------------------------
 MIT License
 
@@ -7063,7 +6849,7 @@ Creator: Person: Daniel Thompson-Yvetot
 ================================================================================
 @tauri-apps/api — LICENSE-MIT
 License identifier: Apache-2.0 OR MIT
-Used by: @tauri-apps/api 2.12.5 (npm)
+Used by: @tauri-apps/api 2.13.0 (npm)
 --------------------------------------------------------------------------------
 MIT License
 
@@ -7140,7 +6926,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ================================================================================
 MIT License
 License identifier: MIT
-Used by: javascriptcore-rs 1.1.2 (cargo)
+Used by: javascriptcore-rs 2.1.0 (cargo)
 --------------------------------------------------------------------------------
 The MIT License (MIT)
 
@@ -7164,212 +6950,6 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-================================================================================
-Apache License 2.0
-License identifier: Apache-2.0
-Used by: softbuffer 0.4.8 (cargo)
---------------------------------------------------------------------------------
-Apache License
-                           Version 2.0, January 2004
-                        http://www.apache.org/licenses/
-
-   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
-
-   1. Definitions.
-
-      "License" shall mean the terms and conditions for use, reproduction,
-      and distribution as defined by Sections 1 through 9 of this document.
-
-      "Licensor" shall mean the copyright owner or entity authorized by
-      the copyright owner that is granting the License.
-
-      "Legal Entity" shall mean the union of the acting entity and all
-      other entities that control, are controlled by, or are under common
-      control with that entity. For the purposes of this definition,
-      "control" means (i) the power, direct or indirect, to cause the
-      direction or management of such entity, whether by contract or
-      otherwise, or (ii) ownership of fifty percent (50%) or more of the
-      outstanding shares, or (iii) beneficial ownership of such entity.
-
-      "You" (or "Your") shall mean an individual or Legal Entity
-      exercising permissions granted by this License.
-
-      "Source" form shall mean the preferred form for making modifications,
-      including but not limited to software source code, documentation
-      source, and configuration files.
-
-      "Object" form shall mean any form resulting from mechanical
-      transformation or translation of a Source form, including but
-      not limited to compiled object code, generated documentation,
-      and conversions to other media types.
-
-      "Work" shall mean the work of authorship, whether in Source or
-      Object form, made available under the License, as indicated by a
-      copyright notice that is included in or attached to the work
-      (an example is provided in the Appendix below).
-
-      "Derivative Works" shall mean any work, whether in Source or Object
-      form, that is based on (or derived from) the Work and for which the
-      editorial revisions, annotations, elaborations, or other modifications
-      represent, as a whole, an original work of authorship. For the purposes
-      of this License, Derivative Works shall not include works that remain
-      separable from, or merely link (or bind by name) to the interfaces of,
-      the Work and Derivative Works thereof.
-
-      "Contribution" shall mean any work of authorship, including
-      the original version of the Work and any modifications or additions
-      to that Work or Derivative Works thereof, that is intentionally
-      submitted to Licensor for inclusion in the Work by the copyright owner
-      or by an individual or Legal Entity authorized to submit on behalf of
-      the copyright owner. For the purposes of this definition, "submitted"
-      means any form of electronic, verbal, or written communication sent
-      to the Licensor or its representatives, including but not limited to
-      communication on electronic mailing lists, source code control systems,
-      and issue tracking systems that are managed by, or on behalf of, the
-      Licensor for the purpose of discussing and improving the Work, but
-      excluding communication that is conspicuously marked or otherwise
-      designated in writing by the copyright owner as "Not a Contribution."
-
-      "Contributor" shall mean Licensor and any individual or Legal Entity
-      on behalf of whom a Contribution has been received by Licensor and
-      subsequently incorporated within the Work.
-
-   2. Grant of Copyright License. Subject to the terms and conditions of
-      this License, each Contributor hereby grants to You a perpetual,
-      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      copyright license to reproduce, prepare Derivative Works of,
-      publicly display, publicly perform, sublicense, and distribute the
-      Work and such Derivative Works in Source or Object form.
-
-   3. Grant of Patent License. Subject to the terms and conditions of
-      this License, each Contributor hereby grants to You a perpetual,
-      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      (except as stated in this section) patent license to make, have made,
-      use, offer to sell, sell, import, and otherwise transfer the Work,
-      where such license applies only to those patent claims licensable
-      by such Contributor that are necessarily infringed by their
-      Contribution(s) alone or by combination of their Contribution(s)
-      with the Work to which such Contribution(s) was submitted. If You
-      institute patent litigation against any entity (including a
-      cross-claim or counterclaim in a lawsuit) alleging that the Work
-      or a Contribution incorporated within the Work constitutes direct
-      or contributory patent infringement, then any patent licenses
-      granted to You under this License for that Work shall terminate
-      as of the date such litigation is filed.
-
-   4. Redistribution. You may reproduce and distribute copies of the
-      Work or Derivative Works thereof in any medium, with or without
-      modifications, and in Source or Object form, provided that You
-      meet the following conditions:
-
-      (a) You must give any other recipients of the Work or
-          Derivative Works a copy of this License; and
-
-      (b) You must cause any modified files to carry prominent notices
-          stating that You changed the files; and
-
-      (c) You must retain, in the Source form of any Derivative Works
-          that You distribute, all copyright, patent, trademark, and
-          attribution notices from the Source form of the Work,
-          excluding those notices that do not pertain to any part of
-          the Derivative Works; and
-
-      (d) If the Work includes a "NOTICE" text file as part of its
-          distribution, then any Derivative Works that You distribute must
-          include a readable copy of the attribution notices contained
-          within such NOTICE file, excluding those notices that do not
-          pertain to any part of the Derivative Works, in at least one
-          of the following places: within a NOTICE text file distributed
-          as part of the Derivative Works; within the Source form or
-          documentation, if provided along with the Derivative Works; or,
-          within a display generated by the Derivative Works, if and
-          wherever such third-party notices normally appear. The contents
-          of the NOTICE file are for informational purposes only and
-          do not modify the License. You may add Your own attribution
-          notices within Derivative Works that You distribute, alongside
-          or as an addendum to the NOTICE text from the Work, provided
-          that such additional attribution notices cannot be construed
-          as modifying the License.
-
-      You may add Your own copyright statement to Your modifications and
-      may provide additional or different license terms and conditions
-      for use, reproduction, or distribution of Your modifications, or
-      for any such Derivative Works as a whole, provided Your use,
-      reproduction, and distribution of the Work otherwise complies with
-      the conditions stated in this License.
-
-   5. Submission of Contributions. Unless You explicitly state otherwise,
-      any Contribution intentionally submitted for inclusion in the Work
-      by You to the Licensor shall be under the terms and conditions of
-      this License, without any additional terms or conditions.
-      Notwithstanding the above, nothing herein shall supersede or modify
-      the terms of any separate license agreement you may have executed
-      with Licensor regarding such Contributions.
-
-   6. Trademarks. This License does not grant permission to use the trade
-      names, trademarks, service marks, or product names of the Licensor,
-      except as required for reasonable and customary use in describing the
-      origin of the Work and reproducing the content of the NOTICE file.
-
-   7. Disclaimer of Warranty. Unless required by applicable law or
-      agreed to in writing, Licensor provides the Work (and each
-      Contributor provides its Contributions) on an "AS IS" BASIS,
-      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
-      implied, including, without limitation, any warranties or conditions
-      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
-      PARTICULAR PURPOSE. You are solely responsible for determining the
-      appropriateness of using or redistributing the Work and assume any
-      risks associated with Your exercise of permissions under this License.
-
-   8. Limitation of Liability. In no event and under no legal theory,
-      whether in tort (including negligence), contract, or otherwise,
-      unless required by applicable law (such as deliberate and grossly
-      negligent acts) or agreed to in writing, shall any Contributor be
-      liable to You for damages, including any direct, indirect, special,
-      incidental, or consequential damages of any character arising as a
-      result of this License or out of the use or inability to use the
-      Work (including but not limited to damages for loss of goodwill,
-      work stoppage, computer failure or malfunction, or any and all
-      other commercial damages or losses), even if such Contributor
-      has been advised of the possibility of such damages.
-
-   9. Accepting Warranty or Additional Liability. While redistributing
-      the Work or Derivative Works thereof, You may choose to offer,
-      and charge a fee for, acceptance of support, warranty, indemnity,
-      or other liability obligations and/or rights consistent with this
-      License. However, in accepting such obligations, You may act only
-      on Your own behalf and on Your sole responsibility, not on behalf
-      of any other Contributor, and only if You agree to indemnify,
-      defend, and hold each Contributor harmless for any liability
-      incurred by, or claims asserted against, such Contributor by reason
-      of your accepting any such warranty or additional liability.
-
-   END OF TERMS AND CONDITIONS
-
-   APPENDIX: How to apply the Apache License to your work.
-
-      To apply the Apache License to your work, attach the following
-      boilerplate notice, with the fields enclosed by brackets "{}"
-      replaced with your own identifying information. (Don't include
-      the brackets!)  The text should be enclosed in the appropriate
-      comment syntax for the file format. We also recommend that a
-      file or class name and description of purpose be included on the
-      same "printed page" as the copyright notice for easier
-      identification within third-party archives.
-
-   Copyright 2022 Kirill Chibisov
-
-   Licensed under the Apache License, Version 2.0 (the "License");
-   you may not use this file except in compliance with the License.
-   You may obtain a copy of the License at
-
-       http://www.apache.org/licenses/LICENSE-2.0
-
-   Unless required by applicable law or agreed to in writing, software
-   distributed under the License is distributed on an "AS IS" BASIS,
-   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-   See the License for the specific language governing permissions and
-   limitations under the License.
 ================================================================================
 MIT License
 License identifier: MIT
@@ -7399,7 +6979,7 @@ SOFTWARE.
 ================================================================================
 Apache License 2.0
 License identifier: Apache-2.0
-Used by: crc32fast 1.5.1 (cargo), ctor 1.0.13 (cargo), dpi 0.1.2 (cargo), fallible-iterator 0.3.0 (cargo), fallible-streaming-iterator 0.1.9 (cargo), foreign-types 0.5.0 (cargo), foreign-types-macros 0.2.4 (cargo), foreign-types-shared 0.3.1 (cargo), hex 0.4.3 (cargo), json-patch 4.2.0 (cargo), quick-error 2.0.1 (cargo), serde_spanned 1.1.1 (cargo), tao 0.37.1 (cargo), toml 1.1.4+spec-1.1.0 (cargo), toml_datetime 1.1.1+spec-1.1.0 (cargo), toml_edit 0.19.15 (cargo), toml_edit 0.20.2 (cargo), toml_parser 1.1.3+spec-1.1.0 (cargo), toml_writer 1.1.2+spec-1.1.0 (cargo), winapi 0.3.9 (cargo)
+Used by: crc32fast 1.5.1 (cargo), ctor 1.0.13 (cargo), dpi 0.1.2 (cargo), fallible-iterator 0.3.0 (cargo), fallible-streaming-iterator 0.1.9 (cargo), foreign-types 0.5.0 (cargo), foreign-types-macros 0.2.4 (cargo), foreign-types-shared 0.3.1 (cargo), hex 0.4.3 (cargo), json-patch 5.0.0 (cargo), quick-error 2.0.1 (cargo), serde_spanned 1.1.1 (cargo), tao 0.38.0 (cargo), toml 1.1.4+spec-1.1.0 (cargo), toml_datetime 1.1.1+spec-1.1.0 (cargo), toml_edit 0.25.13+spec-1.1.0 (cargo), toml_parser 1.1.3+spec-1.1.0 (cargo), toml_writer 1.1.2+spec-1.1.0 (cargo), winapi 0.3.9 (cargo)
 --------------------------------------------------------------------------------
 Apache License
                            Version 2.0, January 2004
@@ -8029,7 +7609,7 @@ limitations under the License.
 ================================================================================
 MIT License
 License identifier: MIT
-Used by: ashpd 0.13.0 (cargo), rfd 0.17.2 (cargo)
+Used by: ashpd 0.13.0 (cargo)
 --------------------------------------------------------------------------------
 MIT License
 
@@ -8055,7 +7635,7 @@ SOFTWARE.
 ================================================================================
 Apache License 2.0
 License identifier: Apache-2.0
-Used by: bit-set 0.8.0 (cargo), bit-vec 0.8.0 (cargo), downcast-rs 1.2.1 (cargo), hashlink 0.12.1 (cargo)
+Used by: bit-set 0.11.1 (cargo), bit-vec 0.10.2 (cargo), downcast-rs 1.2.1 (cargo), hashlink 0.12.1 (cargo)
 --------------------------------------------------------------------------------
 Apache License
                         Version 2.0, January 2004
@@ -8284,7 +7864,7 @@ USE OR OTHER DEALINGS IN THE SOFTWARE.
 ================================================================================
 ISC License
 License identifier: ISC
-Used by: libloading 0.7.4 (cargo)
+Used by: libloading 0.9.1 (cargo)
 --------------------------------------------------------------------------------
 Copyright © 2015, Simonas Kazlauskas
 
@@ -8431,7 +8011,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ================================================================================
 @tauri-apps/api — LICENSE-APACHE-2.0
 License identifier: Apache-2.0 OR MIT
-Used by: @tauri-apps/api 2.12.5 (npm)
+Used by: @tauri-apps/api 2.13.0 (npm)
 --------------------------------------------------------------------------------
 Apache License
                            Version 2.0, January 2004
@@ -8612,7 +8192,7 @@ Apache License
 ================================================================================
 MIT License
 License identifier: MIT
-Used by: javascriptcore-rs-sys 1.1.1 (cargo), soup3 0.5.0 (cargo), soup3-sys 0.5.0 (cargo)
+Used by: javascriptcore-rs-sys 2.1.0 (cargo), soup3 0.9.0 (cargo), soup3-sys 0.9.0 (cargo)
 --------------------------------------------------------------------------------
 The MIT License (MIT)
 
@@ -8665,7 +8245,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ================================================================================
 Apache License 2.0
 License identifier: Apache-2.0
-Used by: swift-rs 1.0.8 (cargo)
+Used by: swift-rs 1.0.9 (cargo)
 --------------------------------------------------------------------------------
 Apache License
                            Version 2.0, January 2004
@@ -9246,7 +8826,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ================================================================================
 Apache License 2.0
 License identifier: Apache-2.0
-Used by: windows 0.101.0 (cargo), windows 0.62.2 (cargo), windows_x86_64_gnu 0.52.6 (cargo), windows_x86_64_msvc 0.52.6 (cargo), windows-collections 0.101.0 (cargo), windows-collections 0.3.2 (cargo), windows-core 0.101.0 (cargo), windows-core 0.62.2 (cargo), windows-future 0.101.0 (cargo), windows-future 0.3.2 (cargo), windows-implement 0.101.0 (cargo), windows-implement 0.60.2 (cargo), windows-interface 0.101.0 (cargo), windows-interface 0.59.3 (cargo), windows-link 0.101.0 (cargo), windows-link 0.2.1 (cargo), windows-numerics 0.101.0 (cargo), windows-numerics 0.3.1 (cargo), windows-reference 0.101.0 (cargo), windows-registry 0.6.1 (cargo), windows-result 0.101.0 (cargo), windows-result 0.4.1 (cargo), windows-strings 0.101.0 (cargo), windows-strings 0.5.1 (cargo), windows-sys 0.101.0 (cargo), windows-sys 0.59.0 (cargo), windows-sys 0.61.2 (cargo), windows-targets 0.52.6 (cargo), windows-threading 0.101.0 (cargo), windows-threading 0.2.1 (cargo), windows-time 0.101.0 (cargo), windows-version 0.1.7 (cargo)
+Used by: windows 0.101.0 (cargo), windows 0.62.2 (cargo), windows_x86_64_gnu 0.52.6 (cargo), windows_x86_64_msvc 0.42.2 (cargo), windows_x86_64_msvc 0.52.6 (cargo), windows-collections 0.101.0 (cargo), windows-collections 0.3.2 (cargo), windows-core 0.101.0 (cargo), windows-core 0.62.2 (cargo), windows-future 0.101.0 (cargo), windows-future 0.3.2 (cargo), windows-implement 0.101.0 (cargo), windows-implement 0.60.2 (cargo), windows-interface 0.101.0 (cargo), windows-interface 0.59.3 (cargo), windows-link 0.101.0 (cargo), windows-link 0.2.1 (cargo), windows-numerics 0.101.0 (cargo), windows-numerics 0.3.1 (cargo), windows-reference 0.101.0 (cargo), windows-registry 0.6.1 (cargo), windows-result 0.101.0 (cargo), windows-result 0.4.1 (cargo), windows-strings 0.101.0 (cargo), windows-strings 0.5.1 (cargo), windows-sys 0.101.0 (cargo), windows-sys 0.45.0 (cargo), windows-sys 0.52.0 (cargo), windows-sys 0.59.0 (cargo), windows-sys 0.61.2 (cargo), windows-targets 0.42.2 (cargo), windows-targets 0.52.6 (cargo), windows-threading 0.101.0 (cargo), windows-threading 0.2.1 (cargo), windows-time 0.101.0 (cargo), windows-version 0.1.7 (cargo)
 --------------------------------------------------------------------------------
 Apache License
                            Version 2.0, January 2004
@@ -9478,7 +9058,7 @@ THE SOFTWARE.
 ================================================================================
 MIT License
 License identifier: MIT
-Used by: winnow 0.5.40 (cargo), winnow 1.0.4 (cargo)
+Used by: winnow 1.0.4 (cargo)
 --------------------------------------------------------------------------------
 Permission is hereby granted, free of charge, to any person obtaining
 a copy of this software and associated documentation files (the
@@ -9792,7 +9372,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ================================================================================
 atk — COPYRIGHT / cairo-rs — COPYRIGHT / gdk — COPYRIGHT / gdk-pixbuf — COPYRIGHT / gdkx11 — COPYRIGHT / gio — COPYRIGHT / glib — COPYRIGHT / glib-macros — COPYRIGHT / gtk — COPYRIGHT / gtk3-macros — COPYRIGHT / pango — COPYRIGHT
-Used by: atk 0.18.2 (cargo), cairo-rs 0.18.5 (cargo), gdk 0.18.2 (cargo), gdk-pixbuf 0.18.5 (cargo), gdkx11 0.18.2 (cargo), gio 0.18.4 (cargo), glib 0.18.5 (cargo), glib-macros 0.18.5 (cargo), gtk 0.18.2 (cargo), gtk3-macros 0.18.2 (cargo), pango 0.18.3 (cargo)
+Used by: atk 0.19.0 (cargo), cairo-rs 0.22.11 (cargo), gdk 0.19.0 (cargo), gdk-pixbuf 0.22.11 (cargo), gdkx11 0.19.0 (cargo), gio 0.22.11 (cargo), glib 0.22.11 (cargo), glib-macros 0.22.11 (cargo), gtk 0.19.0 (cargo), gtk3-macros 0.19.0 (cargo), pango 0.22.9 (cargo)
 --------------------------------------------------------------------------------
 The gtk-rs Project is licensed under the MIT license, see the LICENSE file or
 <http://opensource.org/licenses/MIT>.
@@ -9981,32 +9561,6 @@ Used by: auto-launch 0.6.0 (cargo)
 MIT License
 
 Copyright (c) 2022 zzzgydi
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-================================================================================
-MIT License
-License identifier: MIT
-Used by: generic-array 0.14.7 (cargo)
---------------------------------------------------------------------------------
-The MIT License (MIT)
-
-Copyright (c) 2015 Bartłomiej Kamiński
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -10526,7 +10080,7 @@ authorization of the copyright holder.
 ================================================================================
 MIT License
 License identifier: MIT
-Used by: atk 0.18.2 (cargo), atk-sys 0.18.2 (cargo), cairo-rs 0.18.5 (cargo), cairo-sys-rs 0.18.2 (cargo), gdk 0.18.2 (cargo), gdk-pixbuf 0.18.5 (cargo), gdk-pixbuf-sys 0.18.0 (cargo), gdk-sys 0.18.2 (cargo), gdkwayland-sys 0.18.2 (cargo), gdkx11 0.18.2 (cargo), gdkx11-sys 0.18.2 (cargo), gio 0.18.4 (cargo), gio-sys 0.18.1 (cargo), glib 0.18.5 (cargo), glib-macros 0.18.5 (cargo), glib-sys 0.18.1 (cargo), gobject-sys 0.18.0 (cargo), gtk 0.18.2 (cargo), gtk-sys 0.18.2 (cargo), gtk3-macros 0.18.2 (cargo), pango 0.18.3 (cargo), pango-sys 0.18.0 (cargo)
+Used by: atk 0.19.0 (cargo), atk-sys 0.19.0 (cargo), cairo-rs 0.22.11 (cargo), cairo-sys-rs 0.22.9 (cargo), gdk 0.19.0 (cargo), gdk-pixbuf 0.22.11 (cargo), gdk-pixbuf-sys 0.22.9 (cargo), gdk-sys 0.19.0 (cargo), gdkwayland-sys 0.19.0 (cargo), gdkx11 0.19.0 (cargo), gdkx11-sys 0.19.0 (cargo), gio 0.22.11 (cargo), gio-sys 0.22.11 (cargo), glib 0.22.11 (cargo), glib-macros 0.22.11 (cargo), glib-sys 0.22.11 (cargo), gobject-sys 0.22.9 (cargo), gtk 0.19.0 (cargo), gtk-sys 0.19.0 (cargo), gtk3-macros 0.19.0 (cargo), pango 0.22.9 (cargo), pango-sys 0.22.11 (cargo)
 --------------------------------------------------------------------------------
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -10548,7 +10102,7 @@ SOFTWARE.
 ================================================================================
 Mozilla Public License 2.0
 License identifier: MPL-2.0
-Used by: cssparser 0.37.0 (cargo), cssparser-macros 0.7.1 (cargo)
+Used by: cssparser 0.38.0 (cargo), cssparser-macros 0.7.1 (cargo)
 --------------------------------------------------------------------------------
 Mozilla Public License Version 2.0
 ==================================

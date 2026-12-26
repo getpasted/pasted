@@ -35,11 +35,7 @@ pub(crate) fn refresh_icon(app: &tauri::AppHandle, style: &str) {
     if let Some(tray) = app.tray_by_id("main") {
         match load_tray_icon(style) {
             Ok(icon) => {
-                #[cfg(target_os = "macos")]
-                let update = tray.set_icon_with_as_template(Some(icon), true);
-                #[cfg(not(target_os = "macos"))]
-                let update = tray.set_icon(Some(icon));
-                if let Err(error) = update {
+                if let Err(error) = tray.set_icon_templated(Some(icon)) {
                     eprintln!("Could not update the tray icon: {error}");
                 }
             }
@@ -112,8 +108,7 @@ pub(crate) fn install(
     let initial_linux_icon = tray_icon.clone();
 
     let tray = TrayIconBuilder::with_id("main")
-        .icon(tray_icon)
-        .icon_as_template(cfg!(target_os = "macos"))
+        .icon_templated(tray_icon)
         .menu(&menu)
         .on_menu_event(handle_menu_event)
         .build(app)?;
