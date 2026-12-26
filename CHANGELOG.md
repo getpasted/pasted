@@ -5,6 +5,7 @@ Notable user-facing changes to Pasted are recorded here. The project follows sem
 ## Unreleased
 
 - fixed `pasted copy --json` and `pasted add --json` saving the output flag as clip text when reading from stdin
+- added optional on-device `meaning:` search for recent clips in Search, the HUD, and the CLI on Macs with the local English model
 
 ## 1.4.0 (2026-12-26)
 

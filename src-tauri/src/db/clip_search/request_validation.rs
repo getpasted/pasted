@@ -1,4 +1,6 @@
 use super::super::*;
+use super::parse_clip_search;
+use super::parser::ParsedClipSearch;
 
 pub(super) fn validate(request: &ClipSearchRequest) -> Result<()> {
     if request.query.len() > MAX_CLIP_SEARCH_QUERY_BYTES {
@@ -45,4 +47,58 @@ pub(super) fn validate(request: &ClipSearchRequest) -> Result<()> {
         ));
     }
     Ok(())
+}
+
+pub(super) fn parse(request: &ClipSearchRequest) -> Result<ParsedClipSearch> {
+    let mut parsed = parse_clip_search(&request.query);
+    parsed.clip_ids.extend(request.clip_ids.iter().copied());
+    parsed.clip_ids.sort_unstable();
+    parsed.clip_ids.dedup();
+    parsed.clip_types.extend(
+        request
+            .clip_types
+            .iter()
+            .map(|value| value.trim().to_lowercase()),
+    );
+    parsed.content_types.extend(
+        request
+            .content_types
+            .iter()
+            .map(|value| value.trim().to_lowercase()),
+    );
+    parsed.file_formats.extend(
+        request
+            .file_formats
+            .iter()
+            .map(|value| value.trim().to_lowercase()),
+    );
+    parsed.sources.extend(
+        request
+            .sources
+            .iter()
+            .map(|value| value.trim().to_lowercase()),
+    );
+    parsed.requires_trashed |= request.trash;
+    let parsed_filter_count = parsed.clip_types.len()
+        + parsed.content_types.len()
+        + parsed.file_formats.len()
+        + parsed.sources.len();
+    if parsed_filter_count > MAX_CLIP_SEARCH_FILTERS
+        || parsed.clip_ids.len() > MAX_CLIP_SEARCH_IDS
+        || parsed.terms.len() > MAX_CLIP_SEARCH_TERMS
+        || (!parsed.semantic && parsed.terms.iter().any(|term| term.len() > 256))
+        || parsed
+            .clip_types
+            .iter()
+            .chain(&parsed.content_types)
+            .chain(&parsed.file_formats)
+            .chain(&parsed.sources)
+            .any(|value| value.len() > 256 || value.contains('\0'))
+    {
+        return Err(rusqlite::Error::InvalidParameterName(
+            "Search terms or filters exceed their safety limit".into(),
+        ));
+    }
+
+    Ok(parsed)
 }

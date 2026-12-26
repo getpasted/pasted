@@ -1,4 +1,5 @@
-import { useEffect, useRef, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { safeInvoke as invoke } from '../utils/tauri';
 import { Search } from 'lucide-react';
 import { translate } from '../localization/runtime';
 import type { FeatureId } from '../utils/features';
@@ -30,7 +31,19 @@ export function SearchDialog({
   onSearch,
 }: SearchDialogProps) {
   const inputRef = useRef<HTMLInputElement>(null);
+  const [available, setAvailable] = useState(false);
+  const meaning = /^meaning:/i.test(draft.trimStart());
   const helpers = getSearchHelpers(features);
+  if (available) helpers.push({ prefix: 'meaning:', description: translate('semanticSearch.label') });
+
+  useEffect(() => {
+    if (!isOpen) return;
+    let active = true;
+    invoke<boolean>('semantic_search_available')
+      .then(value => { if (active) setAvailable(value); })
+      .catch(() => { if (active) setAvailable(false); });
+    return () => { active = false; };
+  }, [isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -52,7 +65,7 @@ export function SearchDialog({
     onSearch();
   };
   const chooseHelper = (prefix: string) => {
-    onDraftChange(prefix);
+    onDraftChange(prefix === 'meaning:' && !meaning ? prefix + draft.trim() : prefix);
     requestAnimationFrame(() => inputRef.current?.focus());
   };
 
@@ -89,6 +102,9 @@ export function SearchDialog({
               onChange={(event) => onDraftChange(event.target.value)}
               className="theme-input ui-field-radius h-10 w-full border px-3 text-sm focus:outline-none"
             />
+            {meaning && <p className="theme-text-muted text-xs" role="status">
+              {available ? translate('semanticSearch.hint') : translate('semanticSearch.unavailable')}
+            </p>}
             <section aria-labelledby="search-dialog-filters" className="space-y-2">
               <h3 id="search-dialog-filters" className="theme-text-muted text-[10px] font-semibold uppercase tracking-wide">
                 {translate('component.sidebar.searchFilters')}

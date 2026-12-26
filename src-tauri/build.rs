@@ -42,6 +42,7 @@ fn build_apple_intelligence_bridge() {
         .next()
         .map(|value| if value == "aarch64" { "arm64" } else { value })
         .expect("macOS target has an architecture");
+    build_semantic_search_bridge(architecture, &manifest_dir, &module_cache);
     let status = if has_foundation_models {
         // The bridge is weak-linked and guarded at runtime, but compiling it
         // for the framework's first supported release avoids Swift
@@ -79,6 +80,38 @@ fn build_apple_intelligence_bridge() {
     println!("cargo:rustc-link-arg={}", output.display());
     if has_foundation_models {
         println!("cargo:rustc-link-arg=-Wl,-weak_framework,FoundationModels");
-        println!("cargo:rustc-link-arg=-Wl,-rpath,/usr/lib/swift");
     }
+}
+
+fn build_semantic_search_bridge(
+    architecture: &str,
+    manifest: &std::path::Path,
+    cache: &std::path::Path,
+) {
+    let source = manifest.join("native/semantic_search.swift");
+    let object = cache.with_file_name("semantic_search.o");
+    println!("cargo:rerun-if-changed={}", source.display());
+    let status = std::process::Command::new("xcrun")
+        .args([
+            "swiftc",
+            "-parse-as-library",
+            "-emit-object",
+            "-O",
+            "-target",
+        ])
+        .arg(format!("{architecture}-apple-macosx13.0"))
+        .arg(source)
+        .arg("-o")
+        .arg(&object)
+        .env("CLANG_MODULE_CACHE_PATH", cache)
+        .env("SWIFT_MODULECACHE_PATH", cache)
+        .status()
+        .expect("Xcode with the Swift compiler is required for semantic search");
+    assert!(
+        status.success(),
+        "Could not compile the semantic search bridge"
+    );
+    println!("cargo:rustc-link-arg={}", object.display());
+    println!("cargo:rustc-link-lib=framework=NaturalLanguage");
+    println!("cargo:rustc-link-arg=-Wl,-rpath,/usr/lib/swift");
 }

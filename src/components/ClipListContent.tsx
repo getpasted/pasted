@@ -194,7 +194,7 @@ export function ClipListContent({ controller }: { controller: AppController }) {
           </div>
         ) : searchFailed && currentTab === 'search' ? (
           <div className="flex h-full items-center justify-center p-6">
-            <SearchErrorNotice onRetry={retrySearch} />
+            <SearchErrorNotice query={searchQuery} onRetry={retrySearch} />
           </div>
         ) : <EmptyClipList
           currentTab={currentTab}
@@ -204,7 +204,7 @@ export function ClipListContent({ controller }: { controller: AppController }) {
         />
       ) : <>
         {collectionFailed && <SearchErrorNotice message={translate('component.searchErrorNotice.clipsCouldNotBeLoaded')} onRetry={retryCollection} />}
-        {searchFailed && currentTab === 'search' && <SearchErrorNotice onRetry={retrySearch} />}
+        {searchFailed && currentTab === 'search' && <SearchErrorNotice query={searchQuery} onRetry={retrySearch} />}
         <VirtualClipList
           clips={displayedClipsForRender}
           totalCount={searchTotalCount}

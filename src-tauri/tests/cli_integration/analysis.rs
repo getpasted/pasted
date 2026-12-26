@@ -298,3 +298,29 @@ fn classifier_preview_and_apply_share_the_safe_execution_contract() {
     assert_eq!(deleted["deleted"], true);
     clean_database(&database);
 }
+
+#[test]
+fn semantic_search_has_a_structured_result_or_explicit_model_error() {
+    let db = temporary_path("semantic", "db");
+    let item = success_json(&db, &["copy", "track a package", "--json"]);
+    let result = run(&db, &["search", "meaning:parcel", "--json"]);
+    if pasted_lib::db::DbState::semantic_search_available() {
+        assert!(
+            result.status.success(),
+            "{}",
+            String::from_utf8_lossy(&result.stderr)
+        );
+        let json: Value = serde_json::from_slice(&result.stdout).unwrap();
+        assert_eq!(json["totalCount"], 1);
+        assert_eq!(json["items"][0]["id"], item["id"]);
+    } else {
+        assert!(!result.status.success());
+        assert!(result.stdout.is_empty());
+        assert!(String::from_utf8_lossy(&result.stderr).contains("local English contextual model"));
+    }
+    assert_eq!(
+        success_json(&db, &["search", "package", "--json"])["totalCount"],
+        1
+    );
+    clean_database(&db);
+}

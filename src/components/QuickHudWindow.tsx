@@ -110,7 +110,16 @@ export const QuickHudWindow: React.FC = () => {
   };
 
   useEffect(() => {
-    fetchClips();
+    if (/^meaning:/i.test(search.trimStart())) {
+      // Do not paste the previous result while a new phrase is being ranked.
+      fetchRevisionRef.current += 1;
+      setClips([]);
+      setSearchFailed(false);
+      if (/^meaning:\s*$/i.test(search.trim())) return;
+      const timer = window.setTimeout(() => void fetchClipsRef.current(), 350);
+      return () => window.clearTimeout(timer);
+    }
+    void fetchClips();
   }, [search]);
 
   useEffect(() => {
@@ -215,7 +224,7 @@ export const QuickHudWindow: React.FC = () => {
           aria-busy={isPasting}
           className="custom-scrollbar flex-1 overflow-y-auto p-1.5 space-y-1"
         >
-          {searchFailed && <SearchErrorNotice onRetry={() => void fetchClipsRef.current()} />}
+          {searchFailed && <SearchErrorNotice query={search} onRetry={() => void fetchClipsRef.current()} />}
           {clips.length === 0 && !searchFailed ? (
             <div className="theme-text-subtle flex flex-col items-center justify-center h-48 text-center space-y-1.5 p-4">
               <Sparkles className="w-6 h-6" />
