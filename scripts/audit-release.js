@@ -124,6 +124,12 @@ assert.doesNotMatch(
   /allow-licenses:[^\n]*LGPL/,
   'LGPL must not enter the general product dependency license allowlist',
 );
+const reviewLicenses = desktopBuildWorkflow.match(/^ +allow-licenses: (.+)$/m)?.[1];
+assert.deepEqual(
+  reviewLicenses?.split(',').map((license) => license.trim()).sort(),
+  readJson('dependency-policy.json').approvedLicenses.toSorted(),
+  'GitHub dependency review must use the approved product licenses',
+);
 assert.match(
   desktopBuildWorkflow,
   /validation-scope:[\s\S]*?src-tauri\/\*[\s\S]*?package\.json[\s\S]*?desktop-builds\.yml[\s\S]*?git diff --name-only/,
