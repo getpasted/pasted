@@ -3,10 +3,9 @@ use super::*;
 
 pub(crate) fn run_copy(args: Vec<String>, db_path: PathBuf, conn: Connection) -> Result<()> {
     let capture_limit = configured_capture_bytes(&conn);
-    let text = if let Some(arg_text) = args.get(2) {
-        arg_text.clone()
-    } else {
-        read_stdin_bounded(capture_limit)?
+    let text = match args.iter().skip(2).find(|arg| *arg != "--json") {
+        Some(text) => text.clone(),
+        None => read_stdin_bounded(capture_limit)?,
     };
 
     let trimmed = text.trim().to_string();
