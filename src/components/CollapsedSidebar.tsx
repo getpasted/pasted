@@ -4,6 +4,7 @@ import { PanelLeftOpen } from 'lucide-react';
 import { translate } from '../localization/runtime';
 import type { Bin } from '../types';
 import { formatEmojiIcon } from '../utils/emoji';
+import { binPath } from '../utils/binHierarchy';
 import type { ClipDropAction } from '../utils/clipCollections';
 import { CollapsedSidebarHeader } from './CollapsedSidebarHeader';
 import { CollapsedSidebarSearchFooter } from './CollapsedSidebarSearchFooter';
@@ -126,7 +127,8 @@ export function CollapsedSidebar({
                 ? 'sidebar-item-hovered border-transparent'
                 : 'sidebar-item-idle border-transparent'
             }`}
-            title={bin.name}
+            title={binPath(bin, bins)}
+            aria-label={binPath(bin, bins)}
           >
             <span className="text-sm">{formatEmojiIcon(bin.icon)}</span>
           </button>

@@ -6,6 +6,15 @@ Notable user-facing changes to Pasted are recorded here. The project follows sem
 
 - fixed `pasted copy --json` and `pasted add --json` saving the output flag as clip text when reading from stdin
 
+## 1.4.0 (2026-12-26)
+
+- added nested manual and Smart Bins with a Parent Bin picker and support for up to eight levels
+- added live previews when dragging a branch to reorder or reparent it, remembered collapsed branches, and kept the original sidebar spacing for flat lists
+- kept Clip assignments, rules, Transforms, hotkeys, protection, and concealment specific to each Bin, and moved children up one level when their parent is deleted
+- included parent relationships and sibling order in Full Backup and History and Organization transfers, preserved custom order when importing older files, and kept same-named siblings distinct on reimport
+- added an indented `pasted bin list`, `--parent-id` for creating and updating Bins, `--clear-parent` for moving a Bin to the top level, and `parent_id` and `sort_order` in JSON output
+- refreshed frontend and Rust dependencies
+
 ## 1.3.0 (2026-12-16)
 
 - applied the 1Password exclusion to its Safari toolbar popup when macOS Accessibility can detect it, while keeping ordinary Safari copies eligible for History

@@ -3,6 +3,8 @@ pub(crate) mod activity;
 pub(crate) mod analysis;
 pub(crate) mod app_lock;
 pub(crate) mod backups;
+pub(crate) mod bin_hotkeys;
+pub(crate) mod bin_order;
 pub(crate) mod bins;
 pub(crate) mod capture;
 pub(crate) mod cli_installation;
@@ -34,6 +36,8 @@ pub(crate) mod storage;
 pub(crate) mod transformations;
 
 pub(crate) use backups::*;
+pub(crate) use bin_hotkeys::*;
+pub(crate) use bin_order::*;
 pub(crate) use bins::*;
 pub(crate) use clipboard::*;
 pub(crate) use extraction::*;
