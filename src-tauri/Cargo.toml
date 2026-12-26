@@ -45,7 +45,7 @@ gui = [
 tauri-build = { version = "2", features = [], optional = true }
 
 [dependencies]
-tauri = { version = "2", features = ["tray-icon", "macos-private-api"], optional = true }
+tauri = { version = "~2.13", features = ["tray-icon", "macos-private-api"], optional = true }
 tauri-plugin-global-shortcut = { version = "2", optional = true }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
@@ -89,7 +89,7 @@ windows-sys = { version = "0.101", features = ["Win32_Foundation", "Win32_Graphi
 [target.'cfg(target_os = "linux")'.dependencies]
 ashpd = { version = "=0.13.0", git = "https://github.com/bilelmoussaoui/ashpd.git", rev = "3ea494564e48bf0f351a13da1e18abb5a9dd45e6", default-features = false, features = ["tokio", "global_shortcuts"] }
 futures-util = "0.3"
-gtk = "0.18"
+gtk = "0.19"
 x11rb = { version = "0.14", features = ["xkb"] }
 zbus = { version = "6.1", default-features = false, features = ["proxy", "service", "tokio"], optional = true }
 
