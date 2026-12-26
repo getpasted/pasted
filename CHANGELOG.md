@@ -4,6 +4,8 @@ Notable user-facing changes to Pasted are recorded here. The project follows sem
 
 ## Unreleased
 
+- fixed `pasted copy --json` and `pasted add --json` saving the output flag as clip text when reading from stdin
+
 ## 1.3.0 (2026-12-16)
 
 - applied the 1Password exclusion to its Safari toolbar popup when macOS Accessibility can detect it, while keeping ordinary Safari copies eligible for History

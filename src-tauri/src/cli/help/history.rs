@@ -1,5 +1,5 @@
 pub(super) const HELP_LINES: &[&str] = &[
-    "  pasted copy <text> [--json] Classify and save content, or pipe stdin",
+    "  pasted copy [<text>] [--json] Classify and save content, or pipe stdin",
     "  pasted list [--limit N] [--offset N] [--bin ID|--pinned|--named|--trash] [--json]",
     "  pasted search [query] [--clip TYPE] [--content TYPE] [--format FORMAT] [--source APP] [--ids ID,...] [--trash] [--limit N] [--offset N] [--json]",
     "  pasted search-history list [--limit N] [--offset N] [--json]",
