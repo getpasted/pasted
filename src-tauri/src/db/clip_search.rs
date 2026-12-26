@@ -2,6 +2,7 @@ use super::*;
 
 mod parser;
 mod request_validation;
+mod semantic;
 mod term_fields;
 
 pub(super) use parser::parse_clip_search;
@@ -55,20 +56,21 @@ impl DbState {
     }
 
     pub fn search_clips(&self, request: &ClipSearchRequest) -> Result<ClipSearchResult> {
-        self.search_clips_with_projection(request, false)
+        self.search_clips_with_projection(request, false, semantic::score)
     }
 
     pub(super) fn search_clips_bounded(
         &self,
         request: &ClipSearchRequest,
     ) -> Result<ClipSearchResult> {
-        self.search_clips_with_projection(request, true)
+        self.search_clips_with_projection(request, true, semantic::score)
     }
 
     fn search_clips_with_projection(
         &self,
         request: &ClipSearchRequest,
         bounded: bool,
+        rank: semantic::Ranker,
     ) -> Result<ClipSearchResult> {
         validate_search_request(request)?;
 
@@ -78,56 +80,11 @@ impl DbState {
             request.limit
         };
         let offset = request.offset;
-        let mut parsed = parse_clip_search(&request.query);
-        parsed.clip_ids.extend(request.clip_ids.iter().copied());
-        parsed.clip_ids.sort_unstable();
-        parsed.clip_ids.dedup();
-        parsed.clip_types.extend(
-            request
-                .clip_types
-                .iter()
-                .map(|value| value.trim().to_lowercase()),
-        );
-        parsed.content_types.extend(
-            request
-                .content_types
-                .iter()
-                .map(|value| value.trim().to_lowercase()),
-        );
-        parsed.file_formats.extend(
-            request
-                .file_formats
-                .iter()
-                .map(|value| value.trim().to_lowercase()),
-        );
-        parsed.sources.extend(
-            request
-                .sources
-                .iter()
-                .map(|value| value.trim().to_lowercase()),
-        );
-        parsed.requires_trashed |= request.trash;
-        let parsed_filter_count = parsed.clip_types.len()
-            + parsed.content_types.len()
-            + parsed.file_formats.len()
-            + parsed.sources.len();
-        if parsed_filter_count > MAX_CLIP_SEARCH_FILTERS
-            || parsed.clip_ids.len() > MAX_CLIP_SEARCH_IDS
-            || parsed.terms.len() > MAX_CLIP_SEARCH_TERMS
-            || parsed.terms.iter().any(|term| term.len() > 256)
-            || parsed
-                .clip_types
-                .iter()
-                .chain(&parsed.content_types)
-                .chain(&parsed.file_formats)
-                .chain(&parsed.sources)
-                .any(|value| value.len() > 256 || value.contains('\0'))
-        {
-            return Err(rusqlite::Error::InvalidParameterName(
-                "Search terms or filters exceed their safety limit".into(),
-            ));
+        let parsed = request_validation::parse(request)?;
+        if parsed.semantic {
+            crate::features::require(self, crate::features::Feature::Search)
+                .map_err(rusqlite::Error::InvalidParameterName)?;
         }
-
         let conn = self.conn.lock();
         let features = clip_search_feature_policy(&conn)?;
         let gated_filter = (!features.clip_types && !parsed.clip_types.is_empty())
@@ -210,6 +167,21 @@ impl DbState {
                 crate::analysis_contract::ANALYSIS_CONTRACT_VERSION,
             ));
             parameters.push(Box::new(format!("%{}%", escape_like_literal(value))));
+        }
+        if parsed.semantic {
+            drop(conn);
+            return semantic::search(
+                self,
+                &parsed,
+                &clauses.join(" AND "),
+                &parameters,
+                semantic::Page {
+                    limit,
+                    offset,
+                    bounded,
+                },
+                rank,
+            );
         }
         if parsed.regex.is_none() && parsed.regex_fallback.is_none() {
             for term in &parsed.terms {

@@ -5,6 +5,13 @@ use tauri::State;
 use crate::db::{ClipCollectionPageRequest, ClipListPage, ClipSearchRequest, DbState};
 use crate::features::{self, Feature};
 
+#[tauri::command]
+pub async fn semantic_search_available() -> bool {
+    tauri::async_runtime::spawn_blocking(DbState::semantic_search_available)
+        .await
+        .unwrap_or(false)
+}
+
 fn required_feature(collection: &str) -> Option<Feature> {
     match collection {
         "trash" => Some(Feature::Trash),

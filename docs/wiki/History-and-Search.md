@@ -34,6 +34,7 @@ Supported helpers include:
 - `is:protected` — protected clips;
 - `is:trashed` — clips in Trash;
 - `regex:` — regular expression search.
+- `meaning:` for suggestions based on an English phrase on supported Macs.
 
 Clip Type, Content Type, File Format, and Source filters match partial values case-insensitively. For example, `source:code` matches “VS Code” and `format:pd` matches PDF. The helpers follow their corresponding Functionality settings, and a disabled axis suspends its filters. An incomplete helper such as `source:` is treated as incomplete rather than “match everything.” Arrow keys navigate authoritative, paginated results from the local library, including clips older than the History page currently loaded in the app. `Esc` closes the helper menu; on an empty search it returns to the previous collection.
 
@@ -44,6 +45,14 @@ OCR text and stored transcripts participate in ordinary text search without repl
 Trashed search results are marked and remain chronologically commingled with active results so a Trash action does not reorder the whole result set.
 
 Names, notes, Visual Labels, OCR text, transcripts, and other current Extractor results participate in ordinary text search. Names and notes keep their own collections, while Visual Labels can also be targeted by Smart Bin rules. Editing Visual Labels creates a recoverable Clip Version when Revision History is enabled; the original image is never replaced.
+
+## Search by meaning
+
+Choose **Meaning (English)** in Search, or start a query in Search or the HUD with `meaning:`. For example, `meaning:Where is my package? source:Mail` can find a message about tracking a parcel. Use up to 32 terms and 512 characters in the phrase. The helper appears on macOS 14 or later when the English contextual model is available locally.
+
+Filters apply first. Search compares the first 256 characters of up to 128 of the newest eligible clips. It uses clip text or current OCR and transcript text. Concealed clips, Trash, file paths, and clips without usable text are excluded from ranking. Exact phrase matches come first, followed by similar suggestions. Ties favor newer clips.
+
+Search returns up to 10 suggestions, even if some are only loosely related. For an older clip or words farther down a long clip, use ordinary text search. Ranking runs on this Mac without downloading a model or saving embeddings. The query follows the usual Search History settings.
 
 ## Retention
 

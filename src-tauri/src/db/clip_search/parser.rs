@@ -1,7 +1,10 @@
+mod tokens;
+
 use regex::RegexBuilder;
 
 #[derive(Debug, Default)]
 pub(crate) struct ParsedClipSearch {
+    pub(crate) semantic: bool,
     pub(crate) clip_ids: Vec<i64>,
     pub(crate) sources: Vec<String>,
     pub(crate) clip_types: Vec<String>,
@@ -16,33 +19,6 @@ pub(crate) struct ParsedClipSearch {
     pub(crate) incomplete: bool,
     pub(crate) regex: Option<String>,
     pub(crate) regex_fallback: Option<String>,
-}
-
-fn tokenize(query: &str) -> Vec<String> {
-    let mut tokens = Vec::new();
-    let mut token = String::new();
-    let mut quote = None;
-    for character in query.chars() {
-        if let Some(expected) = quote {
-            if character == expected {
-                quote = None;
-            } else {
-                token.push(character);
-            }
-        } else if matches!(character, '\'' | '"') {
-            quote = Some(character);
-        } else if character.is_whitespace() {
-            if !token.is_empty() {
-                tokens.push(std::mem::take(&mut token));
-            }
-        } else {
-            token.push(character);
-        }
-    }
-    if !token.is_empty() {
-        tokens.push(token);
-    }
-    tokens
 }
 
 pub(crate) fn parse_clip_search(query: &str) -> ParsedClipSearch {
@@ -66,7 +42,9 @@ pub(crate) fn parse_clip_search(query: &str) -> ParsedClipSearch {
         }
         return parsed;
     }
-    for token in tokenize(trimmed) {
+    let phrase = super::semantic::query_text(trimmed);
+    parsed.semantic = phrase.is_some();
+    for token in tokens::tokenize(phrase.unwrap_or(trimmed), parsed.semantic) {
         let lower = token.to_lowercase();
         let push_filter = |values: &mut Vec<String>, value: &str, incomplete: &mut bool| {
             if value.is_empty() {
@@ -114,7 +92,9 @@ pub(crate) fn parse_clip_search(query: &str) -> ParsedClipSearch {
         } else if lower == "is:trashed" {
             parsed.requires_trashed = true;
         } else if !lower.is_empty() {
-            parsed.terms.push(lower);
+            parsed
+                .terms
+                .push(if parsed.semantic { token } else { lower });
         }
     }
     parsed

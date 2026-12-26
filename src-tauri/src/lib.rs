@@ -152,6 +152,7 @@ pub fn run() {
             commands::clips::get_clip_detail,
             commands::clip_collection::get_clip_collection_page,
             commands::clip_collection::search_clip_list,
+            commands::clip_collection::semantic_search_available,
             commands::clips::get_capture_feedback_clip,
             commands::clips::get_clip_image,
             commands::analysis::analyze_content,

@@ -16,4 +16,5 @@ pub(super) const HELP_LINES: &[&str] = &[
     "                   [--revision-count N|unlimited]",
     "                   [--analysis-count N|unlimited]",
     "                   [--search-count N|unlimited] [--search-days N|forever]",
+    "  pasted search \"meaning:phrase\" [--json] Rank recent clips locally (English, supported Macs)",
 ];

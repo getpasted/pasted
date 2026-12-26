@@ -160,10 +160,13 @@ export async function invokeLibraryBrowserMock<T>(
     if (result.matched) return result.value as T;
   }
   switch (cmd) {
+    case 'semantic_search_available':
+      return false as unknown as T;
     case 'search_clips':
     case 'search_clip_list': {
       const request = (args?.request ?? {}) as Record<string, unknown>;
       const query = String(request.query ?? '');
+      if (/^meaning:/i.test(query.trimStart())) throw new Error('semantic_search_unavailable');
       const plan = parseClipSearch(query);
       const appendFilters = (target: string[], value: unknown) => {
         if (Array.isArray(value)) target.push(...value.filter((item): item is string => typeof item === 'string').map((item) => item.toLowerCase()));
