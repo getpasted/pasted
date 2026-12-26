@@ -68,6 +68,7 @@ const directionalSources = [
   'src/components/Sidebar.tsx',
   'src/components/CollapsedSidebar.tsx',
   'src/components/SidebarBinsSection.tsx',
+  'src/components/SidebarBinRow.tsx',
   'src/components/SidebarSearchFooter.tsx',
   'src/components/WelcomeSetup.tsx',
 ].map((file) => fs.readFileSync(file, 'utf8')).join('\n');

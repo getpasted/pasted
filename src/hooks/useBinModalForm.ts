@@ -2,14 +2,16 @@ import { useEffect, useRef, useState } from 'react';
 
 import { binsApi } from '../api/bins';
 import type { Bin, TransformDefinition } from '../types';
-import type { SmartBinFeatures, SmartConditionRow, SmartConditionTarget } from '../components/binModalModel';
-import { STRUCTURAL_CLIP_TYPES, defaultSmartCondition, initialBinForm, normalizeSmartCondition } from '../components/binModalModel';
+import type { SmartBinFeatures, SmartConditionRow } from '../components/binModalModel';
+import { defaultSmartCondition, initialBinForm, normalizeSmartCondition } from '../components/binModalModel';
+import { newSmartCondition } from '../components/binModalConditionRow';
 import { formatEmojiIcon } from '../utils/emoji';
 import { safeInvoke as invoke } from '../utils/tauri';
 
 interface UseBinModalFormInput {
   isOpen: boolean;
   editingBin?: Bin | null;
+  bins: Bin[];
   features: SmartBinFeatures;
   fileFormats: string[];
   contentTypes: Array<{ id: string; isArchived: boolean }>;
@@ -20,6 +22,7 @@ interface UseBinModalFormInput {
 export function useBinModalForm({
   isOpen,
   editingBin,
+  bins,
   features,
   fileFormats,
   contentTypes,
@@ -29,6 +32,7 @@ export function useBinModalForm({
   const initial = initialBinForm(editingBin, features);
   const [modalTab, setModalTab] = useState<'bin' | 'smart'>(() => editingBin?.smart_rule ? 'smart' : 'bin');
   const [name, setName] = useState(() => editingBin?.name || '');
+  const [parentId, setParentId] = useState<number | null>(() => editingBin?.parent_id ?? null);
   const [selectedColor, setSelectedColor] = useState(() => editingBin?.color || 'default');
   const [icon, setIcon] = useState(() => editingBin ? formatEmojiIcon(editingBin.icon) : '📂');
   const [isEmojiMenuOpen, setIsEmojiMenuOpen] = useState(false);
@@ -49,6 +53,7 @@ export function useBinModalForm({
     setIsEmojiMenuOpen(false);
     if (editingBin) {
       setName(editingBin.name);
+      setParentId(editingBin.parent_id ?? null);
       setSelectedColor(editingBin.color || 'default');
       setIcon(formatEmojiIcon(editingBin.icon));
       setProtectClips(Boolean(editingBin.protect_clips));
@@ -71,6 +76,7 @@ export function useBinModalForm({
       }
     } else {
       setName('');
+      setParentId(null);
       setSelectedColor('default');
       setIcon('📂');
       setProtectClips(false);
@@ -98,24 +104,9 @@ export function useBinModalForm({
     }
   }, [editingBin, isOpen]);
 
-  const addCondition = () => {
-    const target: SmartConditionTarget = features.clipTypes ? 'clip_type'
-      : features.types ? 'content_type'
-      : features.fileFormats ? 'file_format'
-      : features.sources ? 'source' : 'contains';
-    const value = target === 'clip_type' ? 'text'
-      : target === 'file_format' ? fileFormats[0] || ''
-      : target === 'source' ? installedApps[0] || 'Safari'
-      : target === 'content_type'
-        ? contentTypes.find((type) => !type.isArchived && !STRUCTURAL_CLIP_TYPES.has(type.id))?.id || ''
-        : '';
-    setConditions((current) => [...current, {
-      id: String(Date.now() + Math.random()),
-      target,
-      operator: 'is',
-      value,
-    }]);
-  };
+  const addCondition = () => setConditions((current) => [
+    ...current, newSmartCondition(features, fileFormats, installedApps, contentTypes),
+  ]);
 
   const removeCondition = (id: string) => {
     if (conditions.length > 1) setConditions((current) => current.filter((condition) => condition.id !== id));
@@ -148,10 +139,10 @@ export function useBinModalForm({
     try {
       let binId: number;
       if (editingBin) {
-        await binsApi.update(editingBin.id, { name: name.trim(), icon: icon || '📂', color: selectedColor, smartRule });
+        await binsApi.update(editingBin.id, { name: name.trim(), icon: icon || '📂', color: selectedColor, smartRule, parentId });
         binId = editingBin.id;
       } else {
-        const created = await binsApi.create({ name: name.trim(), icon: icon || '📂', color: selectedColor, smartRule });
+        const created = await binsApi.create({ name: name.trim(), icon: icon || '📂', color: selectedColor, smartRule, parentId });
         binId = created.id;
       }
       await binsApi.setTransform(binId, transformRef || null);
@@ -170,12 +161,13 @@ export function useBinModalForm({
   };
 
   const isDirty = JSON.stringify({
-    modalTab, name, selectedColor, icon, conditions, matchCondition, transformRef,
+    modalTab, name, parentId, selectedColor, icon, conditions, matchCondition, transformRef,
     protectClips: modalTab === 'bin' && protectClips,
     concealClips: modalTab === 'bin' && concealClips,
   }) !== JSON.stringify({
     modalTab: initial.modalTab,
     name: editingBin?.name || '',
+    parentId: editingBin?.parent_id ?? null,
     selectedColor: editingBin?.color || 'default',
     icon: editingBin ? formatEmojiIcon(editingBin.icon) : '📂',
     conditions: initial.conditions,
@@ -187,7 +179,7 @@ export function useBinModalForm({
 
   return {
     modalTab, setModalTab,
-    name, setName,
+    name, setName, parentId, setParentId, bins,
     selectedColor, setSelectedColor,
     icon, setIcon,
     isEmojiMenuOpen, setIsEmojiMenuOpen, emojiTriggerRef,

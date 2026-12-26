@@ -43,17 +43,7 @@ pub(super) fn initialize_clip_schema(conn: &Connection) -> Result<()> {
         [],
     )?;
 
-    conn.execute(
-        "CREATE TABLE IF NOT EXISTS bins (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            name TEXT NOT NULL,
-            icon TEXT DEFAULT 'Folder',
-            color TEXT DEFAULT 'default',
-            smart_rule TEXT,
-            created_at DATETIME DEFAULT CURRENT_TIMESTAMP
-        )",
-        [],
-    )?;
+    initialize_bin_schema(conn)?;
 
     // Every additive migration distinguishes an existing column from a real
     // SQLite failure. Never discard ALTER TABLE errors during startup.

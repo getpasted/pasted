@@ -6,6 +6,7 @@ import { AppDialog } from './AppDialog';
 import { AppDialogBody, AppDialogButton, AppDialogFooter, AppDialogHeader, AppDialogHeading } from './AppDialogLayout';
 import { MenuSelect } from './MenuSelect';
 import { translate } from '../localization/runtime';
+import { binDepth, binPath } from '../utils/binHierarchy';
 
 export type BinDeleteDisposition = 'keep' | 'trash' | 'move';
 
@@ -76,7 +77,8 @@ export function DeleteBinDialog({ bin, bins, onCancel, onConfirm }: DeleteBinDia
                   { value: 'trash', get label() { return translate('component.deleteBinDialog.trash'); }, icon: <Trash2 className="h-4 w-4" /> },
                   ...destinationBins.map((candidate) => ({
                     value: `bin:${candidate.id}`,
-                    label: candidate.name,
+                    label: binPath(candidate, bins),
+                    depth: binDepth(candidate, bins),
                     group: translate('component.sidebar.bins'),
                     icon: <span>{formatEmojiIcon(candidate.icon)}</span>,
                   })),
