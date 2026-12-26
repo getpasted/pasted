@@ -114,7 +114,7 @@ impl DbState {
             bins.push(Bin {
                 id,
                 parent_id,
-                sort_order,
+                sort_order: Some(sort_order),
                 name,
                 icon,
                 color,

@@ -18,7 +18,8 @@ pub(super) fn import_bins(tx: &Transaction<'_>, mut bins: Vec<Bin>) -> Result<Ha
         }
         count
     };
-    bins.sort_by_key(|bin| (depth(bin), bin.sort_order, bin.id));
+    // Pair same-named siblings in ID order on both sides, independent of display order.
+    bins.sort_by_key(|bin| (depth(bin), bin.id));
 
     let mut bin_id_map = HashMap::new();
     let mut used_ids = HashSet::new();
@@ -42,12 +43,25 @@ pub(super) fn import_bins(tx: &Transaction<'_>, mut bins: Vec<Bin>) -> Result<Ha
         let new_id = if let Some(id) = existing_id {
             tx.execute(
                 "UPDATE bins SET icon = ?1, color = ?2, smart_rule = ?3, shortcut = ?4,
-                                 protect_clips = ?5, conceal_clips = ?6, sort_order = ?7 WHERE id = ?8",
-                params![bin.icon, bin.color, bin.smart_rule, bin.shortcut,
-                    bin.protect_clips, bin.conceal_clips, bin.sort_order, id],
+                                 protect_clips = ?5, conceal_clips = ?6,
+                                 sort_order = COALESCE(?7, sort_order) WHERE id = ?8",
+                params![
+                    bin.icon,
+                    bin.color,
+                    bin.smart_rule,
+                    bin.shortcut,
+                    bin.protect_clips,
+                    bin.conceal_clips,
+                    bin.sort_order,
+                    id
+                ],
             )?;
             id
         } else {
+            let sort_order = match bin.sort_order {
+                Some(order) => order,
+                None => bin_hierarchy::next_sibling_order(tx, parent_id)?,
+            };
             tx.execute(
                 "INSERT INTO bins (name, icon, color, smart_rule, bin_type, shortcut,
                     protect_clips, conceal_clips, created_at, sort_order, parent_id)
@@ -62,7 +76,7 @@ pub(super) fn import_bins(tx: &Transaction<'_>, mut bins: Vec<Bin>) -> Result<Ha
                     bin.protect_clips,
                     bin.conceal_clips,
                     bin.created_at,
-                    bin.sort_order,
+                    sort_order,
                     parent_id
                 ],
             )?;

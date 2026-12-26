@@ -6,6 +6,13 @@ use super::Bin;
 
 pub(super) const MAX_BIN_DEPTH: usize = 8;
 
+// Only legacy transfers omit this field. A present order must be an integer, including zero.
+pub(super) fn deserialize_order<'de, D: serde::Deserializer<'de>>(
+    deserializer: D,
+) -> std::result::Result<Option<i64>, D::Error> {
+    <i64 as serde::Deserialize>::deserialize(deserializer).map(Some)
+}
+
 #[cfg(any(feature = "gui", test))]
 pub(crate) fn bin_path(bin: &Bin, bins: &[Bin]) -> String {
     let by_id = bins

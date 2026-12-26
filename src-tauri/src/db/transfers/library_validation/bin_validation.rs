@@ -10,7 +10,7 @@ pub(super) fn validate_bins(bins: &[Bin]) -> Result<()> {
             .collect::<Vec<_>>(),
     )?;
     for bin in bins {
-        if bin.sort_order < 0 {
+        if bin.sort_order.is_some_and(|order| order < 0) {
             return Err(rusqlite::Error::InvalidParameterName(
                 "Transfer Bin has an invalid sibling order".into(),
             ));

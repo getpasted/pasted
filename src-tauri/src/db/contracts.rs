@@ -115,8 +115,8 @@ pub struct Bin {
     pub id: i64,
     #[serde(default)]
     pub parent_id: Option<i64>,
-    #[serde(default)]
-    pub sort_order: i64,
+    #[serde(default, deserialize_with = "bin_hierarchy::deserialize_order")]
+    pub sort_order: Option<i64>,
     pub name: String,
     pub icon: String,
     pub color: String,

@@ -46,7 +46,7 @@ impl DbState {
                 Ok(Bin {
                     id: row.get(0)?,
                     parent_id: row.get(10)?,
-                    sort_order: row.get(11)?,
+                    sort_order: Some(row.get(11)?),
                     name: row.get(1)?,
                     icon: row.get(2)?,
                     color: row.get(3)?,

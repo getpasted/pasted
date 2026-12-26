@@ -52,7 +52,7 @@ fn bin_hierarchy_rejects_invalid_moves_and_promotes_children_on_delete() {
     db.delete_bin(first.id, "keep", None).unwrap();
     let promoted = db.get_bin(grandchild.id).unwrap();
     assert_eq!(promoted.parent_id, Some(root.id));
-    assert_eq!(db.get_bin(second.id).unwrap().sort_order, 0);
+    assert_eq!(db.get_bin(second.id).unwrap().sort_order, Some(0));
 }
 
 #[test]
