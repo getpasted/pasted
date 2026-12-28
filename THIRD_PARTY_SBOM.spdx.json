@@ -3,7 +3,7 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "Pasted-1.4.0-distributed-components",
-  "documentNamespace": "https://getpasted.app/sbom/1.4.0/c194e0082c80c2d183b66db383ccb9a5c3f67fa07b8f94842d081c2c99706e5f",
+  "documentNamespace": "https://getpasted.app/sbom/1.4.0/c0f7599ef287f49352343fa64fe6aac5c95aa6225ce561dbe4e9911983ac8613",
   "creationInfo": {
     "creators": [
       "Tool: Pasted deterministic dependency inventory"
@@ -8257,9 +8257,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-npm-67d34eb3f949fe9e",
+      "SPDXID": "SPDXRef-npm-eef621fa3672388e",
       "name": "lucide-react",
-      "versionInfo": "1.94.0",
+      "versionInfo": "1.96.0",
       "downloadLocation": "https://github.com/lucide-icons/lucide",
       "filesAnalyzed": false,
       "licenseConcluded": "ISC",
@@ -8269,7 +8269,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/lucide-react@1.94.0"
+          "referenceLocator": "pkg:npm/lucide-react@1.96.0"
         }
       ]
     },
@@ -11944,7 +11944,7 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-npm-67d34eb3f949fe9e"
+      "relatedSpdxElement": "SPDXRef-npm-eef621fa3672388e"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
