@@ -3,7 +3,7 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "Pasted-1.4.0-distributed-components",
-  "documentNamespace": "https://getpasted.app/sbom/1.4.0/c194e0082c80c2d183b66db383ccb9a5c3f67fa07b8f94842d081c2c99706e5f",
+  "documentNamespace": "https://getpasted.app/sbom/1.4.0/0efbfe23de87fe00bf106bd3c315606791fe23b7ba239dbcdc727a83b202079b",
   "creationInfo": {
     "creators": [
       "Tool: Pasted deterministic dependency inventory"
@@ -4347,9 +4347,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-cargo-e547721470daabbe",
+      "SPDXID": "SPDXRef-cargo-9b592e4a8bb39762",
       "name": "rpassword",
-      "versionInfo": "7.5.5",
+      "versionInfo": "8.0.0",
       "downloadLocation": "https://github.com/conradkleinespel/rpassword",
       "filesAnalyzed": false,
       "licenseConcluded": "Apache-2.0",
@@ -4359,7 +4359,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:cargo/rpassword@7.5.5"
+          "referenceLocator": "pkg:cargo/rpassword@8.0.0"
         }
       ]
     },
@@ -6523,23 +6523,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-cargo-519a9c005281ad87",
-      "name": "windows_x86_64_msvc",
-      "versionInfo": "0.42.2",
-      "downloadLocation": "https://github.com/microsoft/windows-rs",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT OR Apache-2.0",
-      "licenseDeclared": "MIT OR Apache-2.0",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:cargo/windows_x86_64_msvc@0.42.2"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-cargo-e223df194a8e8990",
       "name": "windows_x86_64_msvc",
       "versionInfo": "0.52.6",
@@ -6914,40 +6897,6 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-cargo-4b464f101bcfeacb",
-      "name": "windows-sys",
-      "versionInfo": "0.45.0",
-      "downloadLocation": "https://github.com/microsoft/windows-rs",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT OR Apache-2.0",
-      "licenseDeclared": "MIT OR Apache-2.0",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:cargo/windows-sys@0.45.0"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-cargo-1e2a1f9b0a4370a2",
-      "name": "windows-sys",
-      "versionInfo": "0.52.0",
-      "downloadLocation": "https://github.com/microsoft/windows-rs",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT OR Apache-2.0",
-      "licenseDeclared": "MIT OR Apache-2.0",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:cargo/windows-sys@0.52.0"
-        }
-      ]
-    },
-    {
       "SPDXID": "SPDXRef-cargo-0c833b3891334024",
       "name": "windows-sys",
       "versionInfo": "0.59.0",
@@ -6978,23 +6927,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:cargo/windows-sys@0.61.2"
-        }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-cargo-06d874a767edb426",
-      "name": "windows-targets",
-      "versionInfo": "0.42.2",
-      "downloadLocation": "https://github.com/microsoft/windows-rs",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT OR Apache-2.0",
-      "licenseDeclared": "MIT OR Apache-2.0",
-      "copyrightText": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:cargo/windows-targets@0.42.2"
         }
       ]
     },
@@ -10794,7 +10726,7 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-cargo-e547721470daabbe"
+      "relatedSpdxElement": "SPDXRef-cargo-9b592e4a8bb39762"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
@@ -11434,11 +11366,6 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-cargo-519a9c005281ad87"
-    },
-    {
-      "spdxElementId": "SPDXRef-DOCUMENT",
-      "relationshipType": "DESCRIBES",
       "relatedSpdxElement": "SPDXRef-cargo-e223df194a8e8990"
     },
     {
@@ -11549,27 +11476,12 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-cargo-4b464f101bcfeacb"
-    },
-    {
-      "spdxElementId": "SPDXRef-DOCUMENT",
-      "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-cargo-1e2a1f9b0a4370a2"
-    },
-    {
-      "spdxElementId": "SPDXRef-DOCUMENT",
-      "relationshipType": "DESCRIBES",
       "relatedSpdxElement": "SPDXRef-cargo-0c833b3891334024"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
       "relatedSpdxElement": "SPDXRef-cargo-27c68f22007adecb"
-    },
-    {
-      "spdxElementId": "SPDXRef-DOCUMENT",
-      "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-cargo-06d874a767edb426"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
