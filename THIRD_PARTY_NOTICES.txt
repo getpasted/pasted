@@ -15,7 +15,7 @@ Operating-system frameworks are supplied by the operating system. Linux AppImage
 runtime notices are embedded by the AppImage runtime and must remain intact.
 Windows installer-tool components and their notices are included in this inventory.
 
-Component inventory (555)
+Component inventory (559)
 
 - adler2 2.0.1 [cargo; 0BSD OR MIT OR Apache-2.0] — https://github.com/oyvindln/adler2
 - aho-corasick 1.1.5 [cargo; Unlicense OR MIT] — https://github.com/BurntSushi/aho-corasick
@@ -87,6 +87,7 @@ Component inventory (555)
 - dirs-sys 0.5.0 [cargo; MIT OR Apache-2.0] — https://github.com/dirs-dev/dirs-sys-rs
 - dispatch2 0.3.1 [cargo; Zlib OR Apache-2.0 OR MIT] — https://github.com/madsmtm/objc2
 - displaydoc 0.2.7 [cargo; MIT OR Apache-2.0] — https://github.com/yaahc/displaydoc
+- dlib 0.5.3 [cargo; MIT] — https://github.com/elinorbgr/dlib
 - dlopen2 0.8.2 [cargo; MIT] — https://github.com/OpenByteDev/dlopen2
 - dlopen2_derive 0.4.3 [cargo; MIT] — https://github.com/OpenByteDev/dlopen2
 - dom_query 0.30.1 [cargo; MIT] — https://github.com/niklak/dom_query
@@ -193,6 +194,7 @@ Component inventory (555)
 - libappindicator-sys 0.10.0 [cargo; Apache-2.0 OR MIT]
 - libc 0.2.191 [cargo; MIT OR Apache-2.0] — https://github.com/rust-lang/libc
 - libdbus-sys 0.2.7 [cargo; Apache-2.0 OR MIT] — https://github.com/diwic/dbus-rs
+- libloading 0.8.9 [cargo; ISC] — https://github.com/nagisa/rust_libloading/
 - libloading 0.9.1 [cargo; ISC] — https://github.com/nagisa/rust_libloading/
 - libsqlite3-sys 0.41.0 [cargo; MIT] — https://github.com/rusqlite/rusqlite
 - linux-raw-sys 0.12.1 [cargo; Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT] — https://github.com/sunfishcode/linux-raw-sys
@@ -286,6 +288,7 @@ Component inventory (555)
 - schannel 0.1.29 [cargo; MIT] — https://github.com/steffengy/schannel-rs
 - schemars 0.8.22 [cargo; MIT] — https://github.com/GREsau/schemars
 - schemars_derive 0.8.22 [cargo; MIT] — https://github.com/GREsau/schemars
+- scoped-tls 1.0.1 [cargo; MIT OR Apache-2.0] — https://github.com/alexcrichton/scoped-tls
 - scopeguard 1.2.0 [cargo; MIT OR Apache-2.0] — https://github.com/bluss/scopeguard
 - security-framework 3.7.0 [cargo; MIT OR Apache-2.0] — https://github.com/kornelski/rust-security-framework
 - security-framework-sys 2.17.0 [cargo; MIT OR Apache-2.0] — https://github.com/kornelski/rust-security-framework
@@ -397,6 +400,7 @@ Component inventory (555)
 - winapi 0.3.9 [cargo; MIT OR Apache-2.0] — https://github.com/retep998/winapi-rs
 - winapi-util 0.1.11 [cargo; Unlicense OR MIT] — https://github.com/BurntSushi/winapi-util
 - window-vibrancy 0.8.1 [cargo; Apache-2.0 OR MIT] — https://github.com/tauri-apps/tauri-plugin-vibrancy
+- window-vibrancy 0.9.0 [cargo; Apache-2.0 OR MIT] — https://github.com/tauri-apps/tauri-plugin-vibrancy
 - windows 0.101.0 [cargo; MIT OR Apache-2.0] — https://github.com/microsoft/windows-rs
 - windows 0.62.2 [cargo; MIT OR Apache-2.0] — https://github.com/microsoft/windows-rs
 - windows_x86_64_gnu 0.52.6 [cargo; MIT OR Apache-2.0] — https://github.com/microsoft/windows-rs
@@ -573,7 +577,7 @@ Component inventory (555)
 - nsis_tauri_utils 0.5.3 [packaging; Apache-2.0] — https://github.com/tauri-apps/nsis-tauri-utils
 - Nullsoft Scriptable Install System 3.11 [packaging; Zlib] — https://github.com/kichik/nsis
 
-License and attribution notices (147)
+License and attribution notices (148)
 
 ================================================================================
 unified — license / vfile — license
@@ -807,7 +811,7 @@ SOFTWARE.
 ================================================================================
 Apache License 2.0
 License identifier: Apache-2.0
-Used by: async-channel 2.5.0 (cargo), atomic-waker 1.1.2 (cargo), base64 0.21.7 (cargo), base64 0.22.1 (cargo), base64 0.23.1 (cargo), bitflags 2.13.2 (cargo), camino 1.2.5 (cargo), cfg-if 1.0.4 (cargo), concurrent-queue 2.5.0 (cargo), core-foundation 0.10.1 (cargo), core-foundation 0.9.4 (cargo), core-foundation-sys 0.8.7 (cargo), core-graphics 0.25.0 (cargo), core-graphics-types 0.2.0 (cargo), crossbeam-channel 0.5.16 (cargo), crossbeam-utils 0.8.22 (cargo), displaydoc 0.2.7 (cargo), equivalent 1.0.2 (cargo), errno 0.3.14 (cargo), event-listener 5.4.2 (cargo), event-listener-strategy 0.5.4 (cargo), fastrand 2.5.0 (cargo), filetime 0.2.29 (cargo), fixedbitset 0.5.7 (cargo), flate2 1.1.9 (cargo), fnv 1.0.7 (cargo), form_urlencoded 1.2.3 (cargo), gethostname 1.1.0 (cargo), glob 0.3.4 (cargo), global-hotkey 0.8.0 (cargo), hashbrown 0.15.5 (cargo), hashbrown 0.17.1 (cargo), heck 0.5.0 (cargo), html5ever 0.40.1 (cargo), httparse 1.10.1 (cargo), hyper-rustls 0.27.9 (cargo), idna 1.1.0 (cargo), idna_adapter 1.2.2 (cargo), indexmap 2.14.0 (cargo), keyboard-types 0.7.0 (cargo), keyboard-types 0.8.3 (cargo), libappindicator 0.10.0 (cargo), linux-raw-sys 0.12.1 (cargo), lock_api 0.4.14 (cargo), lock_api 0.5.0 (cargo), log 0.4.34 (cargo), markup5ever 0.40.0 (cargo), mime 0.3.17 (cargo), muda 0.22.3 (cargo), num-traits 0.2.19 (cargo), once_cell 1.21.4 (cargo), openssl-probe 0.2.1 (cargo), ordered-stream 0.2.0 (cargo), parking 2.2.1 (cargo), parking_lot 0.12.5 (cargo), parking_lot 0.13.0 (cargo), parking_lot_core 0.10.0 (cargo), parking_lot_core 0.9.12 (cargo), percent-encoding 2.3.2 (cargo), petgraph 0.8.3 (cargo), png 0.18.1 (cargo), regex 1.13.2 (cargo), regex-automata 0.4.19 (cargo), regex-syntax 0.8.12 (cargo), ring 0.17.14 (cargo), rustix 1.1.6 (cargo), rustls 0.23.46 (cargo), rustls-native-certs 0.8.4 (cargo), scopeguard 1.2.0 (cargo), security-framework 3.7.0 (cargo), security-framework-sys 2.17.0 (cargo), serde_with 3.22.0 (cargo), serde_with_macros 3.22.0 (cargo), servo_arc 0.5.0 (cargo), signal-hook-registry 1.4.8 (cargo), smallvec 1.15.2 (cargo), socket2 0.6.5 (cargo), stable_deref_trait 1.2.1 (cargo), string_cache 0.11.0 (cargo), system-configuration 0.7.0 (cargo), system-configuration-sys 0.6.0 (cargo), tar 0.4.46 (cargo), tempfile 3.27.0 (cargo), tendril 0.5.1 (cargo), tray-icon 0.27.0 (cargo), unicode-normalization 0.1.26 (cargo), unicode-segmentation 1.13.3 (cargo), url 2.5.9 (cargo), uuid 1.25.0 (cargo), web_atoms 0.3.0 (cargo), weezl 0.1.12 (cargo), window-vibrancy 0.8.1 (cargo), wl-clipboard-rs 0.9.3 (cargo), wry 0.58.2 (cargo), xattr 1.6.1 (cargo)
+Used by: async-channel 2.5.0 (cargo), atomic-waker 1.1.2 (cargo), base64 0.21.7 (cargo), base64 0.22.1 (cargo), base64 0.23.1 (cargo), bitflags 2.13.2 (cargo), camino 1.2.5 (cargo), cfg-if 1.0.4 (cargo), concurrent-queue 2.5.0 (cargo), core-foundation 0.10.1 (cargo), core-foundation 0.9.4 (cargo), core-foundation-sys 0.8.7 (cargo), core-graphics 0.25.0 (cargo), core-graphics-types 0.2.0 (cargo), crossbeam-channel 0.5.16 (cargo), crossbeam-utils 0.8.22 (cargo), displaydoc 0.2.7 (cargo), equivalent 1.0.2 (cargo), errno 0.3.14 (cargo), event-listener 5.4.2 (cargo), event-listener-strategy 0.5.4 (cargo), fastrand 2.5.0 (cargo), filetime 0.2.29 (cargo), fixedbitset 0.5.7 (cargo), flate2 1.1.9 (cargo), fnv 1.0.7 (cargo), form_urlencoded 1.2.3 (cargo), gethostname 1.1.0 (cargo), glob 0.3.4 (cargo), global-hotkey 0.8.0 (cargo), hashbrown 0.15.5 (cargo), hashbrown 0.17.1 (cargo), heck 0.5.0 (cargo), html5ever 0.40.1 (cargo), httparse 1.10.1 (cargo), hyper-rustls 0.27.9 (cargo), idna 1.1.0 (cargo), idna_adapter 1.2.2 (cargo), indexmap 2.14.0 (cargo), keyboard-types 0.7.0 (cargo), keyboard-types 0.8.3 (cargo), libappindicator 0.10.0 (cargo), linux-raw-sys 0.12.1 (cargo), lock_api 0.4.14 (cargo), lock_api 0.5.0 (cargo), log 0.4.34 (cargo), markup5ever 0.40.0 (cargo), mime 0.3.17 (cargo), muda 0.22.3 (cargo), num-traits 0.2.19 (cargo), once_cell 1.21.4 (cargo), openssl-probe 0.2.1 (cargo), ordered-stream 0.2.0 (cargo), parking 2.2.1 (cargo), parking_lot 0.12.5 (cargo), parking_lot 0.13.0 (cargo), parking_lot_core 0.10.0 (cargo), parking_lot_core 0.9.12 (cargo), percent-encoding 2.3.2 (cargo), petgraph 0.8.3 (cargo), png 0.18.1 (cargo), regex 1.13.2 (cargo), regex-automata 0.4.19 (cargo), regex-syntax 0.8.12 (cargo), ring 0.17.14 (cargo), rustix 1.1.6 (cargo), rustls 0.23.46 (cargo), rustls-native-certs 0.8.4 (cargo), scoped-tls 1.0.1 (cargo), scopeguard 1.2.0 (cargo), security-framework 3.7.0 (cargo), security-framework-sys 2.17.0 (cargo), serde_with 3.22.0 (cargo), serde_with_macros 3.22.0 (cargo), servo_arc 0.5.0 (cargo), signal-hook-registry 1.4.8 (cargo), smallvec 1.15.2 (cargo), socket2 0.6.5 (cargo), stable_deref_trait 1.2.1 (cargo), string_cache 0.11.0 (cargo), system-configuration 0.7.0 (cargo), system-configuration-sys 0.6.0 (cargo), tar 0.4.46 (cargo), tempfile 3.27.0 (cargo), tendril 0.5.1 (cargo), tray-icon 0.27.0 (cargo), unicode-normalization 0.1.26 (cargo), unicode-segmentation 1.13.3 (cargo), url 2.5.9 (cargo), uuid 1.25.0 (cargo), web_atoms 0.3.0 (cargo), weezl 0.1.12 (cargo), window-vibrancy 0.8.1 (cargo), window-vibrancy 0.9.0 (cargo), wl-clipboard-rs 0.9.3 (cargo), wry 0.58.2 (cargo), xattr 1.6.1 (cargo)
 --------------------------------------------------------------------------------
 Apache License
                         Version 2.0, January 2004
@@ -5790,6 +5794,30 @@ Used by: untrusted 0.9.0 (cargo)
 ================================================================================
 MIT License
 License identifier: MIT
+Used by: dlib 0.5.3 (cargo)
+--------------------------------------------------------------------------------
+Copyright (c) 2015 Victor Berger
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+================================================================================
+MIT License
+License identifier: MIT
 Used by: precomputed-hash 0.1.1 (cargo)
 --------------------------------------------------------------------------------
 MIT License
@@ -7859,7 +7887,7 @@ USE OR OTHER DEALINGS IN THE SOFTWARE.
 ================================================================================
 ISC License
 License identifier: ISC
-Used by: libloading 0.9.1 (cargo)
+Used by: libloading 0.8.9 (cargo), libloading 0.9.1 (cargo)
 --------------------------------------------------------------------------------
 Copyright © 2015, Simonas Kazlauskas
 
