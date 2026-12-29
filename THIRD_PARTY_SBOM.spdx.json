@@ -3,7 +3,7 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "Pasted-1.4.0-distributed-components",
-  "documentNamespace": "https://getpasted.app/sbom/1.4.0/a11f25acfb72f4761ecce0dd09f25f56b1c79d02d677ea5158d3ee4e309bcb33",
+  "documentNamespace": "https://getpasted.app/sbom/1.4.0/28234168ab1ef4c347cf88b721e75e9f81d9b79712630f01c0f8bccfab82d650",
   "creationInfo": {
     "creators": [
       "Tool: Pasted deterministic dependency inventory"
@@ -3276,9 +3276,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-cargo-5cf1f1bad8964fca",
+      "SPDXID": "SPDXRef-cargo-e8d465689e78095a",
       "name": "mio",
-      "versionInfo": "1.2.2",
+      "versionInfo": "1.2.6",
       "downloadLocation": "https://github.com/tokio-rs/mio",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT",
@@ -3288,7 +3288,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:cargo/mio@1.2.2"
+          "referenceLocator": "pkg:cargo/mio@1.2.6"
         }
       ]
     },
@@ -4041,9 +4041,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-cargo-c399dcba4be200da",
+      "SPDXID": "SPDXRef-cargo-c159afaf1cb581f9",
       "name": "plist",
-      "versionInfo": "1.10.5",
+      "versionInfo": "1.11.0",
       "downloadLocation": "https://github.com/ebarnard/rust-plist/",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT",
@@ -4053,7 +4053,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:cargo/plist@1.10.5"
+          "referenceLocator": "pkg:cargo/plist@1.11.0"
         }
       ]
     },
@@ -5469,9 +5469,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-cargo-65443be17b233ebe",
+      "SPDXID": "SPDXRef-cargo-b89ea39ad5a42630",
       "name": "tauri-plugin-window-state",
-      "versionInfo": "2.5.0",
+      "versionInfo": "2.5.1",
       "downloadLocation": "https://github.com/tauri-apps/plugins-workspace",
       "filesAnalyzed": false,
       "licenseConcluded": "Apache-2.0 OR MIT",
@@ -5481,7 +5481,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:cargo/tauri-plugin-window-state@2.5.0"
+          "referenceLocator": "pkg:cargo/tauri-plugin-window-state@2.5.1"
         }
       ]
     },
@@ -5724,9 +5724,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-cargo-f75f1732d23533c6",
+      "SPDXID": "SPDXRef-cargo-0a4d63e8ebd819c7",
       "name": "tokio",
-      "versionInfo": "1.54.2",
+      "versionInfo": "1.55.0",
       "downloadLocation": "https://github.com/tokio-rs/tokio",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT",
@@ -5736,7 +5736,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:cargo/tokio@1.54.2"
+          "referenceLocator": "pkg:cargo/tokio@1.55.0"
         }
       ]
     },
@@ -7322,9 +7322,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-cargo-5de4b63890b32535",
+      "SPDXID": "SPDXRef-cargo-fda661236870c392",
       "name": "zbus",
-      "versionInfo": "6.7.0",
+      "versionInfo": "6.9.0",
       "downloadLocation": "https://github.com/z-galaxy/zbus/",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT",
@@ -7334,14 +7334,14 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:cargo/zbus@6.7.0"
+          "referenceLocator": "pkg:cargo/zbus@6.9.0"
         }
       ]
     },
     {
-      "SPDXID": "SPDXRef-cargo-30efc41d9a1bf120",
+      "SPDXID": "SPDXRef-cargo-01af329263d019af",
       "name": "zbus_macros",
-      "versionInfo": "6.8.0",
+      "versionInfo": "6.9.0",
       "downloadLocation": "https://github.com/z-galaxy/zbus/",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT",
@@ -7351,7 +7351,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:cargo/zbus_macros@6.8.0"
+          "referenceLocator": "pkg:cargo/zbus_macros@6.9.0"
         }
       ]
     },
@@ -10479,7 +10479,7 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-cargo-5cf1f1bad8964fca"
+      "relatedSpdxElement": "SPDXRef-cargo-e8d465689e78095a"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
@@ -10704,7 +10704,7 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-cargo-c399dcba4be200da"
+      "relatedSpdxElement": "SPDXRef-cargo-c159afaf1cb581f9"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
@@ -11124,7 +11124,7 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-cargo-65443be17b233ebe"
+      "relatedSpdxElement": "SPDXRef-cargo-b89ea39ad5a42630"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
@@ -11199,7 +11199,7 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-cargo-f75f1732d23533c6"
+      "relatedSpdxElement": "SPDXRef-cargo-0a4d63e8ebd819c7"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
@@ -11669,12 +11669,12 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-cargo-5de4b63890b32535"
+      "relatedSpdxElement": "SPDXRef-cargo-fda661236870c392"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-cargo-30efc41d9a1bf120"
+      "relatedSpdxElement": "SPDXRef-cargo-01af329263d019af"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
