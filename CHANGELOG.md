@@ -4,9 +4,13 @@ Notable user-facing changes to Pasted are recorded here. The project follows sem
 
 ## Unreleased
 
-- added reviewed text exports for selected clips and Bins, a matching CLI command, and a Pasted agent skill
+## 1.5.0 (2026-12-29)
+
+- added on-device `meaning:` search for recent clips in Search, the HUD, and the CLI on macOS 14 or later with the local English contextual model
+- added **Share with agent…** to review and save selected clips or a Bin’s direct members as plain text in a JSON file, plus `pasted agent export` and a Pasted skill to read the file
 - fixed `pasted copy --json` and `pasted add --json` saving the output flag as clip text when reading from stdin
-- added optional on-device `meaning:` search for recent clips in Search, the HUD, and the CLI on Macs with the local English model
+- updated zbus to 6.9.0 for Linux D-Bus connections to address [RUSTSEC-2026-0724](https://rustsec.org/advisories/RUSTSEC-2026-0724.html)
+- updated Tauri, window-vibrancy, rpassword, and other Rust and frontend dependencies
 
 ## 1.4.0 (2026-12-26)
 
